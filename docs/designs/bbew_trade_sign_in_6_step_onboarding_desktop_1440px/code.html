@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Account Sign In &amp; Application — BBEW UK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-hover': '#F2C900',
+        'primary-pressed': '#E6BD00',
+        'primary-soft': '#FFF9DB',
+        'on-primary-soft': '#111111',
+        'trade-badge': '#FFF3B0',
+        'on-trade-badge': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D1D1F',
+        'surface-secondary': '#F5F5F7',
+        'on-surface-secondary': '#1D1D1F',
+        'surface-dark': '#171717',
+        'on-surface-dark': '#FFFFFF',
+        'brand-black': '#111111',
+        'on-brand-black': '#FFFFFF',
+        'charcoal': '#27272A',
+        'on-charcoal': '#FFFFFF',
+        'text-secondary': '#6E6E73',
+        'outline': '#E5E5E7',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-soft': '#FEF3C7',
+      },
+      boxShadow: {
+        'card': '0 4px 20px rgba(0, 0, 0, 0.04)',
+        'modal': '0 24px 80px rgba(0, 0, 0, 0.12)',
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.04)',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', '"Inter"', 'sans-serif'],
+        'headline': ['"Manrope"', '"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'poppins': ['"Poppins"', 'sans-serif'],
+        'manrope': ['"Manrope"', 'sans-serif'],
+        'inter': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hover-menu': '180ms',
+        'drawer-enter': '260ms',
+        'modal-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-menu': '0ms',
+        'drawer-enter': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hover-menu': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      -webkit-font-smoothing: antialiased;
+    }
+    .apple-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Simplified Apple Glass Authentication Header -->
+  <header class="sticky top-0 z-40 apple-glass border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-6">
+        <a href="../bbew-home-desktop/BBEWStorefrontDesktop.html" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-sm bg-brand-black text-on-brand-black flex items-center justify-center font-bold text-label-md">B</span>
+          <span class="text-title-md font-bold tracking-tight text-brand-black">BBEW <span class="text-text-secondary font-medium">Trade</span></span>
+        </a>
+        <a href="../bbew-auth-customer-desktop/BBEWCustomerAuthDesktop.html" class="text-label-md text-text-secondary hover:text-brand-black transition-colors">← Account Selection</a>
+      </div>
+
+      <div class="flex items-center gap-4 text-label-md">
+        <a href="../bbew-explore-desktop/BBEWExploreDesktop.html" class="text-text-secondary hover:text-brand-black transition-colors">Continue Shopping</a>
+        <span class="text-text-secondary">Trade Desk: 020 7946 0821</span>
+      </div>
+    </div>
+
+    <!-- Trade Flow Switcher -->
+    <div class="border-t border-outline bg-surface-secondary/70">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-12 flex items-center justify-between gap-4 overflow-x-auto">
+        <div class="flex items-center gap-1.5 whitespace-nowrap">
+          <button type="button" onclick="showTradeView(&#39;signin&#39;)" id="ttab-signin" class="t-tab px-3.5 py-1.5 rounded-full text-label-xs font-semibold bg-brand-black text-on-brand-black">1. Trade Sign In</button>
+          <button type="button" onclick="showTradeView(&#39;benefits&#39;)" id="ttab-benefits" class="t-tab px-3.5 py-1.5 rounded-full text-label-xs font-medium text-text-secondary hover:text-brand-black">2. Trade Benefits</button>
+          <button type="button" onclick="showTradeView(&#39;apply&#39;)" id="ttab-apply" class="t-tab px-3.5 py-1.5 rounded-full text-label-xs font-medium text-text-secondary hover:text-brand-black">3. 6-Step Trade Application</button>
+          <button type="button" onclick="showTradeView(&#39;status&#39;)" id="ttab-status" class="t-tab px-3.5 py-1.5 rounded-full text-label-xs font-medium text-text-secondary hover:text-brand-black">4. Application Statuses &amp; Approval</button>
+        </div>
+        <span class="text-label-xs text-text-secondary shrink-0">UK Business Verification · ISO/GDPR Compliant</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: TRADE ACCOUNT SIGN IN (50/50 SPLIT WITH LUXURY BLACK LEFT) -->
+  <section id="tview-signin" class="t-view flex-1 grid grid-cols-1 lg:grid-cols-2">
+    <div class="bg-brand-black text-on-brand-black p-12 flex flex-col justify-between">
+      <div>
+        <span class="px-3 py-1 rounded-full bg-trade-badge text-on-trade-badge text-label-xs font-semibold">BBEW TRADE</span>
+        <h1 class="text-display-lg text-on-brand-black mt-4 tracking-tight">Built for professionals.</h1>
+        <p class="text-body-lg text-surface-secondary/80 mt-3 max-w-md">Access your authorised business pricing, quotations and professional purchasing tools.</p>
+      </div>
+      <div class="rounded-3xl overflow-hidden border border-charcoal mt-8 max-h-[420px]">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGs3bT_6nYFaCxkZ1rahfRwvuJVP-uOZq2fKWMcY1nWJz1Ird7MNgQOIsFKyEDYDQu-t2HSCi4KY-6gTwxKLeSKqW9lzzsIsidg-0Kd1nCFtAC864Hm7GPFchxLgjUOppHSVxjq18dl0VKWsnDAn17ro7a4O8UNqeYjCYqllvQGFyDng6QT7CBq9HRE7wCyhWp-1XqZpb7emhDBcmg3Qwwzf-KQj5IvxV2GItSLfZY8VC-u8DxGiMkC6sHlTtB" alt="Professional electrical trade equipment" class="w-full h-full object-cover">
+      </div>
+    </div>
+
+    <div class="p-12 flex items-center justify-center bg-surface">
+      <div class="w-full max-w-[460px] space-y-6">
+        <div>
+          <h2 class="text-headline-md text-brand-black">Trade Account Sign In</h2>
+          <p class="text-body-md text-text-secondary mt-1">Only approved trade accounts can access restricted trade pricing.</p>
+        </div>
+
+        <form onsubmit="event.preventDefault();showTradeView(&#39;status&#39;);" class="space-y-4">
+          <div>
+            <label for="trEmail" class="text-label-md font-medium block mb-1.5">Business Email Address</label>
+            <input id="trEmail" type="email" required placeholder="purchasing@apexelectrical.co.uk" class="w-full h-14 px-4 rounded-xl border border-outline text-body-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-brand-black">
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="trPass" class="text-label-md font-medium">Password</label>
+              <a href="../bbew-auth-customer-desktop/BBEWCustomerAuthDesktop.html#forgot" class="text-label-sm text-text-secondary hover:text-brand-black underline">Forgot Password?</a>
+            </div>
+            <input id="trPass" type="password" required placeholder="Enter your trade password" class="w-full h-14 px-4 rounded-xl border border-outline text-body-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-brand-black">
+          </div>
+          <label class="flex items-center gap-2.5 text-body-sm cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-[#111111] rounded">
+            <span>Remember me on this workstation</span>
+          </label>
+          <button type="submit" class="w-full h-14 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold transition-colors">Sign In to Trade Account</button>
+        </form>
+
+        <div class="pt-4 border-t border-outline space-y-2.5 text-center text-body-sm">
+          <div class="flex items-center justify-center gap-4">
+            <button type="button" onclick="showTradeView(&#39;apply&#39;)" class="font-semibold text-brand-black underline">Apply for Trade Account</button>
+            <span class="text-outline">|</span>
+            <button type="button" onclick="showTradeView(&#39;status&#39;)" class="text-text-secondary hover:text-brand-black underline">Check Application Status</button>
+          </div>
+          <p><a href="../bbew-auth-customer-desktop/BBEWCustomerAuthDesktop.html" class="text-text-secondary hover:text-brand-black underline">Customer Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: TRADE ACCOUNT BENEFITS -->
+  <section id="tview-benefits" class="t-view hidden flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-12 space-y-10">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="px-3 py-1 rounded-full bg-trade-badge text-on-trade-badge text-label-xs font-semibold">BBEW TRADE ACCOUNT</span>
+      <h1 class="text-display-lg text-brand-black mt-3">Better prices. Better business.</h1>
+      <p class="text-body-lg text-text-secondary mt-3">A professional purchasing experience designed for electrical contractors, installers, businesses and trade professionals.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-3xl border border-outline bg-surface p-7 space-y-2">
+        <span class="text-label-xs font-bold text-text-secondary">01</span>
+        <h3 class="text-title-md font-bold text-brand-black">Authorised Trade Pricing</h3>
+        <p class="text-body-md text-text-secondary">View your account-specific exclusive pricing across eligible lighting, switchgear and cable ranges once approved.</p>
+      </div>
+      <div class="rounded-3xl border border-outline bg-surface p-7 space-y-2">
+        <span class="text-label-xs font-bold text-text-secondary">02</span>
+        <h3 class="text-title-md font-bold text-brand-black">Bulk Quantity Purchasing</h3>
+        <p class="text-body-md text-text-secondary">Unlock tiered volume pricing across project quantities directly from the full-width Bulk Order workspace.</p>
+      </div>
+      <div class="rounded-3xl border border-outline bg-surface p-7 space-y-2">
+        <span class="text-label-xs font-bold text-text-secondary">03</span>
+        <h3 class="text-title-md font-bold text-brand-black">Fast SKU &amp; MPN Ordering</h3>
+        <p class="text-body-md text-text-secondary">Paste SKU lists or use Fast SKU Entry to build multi-line site orders in seconds.</p>
+      </div>
+      <div class="rounded-3xl border border-outline bg-surface p-7 space-y-2">
+        <span class="text-label-xs font-bold text-text-secondary">04</span>
+        <h3 class="text-title-md font-bold text-brand-black">Quotation Management</h3>
+        <p class="text-body-md text-text-secondary">Request formal project quotations from our London Trade Desk with transparent line-by-line breakdowns.</p>
+      </div>
+      <div class="rounded-3xl border border-outline bg-surface p-7 space-y-2">
+        <span class="text-label-xs font-bold text-text-secondary">05</span>
+        <h3 class="text-title-md font-bold text-brand-black">Order History &amp; VAT Invoices</h3>
+        <p class="text-body-md text-text-secondary">Centralised order tracking and downloadable UK VAT invoices for streamlined site accounting.</p>
+      </div>
+      <div class="rounded-3xl border border-outline bg-surface p-7 space-y-2">
+        <span class="text-label-xs font-bold text-text-secondary">06</span>
+        <h3 class="text-title-md font-bold text-brand-black">Business Purchasing Tools</h3>
+        <p class="text-body-md text-text-secondary">Save recurring first-fix and second-fix lists for effortless reordering across every project.</p>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center gap-4 pt-2">
+      <button type="button" onclick="showTradeView(&#39;apply&#39;)" class="h-14 px-8 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold">Apply for Trade Account</button>
+      <button type="button" onclick="showTradeView(&#39;signin&#39;)" class="h-14 px-7 rounded-xl bg-brand-black text-on-brand-black text-label-lg font-semibold">Existing Trade Sign In</button>
+    </div>
+  </section>
+
+  <!-- VIEW 3: 6-STEP TRADE APPLICATION WORKSPACE (1100-1280px) -->
+  <section id="tview-apply" class="t-view hidden flex-1 max-w-[1240px] w-full mx-auto px-page-margin py-10">
+    <div class="flex items-start gap-10">
+      <!-- Left 300px Progress Sidebar -->
+      <aside class="w-[300px] shrink-0 sticky top-32 rounded-3xl border border-outline bg-surface p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <span class="text-label-xs uppercase tracking-widest text-text-secondary font-semibold">TRADE APPLICATION</span>
+          <span id="appPercentLabel" class="text-label-sm font-bold text-brand-black">17%</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-surface-secondary overflow-hidden">
+          <div id="appProgressBar" class="h-full bg-primary transition-all duration-300" style="width: 17%"></div>
+        </div>
+
+        <ol class="space-y-2" id="stepSidebarList">
+          <li><button type="button" onclick="goAppStep(1)" data-step="1" class="app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-primary-soft font-semibold text-brand-black text-body-sm flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-brand-black text-on-brand-black text-label-xs flex items-center justify-center shrink-0">1</span><span>Account &amp; Contact</span></button></li>
+          <li><button type="button" onclick="goAppStep(2)" data-step="2" class="app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-surface-secondary text-body-sm flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-surface-secondary text-text-secondary text-label-xs flex items-center justify-center shrink-0">2</span><span>Company Information</span></button></li>
+          <li><button type="button" onclick="goAppStep(3)" data-step="3" class="app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-surface-secondary text-body-sm flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-surface-secondary text-text-secondary text-label-xs flex items-center justify-center shrink-0">3</span><span>Business &amp; VAT</span></button></li>
+          <li><button type="button" onclick="goAppStep(4)" data-step="4" class="app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-surface-secondary text-body-sm flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-surface-secondary text-text-secondary text-label-xs flex items-center justify-center shrink-0">4</span><span>Business Address</span></button></li>
+          <li><button type="button" onclick="goAppStep(5)" data-step="5" class="app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-surface-secondary text-body-sm flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-surface-secondary text-text-secondary text-label-xs flex items-center justify-center shrink-0">5</span><span>Business Verification</span></button></li>
+          <li><button type="button" onclick="goAppStep(6)" data-step="6" class="app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-surface-secondary text-body-sm flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-surface-secondary text-text-secondary text-label-xs flex items-center justify-center shrink-0">6</span><span>Review &amp; Submit</span></button></li>
+        </ol>
+
+        <div class="pt-4 border-t border-outline space-y-2">
+          <button type="button" onclick="saveAppDraft()" class="w-full h-10 rounded-xl border border-outline hover:bg-surface-secondary text-label-sm font-semibold">Save &amp; Continue Later</button>
+          <button type="button" onclick="showTradeView(&#39;signin&#39;)" class="w-full text-center text-label-xs text-text-secondary hover:text-brand-black">Exit Application</button>
+          <p id="draftSavedMsg" class="hidden text-label-xs text-success font-semibold text-center">Draft saved to your session.</p>
+        </div>
+      </aside>
+
+      <!-- Centre 720px Form -->
+      <div class="flex-1 max-w-[740px] rounded-3xl border border-outline bg-surface p-10 shadow-sm">
+        <!-- Step 1 -->
+        <div id="app-step-1" class="app-step-panel space-y-5">
+          <div>
+            <p class="text-label-xs uppercase tracking-widest text-text-secondary font-semibold">Step 01 of 06</p>
+            <h2 class="text-headline-md text-brand-black mt-1">Let&#39;s get to know you.</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div><label class="text-label-sm font-medium block mb-1.5">First Name</label><input type="text" value="James" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></div>
+            <div><label class="text-label-sm font-medium block mb-1.5">Last Name</label><input type="text" value="Whitaker" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></div>
+          </div>
+          <div><label class="text-label-sm font-medium block mb-1.5">Job Title / Position</label><input type="text" value="Electrical Contracts Director" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></div>
+          <div><label class="text-label-sm font-medium block mb-1.5">Business Email Address</label><input type="email" value="j.whitaker@apexelectrical.co.uk" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></div>
+          <div>
+            <label class="text-label-sm font-medium block mb-1.5">Business Telephone (UK)</label>
+            <div class="flex gap-2"><span class="h-12 px-3.5 rounded-xl border border-outline bg-surface-secondary flex items-center font-medium">+44</span><input type="tel" value="20 7946 0552" class="flex-1 h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></div>
+          </div>
+          <div class="pt-4 flex justify-end">
+            <button type="button" onclick="goAppStep(2)" class="h-12 px-8 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-label-md font-semibold">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="app-step-2" class="app-step-panel hidden space-y-5">
+          <div>
+            <p class="text-label-xs uppercase tracking-widest text-text-secondary font-semibold">Step 02 of 06</p>
+            <h2 class="text-headline-md text-brand-black mt-1">Tell us about your business.</h2>
+          </div>
+          <div><label class="text-label-sm font-medium block mb-1.5">Legal Business Name</label><input type="text" value="Apex Electrical Contractors Ltd" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-label-sm font-medium block mb-1.5">Business Type</label>
+              <select id="bizTypeSelect" onchange="toggleBizTypeFields(this.value)" class="w-full h-12 px-4 rounded-xl border border-outline bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="ltd">Limited Company</option>
+                <option value="sole">Sole Trader</option>
+                <option value="partnership">Partnership</option>
+                <option value="llp">Limited Liability Partnership</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-label-sm font-medium block mb-1.5">Industry</label>
+              <select class="w-full h-12 px-4 rounded-xl border border-outline bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option>Electrical Contractor</option>
+                <option>Electrician</option>
+                <option>Construction</option>
+                <option>Facilities Management</option>
+              </select>
+            </div>
+          </div>
+          <p id="soleTraderNote" class="hidden text-body-sm text-text-secondary bg-surface-secondary p-3.5 rounded-xl">Sole Traders do not require a Companies House registration number.</p>
+          <div class="pt-4 flex justify-between">
+            <button type="button" onclick="goAppStep(1)" class="h-12 px-6 rounded-xl border border-outline text-label-md font-semibold">Back</button>
+            <button type="button" onclick="goAppStep(3)" class="h-12 px-8 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-label-md font-semibold">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="app-step-3" class="app-step-panel hidden space-y-5">
+          <div>
+            <p class="text-label-xs uppercase tracking-widest text-text-secondary font-semibold">Step 03 of 06</p>
+            <h2 class="text-headline-md text-brand-black mt-1">Business registration details.</h2>
+          </div>
+          <div id="companyRegField">
+            <label class="text-label-sm font-medium block mb-1.5">Company Registration Number (Companies House)</label>
+            <input type="text" value="11849204" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label class="text-label-sm font-medium block mb-1.5">UK VAT Registered?</label>
+            <div class="flex gap-3">
+              <button type="button" onclick="document.getElementById(&#39;vatNumBox&#39;).classList.remove(&#39;hidden&#39;)" class="h-11 px-5 rounded-xl bg-brand-black text-on-brand-black text-label-sm font-semibold">Yes</button>
+              <button type="button" onclick="document.getElementById(&#39;vatNumBox&#39;).classList.add(&#39;hidden&#39;)" class="h-11 px-5 rounded-xl border border-outline text-label-sm font-medium">No</button>
+            </div>
+          </div>
+          <div id="vatNumBox">
+            <label class="text-label-sm font-medium block mb-1.5">UK VAT Registration Number</label>
+            <input type="text" value="GB 329 4810 22" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="pt-4 flex justify-between">
+            <button type="button" onclick="goAppStep(2)" class="h-12 px-6 rounded-xl border border-outline text-label-md font-semibold">Back</button>
+            <button type="button" onclick="goAppStep(4)" class="h-12 px-8 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-label-md font-semibold">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="app-step-4" class="app-step-panel hidden space-y-5">
+          <div>
+            <p class="text-label-xs uppercase tracking-widest text-text-secondary font-semibold">Step 04 of 06</p>
+            <h2 class="text-headline-md text-brand-black mt-1">Where is your business based?</h2>
+          </div>
+          <div>
+            <label class="text-label-sm font-medium block mb-1.5">UK Postcode</label>
+            <div class="flex gap-2.5">
+              <input type="text" value="E14 5AB" class="w-48 h-12 px-4 rounded-xl border border-outline uppercase font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="button" onclick="document.getElementById(&#39;addrLine1&#39;).value=&#39;Unit 14, Canary Wharf Trade Park&#39;" class="h-12 px-5 rounded-xl bg-brand-black text-on-brand-black text-label-sm font-semibold">Find Address</button>
+            </div>
+          </div>
+          <div><label class="text-label-sm font-medium block mb-1.5">Address Line 1</label><input id="addrLine1" type="text" value="Unit 14, Canary Wharf Trade Park" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></div>
+          <div class="grid grid-cols-2 gap-4">
+            <div><label class="text-label-sm font-medium block mb-1.5">Town / City</label><input type="text" value="London" class="w-full h-12 px-4 rounded-xl border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></div>
+            <div><label class="text-label-sm font-medium block mb-1.5">Country</label><input type="text" value="United Kingdom" readonly class="w-full h-12 px-4 rounded-xl border border-outline bg-surface-secondary text-text-secondary"></div>
+          </div>
+          <div class="space-y-2 text-body-sm">
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="w-4 h-4 accent-[#111111]"><span>Trading address is the same as registered address</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="w-4 h-4 accent-[#111111]"><span>Billing address is the same as business address</span></label>
+          </div>
+          <div class="pt-4 flex justify-between">
+            <button type="button" onclick="goAppStep(3)" class="h-12 px-6 rounded-xl border border-outline text-label-md font-semibold">Back</button>
+            <button type="button" onclick="goAppStep(5)" class="h-12 px-8 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-label-md font-semibold">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div id="app-step-5" class="app-step-panel hidden space-y-5">
+          <div>
+            <p class="text-label-xs uppercase tracking-widest text-text-secondary font-semibold">Step 05 of 06</p>
+            <h2 class="text-headline-md text-brand-black mt-1">Verify your business.</h2>
+            <p class="text-body-md text-text-secondary mt-1">Provide supporting documents to help our team review your trade account application.</p>
+          </div>
+          <div class="rounded-2xl bg-surface-secondary p-4 space-y-2 text-body-sm">
+            <div class="flex justify-between"><span>Email Verification</span><span class="font-semibold text-success">Verified</span></div>
+            <div class="flex justify-between"><span>Companies House Check</span><span class="font-semibold text-brand-black">Pending Admin Review</span></div>
+            <div class="flex justify-between"><span>VAT Registration Check</span><span class="font-semibold text-brand-black">Pending Admin Review</span></div>
+          </div>
+          <div class="rounded-2xl border-2 border-dashed border-outline p-8 text-center space-y-2 hover:border-brand-black transition-colors">
+            <p class="text-title-sm font-semibold text-brand-black">Upload Certificate of Incorporation or Proof of Address</p>
+            <p class="text-body-sm text-text-secondary">Drag and drop PDF, JPG or PNG (max 10 MB)</p>
+            <label class="inline-flex h-10 px-5 rounded-xl bg-brand-black text-on-brand-black text-label-sm font-semibold items-center cursor-pointer mt-2">
+              <span>Browse Files</span>
+              <input type="file" class="hidden" onchange="document.getElementById(&#39;uploadedFileRow&#39;).classList.remove(&#39;hidden&#39;)">
+            </label>
+          </div>
+          <div id="uploadedFileRow" class="rounded-xl border border-outline p-3.5 flex items-center justify-between text-body-sm">
+            <div><p class="font-semibold text-brand-black">Certificate_of_Incorporation_11849204.pdf</p><p class="text-label-xs text-success font-medium">Uploaded securely · 1.4 MB</p></div>
+            <button type="button" onclick="this.parentElement.classList.add(&#39;hidden&#39;)" class="text-label-xs text-error font-semibold">Remove</button>
+          </div>
+          <div class="pt-4 flex justify-between">
+            <button type="button" onclick="goAppStep(4)" class="h-12 px-6 rounded-xl border border-outline text-label-md font-semibold">Back</button>
+            <button type="button" onclick="goAppStep(6)" class="h-12 px-8 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-label-md font-semibold">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div id="app-step-6" class="app-step-panel hidden space-y-5">
+          <div>
+            <p class="text-label-xs uppercase tracking-widest text-text-secondary font-semibold">Step 06 of 06</p>
+            <h2 class="text-headline-md text-brand-black mt-1">Review your trade application.</h2>
+          </div>
+          <div class="space-y-3 text-body-sm">
+            <div class="rounded-2xl border border-outline p-4 flex justify-between items-center">
+              <div><p class="font-semibold text-brand-black">Account &amp; Contact</p><p class="text-text-secondary">James Whitaker · j.whitaker@apexelectrical.co.uk</p></div>
+              <button type="button" onclick="goAppStep(1)" class="text-label-xs font-semibold underline">Edit</button>
+            </div>
+            <div class="rounded-2xl border border-outline p-4 flex justify-between items-center">
+              <div><p class="font-semibold text-brand-black">Company &amp; VAT</p><p class="text-text-secondary">Apex Electrical Contractors Ltd · Co. 11849204 · VAT GB 329 4810 22</p></div>
+              <button type="button" onclick="goAppStep(2)" class="text-label-xs font-semibold underline">Edit</button>
+            </div>
+            <div class="rounded-2xl border border-outline p-4 flex justify-between items-center">
+              <div><p class="font-semibold text-brand-black">Business Address</p><p class="text-text-secondary">Unit 14, Canary Wharf Trade Park, London E14 5AB</p></div>
+              <button type="button" onclick="goAppStep(4)" class="text-label-xs font-semibold underline">Edit</button>
+            </div>
+          </div>
+          <label class="flex items-start gap-2.5 text-body-sm cursor-pointer">
+            <input type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#111111]">
+            <span>I declare that the supplied business information is accurate and accept the BBEW Trade Account Terms &amp; Conditions.</span>
+          </label>
+          <div class="pt-4 flex justify-between">
+            <button type="button" onclick="goAppStep(5)" class="h-12 px-6 rounded-xl border border-outline text-label-md font-semibold">Back</button>
+            <button type="button" onclick="showTradeView(&#39;status&#39;)" class="h-12 px-8 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-label-md font-semibold">Submit Trade Application</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: APPLICATION STATUSES & APPROVAL SHOWCASE -->
+  <section id="tview-status" class="t-view hidden flex-1 max-w-[1240px] w-full mx-auto px-page-margin py-10 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-headline-md text-brand-black">Trade Application Statuses</h1>
+        <p class="text-body-md text-text-secondary">Preview Submitted, Under Review, Additional Information Required, Approved, and Rejected states.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="setStatusCard(&#39;submitted&#39;)" class="px-3.5 py-2 rounded-full border border-outline bg-surface text-label-xs font-semibold">Submitted</button>
+        <button type="button" onclick="setStatusCard(&#39;pending&#39;)" class="px-3.5 py-2 rounded-full border border-outline bg-surface text-label-xs font-semibold">Pending Review</button>
+        <button type="button" onclick="setStatusCard(&#39;more-info&#39;)" class="px-3.5 py-2 rounded-full border border-outline bg-surface text-label-xs font-semibold">More Info Required</button>
+        <button type="button" onclick="setStatusCard(&#39;approved&#39;)" class="px-3.5 py-2 rounded-full bg-brand-black text-on-brand-black text-label-xs font-semibold">Approved</button>
+        <button type="button" onclick="setStatusCard(&#39;rejected&#39;)" class="px-3.5 py-2 rounded-full border border-outline bg-surface text-label-xs font-semibold">Rejected</button>
+      </div>
+    </div>
+
+    <div id="statusShowcaseCard" class="rounded-3xl border border-outline bg-surface p-10 shadow-sm"></div>
+  </section>
+
+  <script>
+    function showTradeView(view) {
+      document.querySelectorAll('.t-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tview-' + view).classList.remove('hidden');
+      document.querySelectorAll('.t-tab').forEach(btn => {
+        btn.className = 't-tab px-3.5 py-1.5 rounded-full text-label-xs font-medium text-text-secondary hover:text-brand-black';
+      });
+      const active = document.getElementById('ttab-' + view);
+      if (active) active.className = 't-tab px-3.5 py-1.5 rounded-full text-label-xs font-semibold bg-brand-black text-on-brand-black';
+      if (view === 'status') setStatusCard('approved');
+    }
+
+    function goAppStep(step) {
+      document.querySelectorAll('.app-step-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('app-step-' + step).classList.remove('hidden');
+      const pct = Math.round((step / 6) * 100);
+      document.getElementById('appPercentLabel').textContent = pct + '%';
+      document.getElementById('appProgressBar').style.width = pct + '%';
+
+      document.querySelectorAll('.app-step-btn').forEach(btn => {
+        const s = parseInt(btn.dataset.step, 10);
+        const badge = btn.querySelector('span:first-child');
+        if (s < step) {
+          btn.className = 'app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl text-brand-black font-medium text-body-sm flex items-center gap-3';
+          badge.className = 'w-6 h-6 rounded-full bg-success text-on-success text-label-xs flex items-center justify-center shrink-0';
+          badge.textContent = '✓';
+        } else if (s === step) {
+          btn.className = 'app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-primary-soft font-semibold text-brand-black text-body-sm flex items-center gap-3';
+          badge.className = 'w-6 h-6 rounded-full bg-brand-black text-on-brand-black text-label-xs flex items-center justify-center shrink-0';
+          badge.textContent = s;
+        } else {
+          btn.className = 'app-step-btn w-full text-left px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-surface-secondary text-body-sm flex items-center gap-3';
+          badge.className = 'w-6 h-6 rounded-full bg-surface-secondary text-text-secondary text-label-xs flex items-center justify-center shrink-0';
+          badge.textContent = s;
+        }
+      });
+    }
+
+    function toggleBizTypeFields(val) {
+      document.getElementById('soleTraderNote').classList.toggle('hidden', val !== 'sole');
+      document.getElementById('companyRegField').classList.toggle('hidden', val === 'sole');
+    }
+
+    function saveAppDraft() {
+      document.getElementById('draftSavedMsg').classList.remove('hidden');
+    }
+
+    function setStatusCard(type) {
+      const card = document.getElementById('statusShowcaseCard');
+      if (type === 'approved') {
+        card.className = 'rounded-3xl border border-charcoal bg-brand-black text-on-brand-black p-10 shadow-xl space-y-6';
+        card.innerHTML = `
+          <span class="px-3 py-1 rounded-full bg-trade-badge text-on-trade-badge text-label-xs font-semibold">APPROVED · 12/12/2026</span>
+          <h2 class="text-display-lg text-on-brand-black">Welcome to BBEW Trade.</h2>
+          <p class="text-body-lg text-surface-secondary/80 max-w-2xl">Your trade account has been approved. Your authorised business pricing and professional purchasing tools are now available.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-body-sm">
+            <div class="p-4 rounded-2xl bg-charcoal"><span class="text-surface-secondary/70 block">Company Name</span><strong class="text-on-brand-black">Apex Electrical Contractors Ltd</strong></div>
+            <div class="p-4 rounded-2xl bg-charcoal"><span class="text-surface-secondary/70 block">Trade Reference</span><strong class="text-primary">TRD-UK-88412</strong></div>
+            <div class="p-4 rounded-2xl bg-charcoal"><span class="text-surface-secondary/70 block">Status</span><strong class="text-on-brand-black">Active &amp; Authorised</strong></div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="../bbew-explore-desktop/BBEWExploreDesktop.html" class="h-12 px-7 rounded-xl bg-primary text-on-primary text-label-md font-semibold flex items-center">Explore Trade Products</a>
+            <a href="../bbew-bulk-order-desktop/BBEWBulkOrderDesktop.html" class="h-12 px-6 rounded-xl border border-surface-secondary/30 text-on-brand-black text-label-md font-semibold flex items-center">Start Bulk Order</a>
+          </div>
+        `;
+      } else if (type === 'submitted' || type === 'pending') {
+        card.className = 'rounded-3xl border border-outline bg-surface p-10 shadow-sm space-y-6';
+        card.innerHTML = `
+          <span class="px-3 py-1 rounded-full bg-primary-soft text-brand-black text-label-xs font-semibold">UNDER REVIEW · REF APP-2026-4419</span>
+          <h2 class="text-headline-md text-brand-black">${type === 'submitted' ? "You're one step closer." : 'Your trade account is under review.'}</h2>
+          <p class="text-body-md text-text-secondary max-w-2xl">Your application for Apex Electrical Contractors Ltd has been received. You can continue shopping at public retail prices while we review your business details.</p>
+          <div class="flex gap-3"><a href="../bbew-explore-desktop/BBEWExploreDesktop.html" class="h-12 px-6 rounded-xl bg-primary text-on-primary text-label-md font-semibold flex items-center">Continue Shopping</a></div>
+        `;
+      } else if (type === 'more-info') {
+        card.className = 'rounded-3xl border border-outline bg-surface p-10 shadow-sm space-y-5';
+        card.innerHTML = `
+          <span class="px-3 py-1 rounded-full bg-primary-soft text-brand-black text-label-xs font-semibold">ACTION REQUIRED · REF APP-2026-4419</span>
+          <h2 class="text-headline-md text-brand-black">We need a little more information.</h2>
+          <p class="text-body-md text-text-secondary">Reviewer note: Please upload a recent utility bill or bank header confirming your trading address at Canary Wharf Trade Park.</p>
+          <button type="button" onclick="showTradeView('apply');goAppStep(5);" class="h-12 px-6 rounded-xl bg-primary text-on-primary text-label-md font-semibold">Upload Requested Document</button>
+        `;
+      } else {
+        card.className = 'rounded-3xl border border-outline bg-surface p-10 shadow-sm space-y-5';
+        card.innerHTML = `
+          <span class="px-3 py-1 rounded-full bg-surface-secondary text-error text-label-xs font-semibold">APPLICATION UPDATE · 12/12/2026</span>
+          <h2 class="text-headline-md text-brand-black">Application update.</h2>
+          <p class="text-body-md text-text-secondary">We were unable to approve your trade account application at this time. Your regular personal shopping account remains active.</p>
+          <a href="../bbew-explore-desktop/BBEWExploreDesktop.html" class="inline-flex h-12 px-6 rounded-xl bg-brand-black text-on-brand-black text-label-md font-semibold items-center">Continue Shopping</a>
+        `;
+      }
+    }
+
+    if (window.location.hash === '#apply') showTradeView('apply');
+  </script>
+
+
+</body></html>

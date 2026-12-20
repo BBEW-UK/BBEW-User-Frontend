@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Invoice &amp; Credit Note Centre — BBEW UK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-hover': '#F2C900',
+        'primary-pressed': '#E6BD00',
+        'primary-soft': '#FFF9DB',
+        'on-primary-soft': '#111111',
+        'trade-badge': '#FFF3B0',
+        'on-trade-badge': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D1D1F',
+        'surface-secondary': '#F5F5F7',
+        'on-surface-secondary': '#1D1D1F',
+        'surface-dark': '#171717',
+        'on-surface-dark': '#FFFFFF',
+        'brand-black': '#111111',
+        'on-brand-black': '#FFFFFF',
+        'charcoal': '#27272A',
+        'on-charcoal': '#FFFFFF',
+        'text-secondary': '#6E6E73',
+        'outline': '#E5E5E7',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-soft': '#FEF3C7',
+      },
+      boxShadow: {
+        'card': '0 4px 20px rgba(0, 0, 0, 0.04)',
+        'modal': '0 24px 80px rgba(0, 0, 0, 0.12)',
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.04)',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', '"Inter"', 'sans-serif'],
+        'headline': ['"Manrope"', '"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'poppins': ['"Poppins"', 'sans-serif'],
+        'manrope': ['"Manrope"', 'sans-serif'],
+        'inter': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hover-menu': '180ms',
+        'drawer-enter': '260ms',
+        'modal-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-menu': '0ms',
+        'drawer-enter': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hover-menu': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F5F5F7; color: #1D1D1F; font-variant-numeric: tabular-nums; }
+    .apple-glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); }
+    .apple-glass-dark { background: rgba(17, 17, 17, 0.88); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface-secondary text-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 apple-glass border-b border-outline">
+    <div class="max-w-[1760px] mx-auto px-page-margin h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="document.getElementById(&#39;tradeSidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="h-10 px-3 rounded-md border border-outline bg-surface text-label-xs font-semibold hover:bg-surface-secondary">Menu</button>
+        <a href="../bbew-home-desktop/BBEWStorefrontDesktop.html" class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-sm bg-brand-black text-on-brand-black flex items-center justify-center font-manrope font-extrabold text-label-md">B</span>
+          <span class="text-title-md font-bold tracking-tight text-brand-black">BBEW</span>
+        </a>
+        <span class="hidden xl:inline-block px-2.5 py-1 rounded-full bg-surface border border-outline text-label-xs font-semibold text-brand-black">TRD-2026-0842 · Tier 2</span>
+      </div>
+
+      <form action="../bbew-explore-desktop/BBEWExploreDesktop.html" class="hidden lg:flex items-center flex-1 max-w-md mx-2">
+        <input type="search" placeholder="Search 10,000+ electrical SKUs, MPNs or categories..." class="w-full h-10 px-3.5 rounded-md border border-outline bg-surface text-label-md focus:outline-none focus:border-brand-black focus-visible:ring-2 focus-visible:ring-primary">
+      </form>
+
+      <nav class="flex items-center gap-2 shrink-0">
+        <a href="../bbew-explore-desktop/BBEWExploreDesktop.html" class="hidden xl:flex h-10 px-3 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold items-center">Categories</a>
+        <a href="../bbew-compare-desktop/BBEWProductComparisonDesktop.html" class="hidden md:flex h-10 px-3 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold items-center gap-1.5">Compare <span class="px-1.5 py-0.5 rounded-full bg-surface-secondary text-brand-black">2</span></a>
+        <a href="../bbew-s069-notifications/Screen069NotificationsCentre.html" class="hidden md:flex h-10 px-3 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold items-center gap-1.5">Alerts <span class="px-1.5 py-0.5 rounded-full bg-primary-soft text-brand-black">4</span></a>
+        <a href="../bbew-s100-context-switch/Screen100ContextSwitch.html" class="h-10 px-3 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold flex items-center">Excl. VAT</a>
+        <a href="../bbew-basket-desktop/BBEWShoppingBasketDesktop.html" class="h-10 px-3 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold flex items-center gap-1.5">Basket <span class="px-1.5 py-0.5 rounded-full bg-brand-black text-on-brand-black">3 · 48</span></a>
+        <a href="../bbew-quick-order-desktop/BBEWQuickOrderDesktop.html" class="h-10 px-4 rounded-md bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold flex items-center gap-1.5">Quick Order <span class="px-1.5 py-0.5 rounded-full bg-brand-black text-on-brand-black">3</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="flex-1 max-w-[1760px] w-full mx-auto px-page-margin py-8 flex items-start gap-8">
+    <aside id="tradeSidebar" class="w-[260px] shrink-0 sticky top-24 rounded-lg bg-on-surface text-on-brand-black p-4 space-y-1 shadow-card">
+      <div class="px-3 py-2 mb-2 border-b border-charcoal">
+        <p class="text-label-xs text-outline uppercase font-semibold">Approved Trade</p>
+        <p class="text-label-md font-semibold text-on-brand-black truncate">Bennett Electrical Ltd</p>
+      </div>
+      <a href="../bbew-s081-trade-dash/Screen081TradeDashboard.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Overview</a>
+      <a href="../bbew-s083-trade-orders/Screen083TradeOrders.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">My Orders</a>
+      <a href="../bbew-quick-order-desktop/BBEWQuickOrderDesktop.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Quick Order</a>
+      <a href="../bbew-bulk-order-desktop/BBEWBulkOrderDesktop.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Bulk Order</a>
+      <a href="../bbew-s089-trade-quotes/Screen089TradeQuotations.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Quotations</a>
+      <a href="../bbew-s091-trade-lists/Screen091TradeSavedLists.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Saved Purchasing Lists</a>
+      <a href="../bbew-s086-trade-pricing/Screen086TradePricing.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">My Trade Pricing</a>
+      <a href="../bbew-s092-trade-invoices/Screen092TradeInvoiceCentre.html" class="block px-3.5 py-2.5 rounded-md bg-charcoal border-l-2 border-primary font-semibold text-primary text-label-md">Invoices &amp; Credit Notes</a>
+      <a href="../bbew-s055-returns-overview/Screen055ReturnsOverview.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Returns &amp; Refunds</a>
+      <a href="../bbew-s096-business-addresses/Screen096BusinessAddresses.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Business Addresses</a>
+      <a href="../bbew-s093-company-profile/Screen093CompanyProfile.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Company Profile</a>
+      <a href="../bbew-s065-support-list/Screen065SupportListing.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Support</a>
+      <a href="../bbew-s069-notifications/Screen069NotificationsCentre.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Notifications</a>
+      <a href="../bbew-s075-mfa-settings/Screen075MfaSettings.html" class="block px-3.5 py-2.5 rounded-md text-outline hover:bg-charcoal hover:text-on-brand-black font-medium text-label-md">Security</a>
+    </aside>
+
+    <main class="flex-1 min-w-0 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="font-manrope text-headline-md font-bold text-brand-black">Trade Invoice &amp; Credit Note Centre</h1>
+          <p class="text-body-md text-text-secondary">Immutable historical VAT documents issued to Bennett Electrical Services Ltd (Demo) · VAT Reg GB 987 6543 21. Credit notes are listed separately from refunds and payments.</p>
+        </div>
+        <a href="../bbew-s060-refund-timeline/Screen060RefundTimeline.html" class="h-11 px-4 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-lg font-semibold flex items-center">View Refund &amp; Payment Status</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-lg border border-outline bg-surface p-5 shadow-card space-y-1">
+          <p class="text-label-xs text-text-secondary uppercase font-semibold">Issued VAT Invoices (Q4)</p>
+          <p class="font-manrope text-headline-md font-extrabold text-brand-black">£3,420.00</p>
+          <p class="text-label-xs text-text-secondary">Net ex VAT · 2 documents</p>
+        </div>
+        <div class="rounded-lg border border-outline bg-surface p-5 shadow-card space-y-1">
+          <p class="text-label-xs text-text-secondary uppercase font-semibold">Issued Credit Notes (Q4)</p>
+          <p class="font-manrope text-headline-md font-extrabold text-brand-black">-£145.00</p>
+          <p class="text-label-xs text-text-secondary">Net ex VAT · 1 document</p>
+        </div>
+        <div class="rounded-lg border border-outline bg-surface p-5 shadow-card space-y-1">
+          <p class="text-label-xs text-text-secondary uppercase font-semibold">Total UK VAT (20%)</p>
+          <p class="font-manrope text-headline-md font-extrabold text-brand-black">£655.00</p>
+          <p class="text-label-xs text-text-secondary">Net VAT across issued docs</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-outline bg-surface p-4 shadow-card">
+        <div class="inline-flex rounded-md border border-outline bg-surface-secondary p-1 gap-1">
+          <button type="button" class="px-4 py-2 rounded-sm bg-brand-black text-on-brand-black text-label-xs font-semibold">All Issued (3)</button>
+          <a href="../bbew-s051-invoices/Screen051Invoices.html" class="px-4 py-2 rounded-sm text-text-secondary hover:text-brand-black text-label-xs font-semibold">VAT Invoices (2)</a>
+          <a href="../bbew-s053-credit-notes/Screen053CreditNotes.html" class="px-4 py-2 rounded-sm text-text-secondary hover:text-brand-black text-label-xs font-semibold">Credit Notes (1)</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <input type="search" placeholder="Search invoice, credit note or order ref..." class="h-10 w-64 px-3 rounded-md border border-outline bg-surface-secondary text-label-xs focus:outline-none focus:border-brand-black focus-visible:ring-2 focus-visible:ring-primary">
+          <select class="h-10 px-3 rounded-md border border-outline bg-surface text-label-xs font-semibold">
+            <option>Q4 2026 (01/10/2026 – 12/12/2026)</option>
+            <option>Q3 2026 (01/07/2026 – 30/09/2026)</option>
+            <option>All 2026</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="rounded-lg border border-outline bg-surface overflow-x-auto shadow-card">
+        <table class="w-full text-left border-collapse text-label-xs">
+          <thead>
+            <tr class="border-b border-outline bg-surface-secondary text-label-xs text-text-secondary uppercase">
+              <th class="py-3 px-3"><input type="checkbox" checked aria-label="Select all issued documents" class="rounded border-outline"></th>
+              <th class="py-3 px-3 font-semibold">Document Ref</th>
+              <th class="py-3 px-3 font-semibold">Type</th>
+              <th class="py-3 px-3 font-semibold">Order Ref</th>
+              <th class="py-3 px-3 font-semibold">Date</th>
+              <th class="py-3 px-3 font-semibold text-right">Net</th>
+              <th class="py-3 px-3 font-semibold text-right">VAT (20%)</th>
+              <th class="py-3 px-3 font-semibold text-right">Gross</th>
+              <th class="py-3 px-3 font-semibold">Status</th>
+              <th class="py-3 px-3 font-semibold text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            <tr class="hover:bg-surface-secondary">
+              <td class="py-3.5 px-3"><input type="checkbox" checked aria-label="Select INV-2026-8790" class="rounded border-outline"></td>
+              <td class="py-3.5 px-3 font-bold text-brand-black whitespace-nowrap">INV-2026-8790</td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-surface-secondary border border-outline text-label-xs font-semibold">VAT Invoice</span></td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><a href="../bbew-s084-trade-detail/Screen084TradeOrderDetail.html" class="underline font-medium text-brand-black">ORD-2026-8790</a></td>
+              <td class="py-3.5 px-3 text-text-secondary whitespace-nowrap">05/12/2026</td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap">£1,240.00</td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap">£248.00</td>
+              <td class="py-3.5 px-3 text-right font-manrope font-bold text-brand-black whitespace-nowrap">£1,488.00</td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-surface-secondary border border-outline text-label-xs font-semibold text-success">Issued</span></td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap space-x-2">
+                <a href="../bbew-s052-invoice-detail/Screen052InvoiceDetail.html" class="text-label-xs font-semibold underline text-brand-black">Details</a>
+                <a href="../bbew-s052-invoice-detail/Screen052InvoiceDetail.html" class="inline-flex h-8 px-2.5 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold items-center">PDF</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-surface-secondary">
+              <td class="py-3.5 px-3"><input type="checkbox" aria-label="Select CN-2026-0142" class="rounded border-outline"></td>
+              <td class="py-3.5 px-3 font-bold text-brand-black whitespace-nowrap">CN-2026-0142</td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-soft border border-outline text-label-xs font-semibold text-brand-black">Credit Note</span></td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><a href="../bbew-s084-trade-detail/Screen084TradeOrderDetail.html" class="underline font-medium text-brand-black">ORD-2026-8715</a></td>
+              <td class="py-3.5 px-3 text-text-secondary whitespace-nowrap">26/11/2026</td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap">-£145.00</td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap">-£29.00</td>
+              <td class="py-3.5 px-3 text-right font-manrope font-bold text-brand-black whitespace-nowrap">-£174.00</td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-surface-secondary border border-outline text-label-xs font-semibold text-success">Issued</span></td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap space-x-2">
+                <a href="../bbew-s054-credit-note-detail/Screen054CreditNoteDetail.html" class="text-label-xs font-semibold underline text-brand-black">Details</a>
+                <a href="../bbew-s054-credit-note-detail/Screen054CreditNoteDetail.html" class="inline-flex h-8 px-2.5 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold items-center">PDF</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-surface-secondary">
+              <td class="py-3.5 px-3"><input type="checkbox" aria-label="Select INV-2026-8715" class="rounded border-outline"></td>
+              <td class="py-3.5 px-3 font-bold text-brand-black whitespace-nowrap">INV-2026-8715</td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-surface-secondary border border-outline text-label-xs font-semibold">VAT Invoice</span></td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><a href="../bbew-s084-trade-detail/Screen084TradeOrderDetail.html" class="underline font-medium text-brand-black">ORD-2026-8715</a></td>
+              <td class="py-3.5 px-3 text-text-secondary whitespace-nowrap">21/11/2026</td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap">£2,180.00</td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap">£436.00</td>
+              <td class="py-3.5 px-3 text-right font-manrope font-bold text-brand-black whitespace-nowrap">£2,616.00</td>
+              <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-surface-secondary border border-outline text-label-xs font-semibold text-success">Issued</span></td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap space-x-2">
+                <a href="../bbew-s052-invoice-detail/Screen052InvoiceDetail.html" class="text-label-xs font-semibold underline text-brand-black">Details</a>
+                <a href="../bbew-s052-invoice-detail/Screen052InvoiceDetail.html" class="inline-flex h-8 px-2.5 rounded-md border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold items-center">PDF</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="sticky bottom-4 z-30 apple-glass-dark text-on-brand-black rounded-lg px-5 py-3.5 shadow-modal flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-4 text-label-md">
+          <span class="font-bold text-primary">1 Document Selected</span>
+          <span>INV-2026-8790 · Gross: <strong class="font-manrope">£1,488.00</strong></span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="h-10 px-3.5 rounded-md border border-charcoal text-label-xs font-semibold hover:bg-charcoal">Clear Selection</button>
+          <a href="../bbew-s052-invoice-detail/Screen052InvoiceDetail.html" class="h-10 px-4 rounded-md bg-primary hover:bg-primary-hover text-on-primary text-label-xs font-semibold flex items-center">Download Selected Documents</a>
+        </div>
+      </div>
+
+      <p class="text-label-xs text-text-secondary">Only actual issued documents for authorised account TRD-2026-0842 are displayed. Historical snapshots are immutable and cannot be edited or customer-generated.</p>
+    </main>
+  </div>
+
+
+
+</body></html>

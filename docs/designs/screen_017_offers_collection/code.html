@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers Collection — BBEW UK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-hover': '#F2C900',
+        'primary-pressed': '#E6BD00',
+        'primary-soft': '#FFF9DB',
+        'on-primary-soft': '#111111',
+        'trade-badge': '#FFF3B0',
+        'on-trade-badge': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D1D1F',
+        'surface-secondary': '#F5F5F7',
+        'on-surface-secondary': '#1D1D1F',
+        'surface-dark': '#171717',
+        'on-surface-dark': '#FFFFFF',
+        'brand-black': '#111111',
+        'on-brand-black': '#FFFFFF',
+        'charcoal': '#27272A',
+        'on-charcoal': '#FFFFFF',
+        'text-secondary': '#6E6E73',
+        'outline': '#E5E5E7',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-soft': '#FEF3C7',
+      },
+      boxShadow: {
+        'card': '0 4px 20px rgba(0, 0, 0, 0.04)',
+        'modal': '0 24px 80px rgba(0, 0, 0, 0.12)',
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.04)',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', '"Inter"', 'sans-serif'],
+        'headline': ['"Manrope"', '"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'poppins': ['"Poppins"', 'sans-serif'],
+        'manrope': ['"Manrope"', 'sans-serif'],
+        'inter': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hover-menu': '180ms',
+        'drawer-enter': '260ms',
+        'modal-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-menu': '0ms',
+        'drawer-enter': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hover-menu': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F5F5F7; color: #1D1D1F; }
+    .apple-glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); }
+  </style>
+</head>
+<body class="bg-surface-secondary text-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 apple-glass border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-6">
+        <a href="../bbew-home-desktop/BBEWStorefrontDesktop.html" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-sm bg-brand-black text-on-brand-black flex items-center justify-center font-bold text-label-md">B</span>
+          <span class="text-title-md font-bold tracking-tight text-brand-black">BBEW</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-5 text-label-md text-text-secondary">
+          <a href="../bbew-explore-desktop/BBEWExploreDesktop.html" class="hover:text-brand-black">Explore</a>
+          <a href="../bbew-screen-014-brand-directory/Screen014BrandDirectory.html" class="hover:text-brand-black">Brands</a>
+          <a href="../bbew-screen-016-featured-collection/Screen016FeaturedCollection.html" class="hover:text-brand-black">Featured</a>
+          <a href="../bbew-screen-017-offers-collection/Screen017OffersCollection.html" class="text-brand-black font-semibold">Offers</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="../bbew-auth-customer-desktop/BBEWCustomerAuthDesktop.html" class="h-10 px-4 rounded-lg border border-outline bg-surface text-label-sm font-semibold flex items-center hover:bg-surface-secondary">Sign In</a>
+        <a href="../bbew-basket-desktop/BBEWShoppingBasketDesktop.html" class="h-10 px-4 rounded-lg bg-brand-black text-on-brand-black text-label-sm font-semibold flex items-center gap-2"><span>Basket</span><span id="basketCount" class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary text-label-xs font-bold leading-none">2</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-10 space-y-6">
+    <nav aria-label="Breadcrumb" class="text-label-sm text-text-secondary flex items-center gap-2">
+      <a href="../bbew-home-desktop/BBEWStorefrontDesktop.html" class="hover:text-brand-black">Home</a><span>/</span>
+      <a href="../bbew-explore-desktop/BBEWExploreDesktop.html" class="hover:text-brand-black">Explore</a><span>/</span>
+      <span class="text-brand-black font-medium">Offers Collection</span>
+    </nav>
+
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="space-y-1">
+        <h1 class="text-headline-lg text-brand-black">Current UK Promotional Offers</h1>
+        <p class="text-body-md text-text-secondary">Verified price reductions on eligible in-stock electrical lines. No inflated RRP comparisons.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <select id="offerCat" onchange="renderOffers()" class="h-10 px-3 rounded-lg border border-outline bg-surface text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="all">All Offer Categories</option>
+          <option value="lighting">Lighting</option>
+          <option value="switchgear">Switchgear</option>
+          <option value="wiring">Wiring &amp; Cable</option>
+          <option value="safety">Safety &amp; Test</option>
+        </select>
+        <span id="offerCount" class="text-label-sm text-text-secondary tabular-nums">12 eligible offers</span>
+      </div>
+    </div>
+
+    <section id="offerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch"></section>
+  </main>
+
+  <script data-stitch-original-script="cfbe23445550473f===../../images/prod_led_downlight.jpg|||050c6f58fbbd168b===../../images/prod_consumer_unit.jpg|||ed5f3d3f593df77e===../../images/prod_double_socket.jpg|||da22fdf85267e634===../../images/prod_mcb_breaker.jpg|||46048eb9470d5c98===../../images/prod_armoured_cable.jpg|||badbc47214da2383===../../images/prod_smart_thermostat.jpg|||edba87e61cd4f054===../../images/prod_extractor_fan.jpg|||66e414de1f32e62f===../../images/prod_outdoor_floodlight.jpg|||edcd9b6a95e9ddbb===../../images/prod_smoke_alarm.jpg|||bcc1c68654c17b35===../../images/prod_multimeter.jpg|||be7406481a500a62===../../images/hero_flagship_lighting.jpg|||3b822ee02cc25fd9===../../images/hero_trade_equipment.jpg">
+    const OFFERS = [
+      { title: 'Fire-Rated IP65 LED Downlight 8W (Box of 10)', sku: 'BBEW-LED-10PK', cat: 'lighting', tag: 'SAVE £24.00', now: '162.00', was: '186.00', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbFd5WMronyw9Pcc3M1oV7qQt2VKqA8AdAJVDruFsThvlL5KPedPiGK9ufTCFQJu2nNvS56nXbVgdZFejW1EHEXXerny5dP7pGRiWJ4sQsWXaeTUczlh70rFQU7TceRJm4oQb5PEkmh7AJkpnbm6T2t2yqubhmQX4A9vTcmMV0DevcTrKJS04ythSA_SK-CmQH23IDXpJs2Tp_2cw_XD444RpkS9Qcpbrvw534Ii2o1I9lwuogqsJuV9Q_gA' },
+      { title: '12-Way Amendment 3 Consumer Unit + SPD', sku: 'BBEW-CU-12SPD', cat: 'switchgear', tag: 'OFFER', now: '129.60', was: '142.80', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA1hw0zOuXA3FjIUSKs1DBb0kt8EpSG3d5xVM-JeZwIGTExIql1YZFZm0r6RLLY5otAm52BOEoIHSzz8X5zmOP_9Pj0yviONyrKJjGNkQeijXctn7KVBX989f_bmkgy5JUvOAZzJAB6fpgARlCYJ75UIY2VV1OKBQGZ9bqFeB7qbEBY_FKAtsCIqtDuNmNM-4S_uJuMrFS_yS8h0xHZXwfyzEReqGDKc3ReSSzqe6Dyu4_MJhFye2yC7mgGcQ' },
+      { title: '13A Screwless 2-Gang Socket (Pack of 5)', sku: 'BBEW-SKT-5PK', cat: 'wiring', tag: 'SAVE 10%', now: '67.20', was: '74.70', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBFaMsJjACil19GQUNb0m8kJMyoETH2LnFD9JeTbrW_jthm8X2Iv718_tmsZOHn6yBHSCKSpbgz1nffqz_CQaI3JW6VtL6aAbFREnpVl7NeTFSrIGYD5rOnMyDWiHeMYQM3fXh-Mcj2O15pjI3MgHxouNf4pGuNZbgFIgvUjP0ZmTaxdnIDIZ-kbGXN0gO0Bn6JqFOlx6JD9i24M9gBuWhcLvc2ICpTGAyWye_LkBJwveTFCYEOrSnwQvghg' },
+      { title: '32A Type A 30mA RCBO (Pack of 4)', sku: 'BBEW-RCBO-4PK', cat: 'switchgear', tag: 'OFFER', now: '96.00', was: '105.60', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGlM2EVpMY5kjSEShaaumhsJnMHGP3iMwJFQVU04fBI7C2RkRRQ-6hA9drEwY48EyypzTPDlStRu9urjfB83R7_Ltc2y2UMBlGWAd9ODtL32z42SWg8sm8kIqICYaCGWuXl3HkpjsOd0cvUD_xJ5ed9E7KcGu7HQGs64ra_toa1UZGrouMunlhJGcsO8AQ2_ImC1iO4Hp3yNgtgxMmLvWCFP-dy7pjquxmhhBCdoQuZMTSuk9T1rXNGUA' },
+      { title: '3-Core 4.0mm² SWA Cable (50m Drum)', sku: 'BBEW-SWA-4MM', cat: 'wiring', tag: 'SAVE £15.00', now: '139.80', was: '154.80', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDB0ZtYL_quGKcNsrTN6dJb69_8ryimO7iCDLJaPStbhkUKuCb88ey3_CVVJxSlXwa3etrcdop-9iwJDBaUtylhB2KbvvgkEQAbTsGDfRHA-GE0wgy6E8_Y6S_i2GTwxsCpuSLLWuqwST1S8LW9wimGMqAyTIY6Twpsqjqf4wzAO1SVV3_qSYlLe8AXHS-FuEhkgwIYdRvaNIJJECXrZG5SpLAI37i1Uj7Y-cVVPGygzVle7A7lPxS_U0K23rY' },
+      { title: 'Smart Wi-Fi Programmable Room Thermostat', sku: 'BBEW-THM-PRO', cat: 'safety', tag: 'OFFER', now: '104.40', was: '118.80', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBpbxEvztlZbsVaj9CDHc2rujxWLFYwsEkjgfqNNC8a1TZO5-eB9zuDeWRZ2cQYhb8l8MFraq_j1JdCbFh8bgH7OkvwGjBAPoKZDMUf5F5ohLeFy3JAVztENeyC0y2krpWdsZ8UK4bhHd48K758A-U56ICXgRC_-jDqxTI0u5DFStbtxLTTs8P-TQ3-iut5PSodwDmTdHXArtg6OG0XEWGMaOtvefPz6Ua6zXWK4r1dqFWAS438Zv4qcJszUjqjpw' },
+      { title: '100mm Silent Axial Bathroom Extractor Fan', sku: 'BBEW-FAN-100', cat: 'safety', tag: 'SAVE £6.00', now: '38.40', was: '44.40', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDr008sIxYEywnnIhjaSPXlCVGHHOCpOizw4pKs_AYGOdXdCCrhnpZccW-q25SVnCOlrgEtfBHynEa8IbpwxjnzdC9M68xO1IrtMPKMd6HcT0ESuugM0LZKEGgM54ChVp_WHehF-efutP7rzS1pR-33A3l96CNGWiAkO1iLBo-PH3T083RNQjRH-fsaQUYvXtpk1mTcDxqWUZJmd8y0KwhKJ1HR18F5XaAZ2AddpNc1S8-U5uJHdr2MU2i1' },
+      { title: 'IP65 PIR Architectural LED Floodlight 30W', sku: 'BBEW-FLD-30W', cat: 'lighting', tag: 'OFFER', now: '32.40', was: '38.40', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBssn_ZoaRyZlpF-uqtuQX4V6CveSgw5F7l9GadMR0o37RkTQGuiXaM67EIykAuJJWt2KEsXFLAGqD9FygY1BygGBEGAL9uABbdMbr8dlAct4mzUAhDeh6d4U9BLZQx9JHxepD5BBgZtct8Ho6KF6ncO2k6Dx8tpSPvj_j6_blhUoulQxoFhB3_CkFBqjK37Mw7-PMTMVQa1lS8MHQNTnIBpl_FNYTQXmwXqeNoG1jfNarnEot_lbxE8sm44fv1zFe7' },
+      { title: 'Grade D1 Optical Smoke Alarm (Twin Pack)', sku: 'BBEW-SMK-2PK', cat: 'safety', tag: 'SAVE £7.20', now: '55.20', was: '62.40', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCD7Z9J5aS6n9_q0PiVKc1C-USIs1X3tYbA7Hf4w3HHj1Yi1gXtiIC2y6cYBZFPIEX1BYSM5pc02qy3lmODcWi21oHRiyCrXrlnCt6WN6mPAIVD0H47T73YS5uSUOd8bUuoVuayZT6n7Kly0-ypuSfFWL6e_ti7gE1V8dN1QqwSe4KQ8kO_9nIEksmaNMfzrzoSESERWi7o5JUujmb0IAnjc-4ApKLWOQiSPj3Rma-83m2vtGIOkRMXUMo' },
+      { title: 'True-RMS Digital Clamp Multimeter 600A', sku: 'BBEW-TST-600', cat: 'safety', tag: 'OFFER', now: '114.00', was: '130.80', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCG6bci3clBs_05kvI0B9b2zXy38cIWilOnHXf91u8BBxtly4hyAKso_pVZLujtN4g_L2czWWjTXIehXaKwwYdPR3n13Mv84j1nifSKL_Hei4gEnB57I-rbYXLdnZ78dZ_se7wQfCrNF2w1uopVsXIJM94WYIJwOT77ppRiWFsQBvCM9JuATbBi_ws9GuzWjM9oNr4dg_bzvBKsO-TIl-9Yh5wYZg0uXCM4GqNpppZmtzgq_a9NhD5d' },
+      { title: 'Architectural Baffle Downlight 10W (Pack of 6)', sku: 'BBEW-LED-6PK', cat: 'lighting', tag: 'SAVE £12.00', now: '124.80', was: '136.80', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBvHxx5vAbgHqhIU1J_WlU6y51Gx1Zaiu8Cm8KGq6iXnEgUdUNHdY1Z0ohbkRTTlexYZaOWnDS1Ypyc1m4JCdTYtnQY2yLSrLapgNKCnYE1f_CjHwoI5s5hCcO5NrKm7h7IiTMMG_JaIdwrdTkZZWqCsVgSBjFar4ypN2NOLQIXdv5o4YB5lLDIklVcgkcOMNOu76E7-8oPE09d5hfJmTtZIVTpTCb6znrgMoXEYxwlwThdVXDAJUGrvBWeNaN0Ug' },
+      { title: '63A 30mA Type A RCD Incomer Module', sku: 'BBEW-RCD-63A', cat: 'switchgear', tag: 'OFFER', now: '29.40', was: '34.20', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDGs3bT_6nYFaCxkZ1rahfRwvuJVP-uOZq2fKWMcY1nWJz1Ird7MNgQOIsFKyEDYDQu-t2HSCi4KY-6gTwxKLeSKqW9lzzsIsidg-0Kd1nCFtAC864Hm7GPFchxLgjUOppHSVxjq18dl0VKWsnDAn17ro7a4O8UNqeYjCYqllvQGFyDng6QT7CBq9HRE7wCyhWp-1XqZpb7emhDBcmg3Qwwzf-KQj5IvxV2GItSLfZY8VC-u8DxGiMkC6sHlTtB' }
+    ];
+    let basket = 2;
+    function addToBasket() {
+      basket++;
+      document.getElementById('basketCount').textContent = basket;
+    }
+    function renderOffers() {
+      const cat = document.getElementById('offerCat').value;
+      const list = cat === 'all' ? OFFERS : OFFERS.filter(p => p.cat === cat);
+      document.getElementById('offerCount').textContent = list.length + ' eligible offers';
+      document.getElementById('offerGrid').innerHTML = list.map(p => `
+        <div class="rounded-lg border border-outline bg-surface p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="relative h-44 rounded-lg bg-surface-secondary overflow-hidden border border-outline">
+              <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-error text-on-error text-label-xs font-semibold">${p.tag}</span>
+            </div>
+            <p class="text-label-xs text-text-secondary tabular-nums">${p.sku} · In Stock</p>
+            <h2 class="text-title-sm font-semibold text-brand-black text-balance">${p.title}</h2>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-outline">
+            <div class="flex items-baseline gap-2">
+              <p class="text-title-md font-bold text-brand-black tabular-nums">£${p.now}</p>
+              <p class="text-body-sm text-text-secondary line-through tabular-nums">£${p.was}</p>
+              <span class="text-label-xs text-text-secondary">Incl. VAT</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="../bbew-product-desktop/BBEWProductDetailsDesktop.html" class="h-9 rounded-lg border border-outline bg-surface hover:bg-surface-secondary text-label-xs font-semibold flex items-center justify-center">Details</a>
+              <button type="button" onclick="addToBasket()" class="h-9 rounded-lg bg-primary hover:bg-primary-hover text-on-primary text-label-xs font-semibold">Add to Basket</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderOffers();
+  </script>
+
+
+</body></html>

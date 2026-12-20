@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Order — BBEW Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-hover': '#F2C900',
+        'primary-pressed': '#E6BD00',
+        'primary-soft': '#FFF9DB',
+        'on-primary-soft': '#111111',
+        'trade-badge': '#FFF3B0',
+        'on-trade-badge': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D1D1F',
+        'surface-secondary': '#F5F5F7',
+        'on-surface-secondary': '#1D1D1F',
+        'surface-dark': '#171717',
+        'on-surface-dark': '#FFFFFF',
+        'brand-black': '#111111',
+        'on-brand-black': '#FFFFFF',
+        'charcoal': '#27272A',
+        'on-charcoal': '#FFFFFF',
+        'text-secondary': '#6E6E73',
+        'outline': '#E5E5E7',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-soft': '#FEF3C7',
+      },
+      boxShadow: {
+        'card': '0 4px 20px rgba(0, 0, 0, 0.04)',
+        'modal': '0 24px 80px rgba(0, 0, 0, 0.12)',
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.04)',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', '"Inter"', 'sans-serif'],
+        'headline': ['"Manrope"', '"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'poppins': ['"Poppins"', 'sans-serif'],
+        'manrope': ['"Manrope"', 'sans-serif'],
+        'inter': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hover-menu': '180ms',
+        'drawer-enter': '260ms',
+        'modal-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-menu': '0ms',
+        'drawer-enter': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hover-menu': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+    .apple-glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Mobile Apple Glass Header -->
+  <header class="sticky top-0 z-40 apple-glass border-b border-outline">
+    <div class="px-page-margin-mobile h-14 flex items-center justify-between">
+      <a href="../bbew-home-mobile/BBEWStorefrontMobile.html" class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-sm bg-brand-black text-on-brand-black flex items-center justify-center font-bold text-label-xs">B</span>
+        <span class="text-title-md font-bold tracking-tight text-brand-black">BBEW</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full bg-trade-badge text-on-trade-badge text-label-xs font-semibold">Trade</span>
+        <button type="button" onclick="openMobileModal(&#39;mobileBasketDrawer&#39;)" class="h-9 px-3 rounded-full bg-primary text-on-primary text-label-xs font-semibold flex items-center gap-1.5">
+          <span>Basket</span>
+          <span id="mobileBasketBadge" class="px-1.5 py-0.5 rounded-full bg-brand-black text-on-brand-black font-bold leading-none">10</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Heading & Search -->
+  <section class="px-page-margin-mobile pt-4 pb-3 border-b border-outline space-y-3">
+    <div>
+      <p class="text-label-xs text-text-secondary">Home / Bulk Order</p>
+      <h1 class="text-headline-lg-mobile text-brand-black mt-0.5">Bulk ordering. Simplified.</h1>
+    </div>
+
+    <div class="flex items-center bg-surface border border-outline focus-within:border-brand-black rounded-xl h-12 px-3.5">
+      <svg class="w-4 h-4 text-text-secondary shrink-0 mr-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.64 5.64a7.5 7.5 0 0010.61 10.61z"></path></svg>
+      <input id="mobileSearch" type="text" oninput="renderMobileList()" placeholder="Search by product name, SKU, MPN..." class="w-full bg-transparent text-body-md text-on-surface placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openMobileModal(&#39;mobileFilterSheet&#39;)" class="h-9 px-3.5 rounded-xl border border-outline bg-surface text-label-xs font-semibold">Filters</button>
+        <button type="button" onclick="toggleMobileVat()" id="mVatBtn" class="h-9 px-3.5 rounded-xl border border-outline bg-surface text-label-xs font-semibold">Excl. VAT</button>
+      </div>
+      <span id="mResultCount" class="text-label-xs text-text-secondary font-medium">6 products</span>
+    </div>
+  </section>
+
+  <!-- Stacked Compact Mobile List View -->
+  <main class="flex-1 px-page-margin-mobile py-4 space-y-3" id="mobileListContainer"></main>
+
+  <!-- Mobile Footer -->
+  <footer class="border-t border-outline bg-surface-secondary px-page-margin-mobile py-8 text-body-sm text-text-secondary space-y-2 mt-4">
+    <div class="flex items-center gap-2 text-brand-black font-bold">
+      <span class="w-6 h-6 rounded-sm bg-brand-black text-on-brand-black flex items-center justify-center text-label-xs">B</span>
+      <span>BBEW UK</span>
+    </div>
+    <p class="text-balance">British Building &amp; Electrical Wholesale · VAT GB 842 1903 44</p>
+    <p>London Trade Desk: 020 7946 0821</p>
+  </footer>
+
+  <!-- Sticky Black Bottom Selection Bar -->
+  <div id="mStickyBar" class="fixed bottom-0 inset-x-0 z-40 bg-brand-black text-on-brand-black border-t border-charcoal px-page-margin-mobile py-3">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <span id="mSelMeta" class="text-label-xs text-surface-secondary/80 block">2 selected · 16 units</span>
+        <span id="mSelTotal" class="text-title-md font-bold text-primary">£208.92 <span class="text-label-xs font-normal text-surface-secondary">inc VAT</span></span>
+      </div>
+      <button type="button" onclick="mAddSelectedToBasket()" class="h-11 px-4 rounded-xl bg-primary text-on-primary text-label-xs font-semibold shrink-0">Add Selected</button>
+    </div>
+  </div>
+
+  <!-- Mobile Live Basket Drawer -->
+  <div id="mobileBasketDrawer" class="hidden fixed inset-0 z-50 bg-brand-black/40 backdrop-blur-sm flex items-end">
+    <div class="bg-surface w-full max-h-[777px] rounded-t-3xl flex flex-col overflow-hidden" data-stitch-vh="max-h-[777px]===max-h-[88vh]">
+      <div class="px-5 py-4 border-b border-outline flex items-center justify-between">
+        <h2 class="text-title-md font-bold text-brand-black">Shopping Basket</h2>
+        <button type="button" onclick="closeMobileModal(&#39;mobileBasketDrawer&#39;)" class="w-8 h-8 rounded-full bg-surface-secondary flex items-center justify-center">✕</button>
+      </div>
+      <div id="mBasketItems" class="flex-1 overflow-y-auto divide-y divide-outline px-5"></div>
+      <div class="p-5 border-t border-outline bg-surface space-y-3">
+        <div class="flex justify-between text-body-sm text-text-secondary"><span>Delivery</span><span>Calculated at checkout</span></div>
+        <div class="flex justify-between text-title-sm font-bold text-brand-black"><span>Basket Total (Incl. VAT)</span><span id="mBasketTotal">£0.00</span></div>
+        <button type="button" onclick="window.location.href=&#39;../bbew-checkout-account-mobile/BBEWCheckoutAccountMobile.html&#39;" class="w-full h-12 rounded-xl bg-primary text-on-primary text-label-md font-semibold">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Filter Bottom Sheet -->
+  <div id="mobileFilterSheet" class="hidden fixed inset-0 z-50 bg-brand-black/40 backdrop-blur-sm flex items-end">
+    <div class="bg-surface w-full rounded-t-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-title-md font-bold text-brand-black">Filter Catalogue</h3>
+        <button type="button" onclick="closeMobileModal(&#39;mobileFilterSheet&#39;)" class="w-8 h-8 rounded-full bg-surface-secondary flex items-center justify-center">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-label-sm">
+        <button type="button" onclick="setMobileCat(&#39;All&#39;)" class="h-10 rounded-xl border border-outline bg-surface-secondary font-semibold">All Categories</button>
+        <button type="button" onclick="setMobileCat(&#39;Lighting&#39;)" class="h-10 rounded-xl border border-outline font-medium">Lighting</button>
+        <button type="button" onclick="setMobileCat(&#39;Wiring Accessories&#39;)" class="h-10 rounded-xl border border-outline font-medium">Wiring</button>
+        <button type="button" onclick="setMobileCat(&#39;Circuit Protection&#39;)" class="h-10 rounded-xl border border-outline font-medium">Circuit Protection</button>
+        <button type="button" onclick="setMobileCat(&#39;Cables &amp; Cable Management&#39;)" class="h-10 rounded-xl border border-outline font-medium">Cables</button>
+        <button type="button" onclick="setMobileCat(&#39;Smart Controls &amp; Safety&#39;)" class="h-10 rounded-xl border border-outline font-medium">Smart Controls</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="cfbe23445550473f===../../images/prod_led_downlight.jpg|||ed5f3d3f593df77e===../../images/prod_double_socket.jpg|||050c6f58fbbd168b===../../images/prod_consumer_unit.jpg|||46048eb9470d5c98===../../images/prod_armoured_cable.jpg|||da22fdf85267e634===../../images/prod_mcb_breaker.jpg|||badbc47214da2383===../../images/prod_smart_thermostat.jpg">
+    const PRODUCTS = [
+      { sku: 'BBEW-LED-008', brand: 'Ansell', cat: 'Lighting', title: 'Fire Rated LED Downlight 8W', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbFd5WMronyw9Pcc3M1oV7qQt2VKqA8AdAJVDruFsThvlL5KPedPiGK9ufTCFQJu2nNvS56nXbVgdZFejW1EHEXXerny5dP7pGRiWJ4sQsWXaeTUczlh70rFQU7TceRJm4oQb5PEkmh7AJkpnbm6T2t2yqubhmQX4A9vTcmMV0DevcTrKJS04ythSA_SK-CmQH23IDXpJs2Tp_2cw_XD444RpkS9Qcpbrvw534Ii2o1I9lwuogqsJuV9Q_gA', avail: 'In Stock', tradePrice: 10.00, options: ['3000K | White', '4000K | White'] },
+      { sku: 'BBEW-SOC-022', brand: 'BG Electrical', cat: 'Wiring Accessories', title: '13A Switched Socket + USB-C PD', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBFaMsJjACil19GQUNb0m8kJMyoETH2LnFD9JeTbrW_jthm8X2Iv718_tmsZOHn6yBHSCKSpbgz1nffqz_CQaI3JW6VtL6aAbFREnpVl7NeTFSrIGYD5rOnMyDWiHeMYQM3fXh-Mcj2O15pjI3MgHxouNf4pGuNZbgFIgvUjP0ZmTaxdnIDIZ-kbGXN0gO0Bn6JqFOlx6JD9i24M9gBuWhcLvc2ICpTGAyWye_LkBJwveTFCYEOrSnwQvghg', avail: 'In Stock', tradePrice: 18.20, options: ['Brushed Steel', 'Matt Black'] },
+      { sku: 'BBEW-CU-110', brand: 'Hager', cat: 'Circuit Protection', title: '10-Way Dual-SPD Consumer Unit', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA1hw0zOuXA3FjIUSKs1DBb0kt8EpSG3d5xVM-JeZwIGTExIql1YZFZm0r6RLLY5otAm52BOEoIHSzz8X5zmOP_9Pj0yviONyrKJjGNkQeijXctn7KVBX989f_bmkgy5JUvOAZzJAB6fpgARlCYJ75UIY2VV1OKBQGZ9bqFeB7qbEBY_FKAtsCIqtDuNmNM-4S_uJuMrFS_yS8h0xHZXwfyzEReqGDKc3ReSSzqe6Dyu4_MJhFye2yC7mgGcQ', avail: 'In Stock', tradePrice: 112.00, options: ['10-Way + SPD', '14-Way + SPD'] },
+      { sku: 'BBEW-CAB-694', brand: 'Prysmian', cat: 'Cables & Cable Management', title: '6943X 3-Core SWA Cable 2.5mm²', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDB0ZtYL_quGKcNsrTN6dJb69_8ryimO7iCDLJaPStbhkUKuCb88ey3_CVVJxSlXwa3etrcdop-9iwJDBaUtylhB2KbvvgkEQAbTsGDfRHA-GE0wgy6E8_Y6S_i2GTwxsCpuSLLWuqwST1S8LW9wimGMqAyTIY6Twpsqjqf4wzAO1SVV3_qSYlLe8AXHS-FuEhkgwIYdRvaNIJJECXrZG5SpLAI37i1Uj7Y-cVVPGygzVle7A7lPxS_U0K23rY', avail: 'In Stock', tradePrice: 76.50, options: ['50m Drum', '100m Drum'] },
+      { sku: 'BBEW-RCBO-032', brand: 'Hager', cat: 'Circuit Protection', title: '32A Type A Bi-Directional RCBO', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGlM2EVpMY5kjSEShaaumhsJnMHGP3iMwJFQVU04fBI7C2RkRRQ-6hA9drEwY48EyypzTPDlStRu9urjfB83R7_Ltc2y2UMBlGWAd9ODtL32z42SWg8sm8kIqICYaCGWuXl3HkpjsOd0cvUD_xJ5ed9E7KcGu7HQGs64ra_toa1UZGrouMunlhJGcsO8AQ2_ImC1iO4Hp3yNgtgxMmLvWCFP-dy7pjquxmhhBCdoQuZMTSuk9T1rXNGUA', avail: 'Low Stock', tradePrice: 17.40, options: ['32A Type B', '16A Type B'] },
+      { sku: 'BBEW-THM-010', brand: 'Aico', cat: 'Smart Controls & Safety', title: 'Smart Programmable Thermostat', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBpbxEvztlZbsVaj9CDHc2rujxWLFYwsEkjgfqNNC8a1TZO5-eB9zuDeWRZ2cQYhb8l8MFraq_j1JdCbFh8bgH7OkvwGjBAPoKZDMUf5F5ohLeFy3JAVztENeyC0y2krpWdsZ8UK4bhHd48K758A-U56ICXgRC_-jDqxTI0u5DFStbtxLTTs8P-TQ3-iut5PSodwDmTdHXArtg6OG0XEWGMaOtvefPz6Ua6zXWK4r1dqFWAS438Zv4qcJszUjqjpw', avail: 'In Stock', tradePrice: 104.00, options: ['Stainless Steel', 'Matt Black'] }
+    ];
+
+    let mCat = 'All';
+    let mVatIncl = false;
+    let mSelected = new Set(['BBEW-LED-008', 'BBEW-SOC-022']);
+    let mRows = {};
+    PRODUCTS.forEach(p => mRows[p.sku] = { opt: p.options[0], qty: p.sku === 'BBEW-LED-008' ? 10 : (p.sku === 'BBEW-SOC-022' ? 6 : 1) });
+    let mBasket = [{ sku: 'BBEW-LED-008', opt: '3000K | White', qty: 10 }];
+
+    function setMobileCat(c) { mCat = c; closeMobileModal('mobileFilterSheet'); renderMobileList(); }
+    function toggleMobileVat() { mVatIncl = !mVatIncl; document.getElementById('mVatBtn').textContent = mVatIncl ? 'Incl. VAT' : 'Excl. VAT'; renderMobileList(); }
+    function openMobileModal(id) { document.getElementById(id).classList.remove('hidden'); if (id === 'mobileBasketDrawer') renderMobileBasket(); }
+    function closeMobileModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function renderMobileList() {
+      const q = document.getElementById('mobileSearch').value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => (mCat === 'All' || p.cat === mCat) && (!q || `${p.title} ${p.sku} ${p.brand}`.toLowerCase().includes(q)));
+      document.getElementById('mResultCount').textContent = `${filtered.length} products`;
+      document.getElementById('mobileListContainer').innerHTML = filtered.map(p => {
+        const r = mRows[p.sku];
+        const unit = mVatIncl ? p.tradePrice * 1.2 : p.tradePrice;
+        const checked = mSelected.has(p.sku);
+        return `
+          <div class="rounded-2xl border border-outline bg-surface p-3.5 space-y-3">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="if(this.checked)mSelected.add('${p.sku}');else mSelected.delete('${p.sku}');renderMobileBar();" class="w-4 h-4 accent-[#111111] rounded shrink-0" />
+              <div class="w-16 h-16 rounded-xl bg-surface-secondary shrink-0 flex items-center justify-center p-1.5">
+                <img src="${p.img}" alt="${p.title}" class="w-full h-full object-contain mix-blend-multiply" />
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-label-xs text-text-secondary font-medium">${p.sku}</span>
+                  <span class="text-label-xs font-semibold ${p.avail === 'Low Stock' ? 'text-[#92400E]' : 'text-success'}">${p.avail}</span>
+                </div>
+                <h3 class="text-title-sm font-semibold text-brand-black truncate mt-0.5">${p.title}</h3>
+                <span class="text-title-sm font-bold text-brand-black block mt-0.5">£${unit.toFixed(2)} <span class="text-label-xs font-normal text-text-secondary">${mVatIncl ? 'Incl. VAT' : 'Excl. VAT'}</span></span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline">
+              <select onchange="mRows['${p.sku}'].opt=this.value" class="h-9 px-2 rounded-lg border border-outline bg-surface text-label-xs flex-1 min-w-0">
+                ${p.options.map(o => `<option ${o === r.opt ? 'selected' : ''}>${o}</option>`).join('')}
+              </select>
+              <div class="inline-flex items-center border border-outline rounded-lg h-9 px-1 shrink-0">
+                <button type="button" onclick="mRows['${p.sku}'].qty=Math.max(1,mRows['${p.sku}'].qty-1);renderMobileList();renderMobileBar();" class="w-6 h-6 font-semibold">-</button>
+                <span class="px-2 text-label-xs font-semibold">${r.qty}</span>
+                <button type="button" onclick="mRows['${p.sku}'].qty+=1;renderMobileList();renderMobileBar();" class="w-6 h-6 font-semibold">+</button>
+              </div>
+              <button type="button" onclick="mAddOne('${p.sku}')" class="h-9 px-3.5 rounded-xl bg-primary text-on-primary text-label-xs font-semibold shrink-0">Add</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function mAddOne(sku) {
+      const r = mRows[sku];
+      const ex = mBasket.find(b => b.sku === sku && b.opt === r.opt);
+      if (ex) ex.qty += r.qty; else mBasket.push({ sku, opt: r.opt, qty: r.qty });
+      updateMobileBadge();
+    }
+
+    function mAddSelectedToBasket() {
+      mSelected.forEach(sku => mAddOne(sku));
+      mSelected.clear();
+      renderMobileList();
+      renderMobileBar();
+    }
+
+    function updateMobileBadge() {
+      document.getElementById('mobileBasketBadge').textContent = mBasket.reduce((a, b) => a + b.qty, 0);
+    }
+
+    function renderMobileBar() {
+      const bar = document.getElementById('mStickyBar');
+      if (!mSelected.size) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      let units = 0, net = 0;
+      mSelected.forEach(sku => {
+        const p = PRODUCTS.find(x => x.sku === sku);
+        const r = mRows[sku];
+        units += r.qty;
+        net += p.tradePrice * r.qty;
+      });
+      document.getElementById('mSelMeta').textContent = `${mSelected.size} selected · ${units} units`;
+      document.getElementById('mSelTotal').innerHTML = `£${(net * 1.2).toFixed(2)} <span class="text-label-xs font-normal text-surface-secondary">inc VAT</span>`;
+    }
+
+    function renderMobileBasket() {
+      let net = 0;
+      document.getElementById('mBasketItems').innerHTML = mBasket.map(b => {
+        const p = PRODUCTS.find(x => x.sku === b.sku);
+        const line = p.tradePrice * b.qty;
+        net += line;
+        return `<div class="py-3 flex justify-between"><div><p class="text-label-sm font-semibold text-brand-black">${p.title}</p><p class="text-label-xs text-text-secondary">${b.opt} · Qty ${b.qty}</p></div><span class="text-label-sm font-bold">£${line.toFixed(2)}</span></div>`;
+      }).join('');
+      document.getElementById('mBasketTotal').textContent = `£${(net * 1.2).toFixed(2)}`;
+    }
+
+    renderMobileList();
+    renderMobileBar();
+  </script>
+
+
+</body></html>

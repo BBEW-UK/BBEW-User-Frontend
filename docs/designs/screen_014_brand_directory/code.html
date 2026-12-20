@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Directory — BBEW UK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-hover': '#F2C900',
+        'primary-pressed': '#E6BD00',
+        'primary-soft': '#FFF9DB',
+        'on-primary-soft': '#111111',
+        'trade-badge': '#FFF3B0',
+        'on-trade-badge': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D1D1F',
+        'surface-secondary': '#F5F5F7',
+        'on-surface-secondary': '#1D1D1F',
+        'surface-dark': '#171717',
+        'on-surface-dark': '#FFFFFF',
+        'brand-black': '#111111',
+        'on-brand-black': '#FFFFFF',
+        'charcoal': '#27272A',
+        'on-charcoal': '#FFFFFF',
+        'text-secondary': '#6E6E73',
+        'outline': '#E5E5E7',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-soft': '#FEF3C7',
+      },
+      boxShadow: {
+        'card': '0 4px 20px rgba(0, 0, 0, 0.04)',
+        'modal': '0 24px 80px rgba(0, 0, 0, 0.12)',
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.04)',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', '"Inter"', 'sans-serif'],
+        'headline': ['"Manrope"', '"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'poppins': ['"Poppins"', 'sans-serif'],
+        'manrope': ['"Manrope"', 'sans-serif'],
+        'inter': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hover-menu': '180ms',
+        'drawer-enter': '260ms',
+        'modal-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-menu': '0ms',
+        'drawer-enter': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hover-menu': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F5F5F7; color: #1D1D1F; }
+    .apple-glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); }
+  </style>
+</head>
+<body class="bg-surface-secondary text-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 apple-glass border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-6">
+        <a href="../bbew-home-desktop/BBEWStorefrontDesktop.html" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-sm bg-brand-black text-on-brand-black flex items-center justify-center font-bold text-label-md">B</span>
+          <span class="text-title-md font-bold tracking-tight text-brand-black">BBEW</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-5 text-label-md text-text-secondary">
+          <a href="../bbew-explore-desktop/BBEWExploreDesktop.html" class="hover:text-brand-black">Explore</a>
+          <a href="../bbew-screen-014-brand-directory/Screen014BrandDirectory.html" class="text-brand-black font-semibold">Brands</a>
+          <a href="../bbew-screen-016-featured-collection/Screen016FeaturedCollection.html" class="hover:text-brand-black">Featured</a>
+          <a href="../bbew-screen-017-offers-collection/Screen017OffersCollection.html" class="hover:text-brand-black">Offers</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="../bbew-auth-customer-desktop/BBEWCustomerAuthDesktop.html" class="h-10 px-4 rounded-lg border border-outline bg-surface text-label-sm font-semibold flex items-center hover:bg-surface-secondary">Sign In</a>
+        <a href="../bbew-basket-desktop/BBEWShoppingBasketDesktop.html" class="h-10 px-4 rounded-lg bg-brand-black text-on-brand-black text-label-sm font-semibold flex items-center">Basket</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-10 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-label-sm text-text-secondary flex items-center gap-2">
+      <a href="../bbew-home-desktop/BBEWStorefrontDesktop.html" class="hover:text-brand-black">Home</a><span>/</span>
+      <span class="text-brand-black font-medium">Brand Directory</span>
+    </nav>
+
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="space-y-1">
+        <h1 class="text-headline-lg text-brand-black">Authorised UK Electrical Brands</h1>
+        <p class="text-body-md text-text-secondary">Browse verified manufacturers stocked by BBEW across switchgear, lighting, cable and test gear.</p>
+      </div>
+      <input id="brandSearch" type="text" oninput="filterBrands()" placeholder="Search brands (e.g. Schneider, Hager, Aico)..." class="w-full sm:w-80 h-11 px-4 rounded-lg border border-outline bg-surface text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    </div>
+
+    <!-- Alphabetical & Category Filter Bar -->
+    <div class="rounded-lg border border-outline bg-surface p-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by starting letter">
+        <button type="button" onclick="setLetter(&#39;ALL&#39;, this)" class="alpha-btn h-8 px-3 rounded-sm bg-brand-black text-on-brand-black text-label-xs font-semibold">ALL</button>
+        <button type="button" onclick="setLetter(&#39;A&#39;, this)" class="alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary">A</button>
+        <button type="button" onclick="setLetter(&#39;B&#39;, this)" class="alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary">B</button>
+        <button type="button" onclick="setLetter(&#39;E&#39;, this)" class="alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary">E</button>
+        <button type="button" onclick="setLetter(&#39;H&#39;, this)" class="alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary">H</button>
+        <button type="button" onclick="setLetter(&#39;M&#39;, this)" class="alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary">M</button>
+        <button type="button" onclick="setLetter(&#39;P&#39;, this)" class="alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary">P</button>
+        <button type="button" onclick="setLetter(&#39;S&#39;, this)" class="alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary">S</button>
+        <button type="button" onclick="setLetter(&#39;V&#39;, this)" class="alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary">V</button>
+      </div>
+      <select id="brandCat" onchange="filterBrands()" class="h-9 px-3 rounded-lg border border-outline bg-surface text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <option value="all">All Categories</option>
+        <option value="switchgear">Switchgear &amp; Protection</option>
+        <option value="lighting">Architectural Lighting</option>
+        <option value="cables">Cables &amp; Containment</option>
+        <option value="safety">Fire, Heating &amp; Test</option>
+      </select>
+    </div>
+
+    <!-- Brand Grid with SVG Brand Marks -->
+    <section id="brandGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+      <a href="../bbew-screen-015-brand-detail/Screen015BrandDetail.html" data-letter="A" data-cat="safety" class="brand-card rounded-lg border border-outline bg-surface p-6 hover:border-brand-black transition-colors flex flex-col justify-between gap-4">
+        <div class="h-12 flex items-center">
+          <svg viewBox="0 0 140 36" class="h-8 w-auto" aria-label="Aico logo"><rect x="0" y="4" width="28" height="28" rx="6" fill="#111111"></rect><path d="M8 24 L14 10 L20 24 M10.5 19 H17.5" stroke="#FFD600" stroke-width="2.4" fill="none" stroke-linecap="round"></path><text x="38" y="25" font-family="Inter, sans-serif" font-weight="700" font-size="20" fill="#111111">Aico</text></svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-title-md font-bold text-brand-black">Aico</h2>
+          <p class="text-body-sm text-text-secondary">BS 5839-6 smoke, heat &amp; CO alarms.</p>
+        </div>
+        <span class="text-label-sm font-semibold text-brand-black">View Brand →</span>
+      </a>
+
+      <a href="../bbew-screen-015-brand-detail/Screen015BrandDetail.html" data-letter="A" data-cat="lighting" class="brand-card rounded-lg border border-outline bg-surface p-6 hover:border-brand-black transition-colors flex flex-col justify-between gap-4">
+        <div class="h-12 flex items-center">
+          <svg viewBox="0 0 180 36" class="h-8 w-auto" aria-label="Ansell Lighting logo"><circle cx="14" cy="18" r="12" fill="#111111"></circle><circle cx="14" cy="18" r="5" fill="#FFD600"></circle><text x="34" y="24" font-family="Inter, sans-serif" font-weight="700" font-size="17" fill="#111111">Ansell</text></svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-title-md font-bold text-brand-black">Ansell Lighting</h2>
+          <p class="text-body-sm text-text-secondary">Architectural LED downlights &amp; floodlights.</p>
+        </div>
+        <span class="text-label-sm font-semibold text-brand-black">View Brand →</span>
+      </a>
+
+      <a href="../bbew-screen-015-brand-detail/Screen015BrandDetail.html" data-letter="B" data-cat="switchgear" class="brand-card rounded-lg border border-outline bg-surface p-6 hover:border-brand-black transition-colors flex flex-col justify-between gap-4">
+        <div class="h-12 flex items-center">
+          <svg viewBox="0 0 160 36" class="h-8 w-auto" aria-label="BG Electrical logo"><rect x="0" y="4" width="36" height="28" rx="6" fill="#111111"></rect><text x="7" y="24" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">BG</text><text x="44" y="24" font-family="Inter, sans-serif" font-weight="600" font-size="16" fill="#111111">Electrical</text></svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-title-md font-bold text-brand-black">BG Electrical</h2>
+          <p class="text-body-sm text-text-secondary">Screwless sockets, switches &amp; weatherproof.</p>
+        </div>
+        <span class="text-label-sm font-semibold text-brand-black">View Brand →</span>
+      </a>
+
+      <a href="../bbew-screen-015-brand-detail/Screen015BrandDetail.html" data-letter="E" data-cat="switchgear" class="brand-card rounded-lg border border-outline bg-surface p-6 hover:border-brand-black transition-colors flex flex-col justify-between gap-4">
+        <div class="h-12 flex items-center">
+          <svg viewBox="0 0 150 36" class="h-8 w-auto" aria-label="Eaton logo"><rect x="0" y="6" width="24" height="24" rx="4" fill="#111111"></rect><rect x="5" y="11" width="14" height="3" fill="#FFD600"></rect><rect x="5" y="16.5" width="10" height="3" fill="#FFFFFF"></rect><rect x="5" y="22" width="14" height="3" fill="#FFFFFF"></rect><text x="32" y="25" font-family="Inter, sans-serif" font-weight="700" font-size="20" fill="#111111">EATON</text></svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-title-md font-bold text-brand-black">Eaton</h2>
+          <p class="text-body-sm text-text-secondary">Commercial distribution &amp; MEM switchgear.</p>
+        </div>
+        <span class="text-label-sm font-semibold text-brand-black">View Brand →</span>
+      </a>
+
+      <a href="../bbew-screen-015-brand-detail/Screen015BrandDetail.html" data-letter="H" data-cat="switchgear" class="brand-card rounded-lg border border-outline bg-surface p-6 hover:border-brand-black transition-colors flex flex-col justify-between gap-4">
+        <div class="h-12 flex items-center">
+          <svg viewBox="0 0 150 36" class="h-8 w-auto" aria-label="Hager logo"><rect x="0" y="6" width="24" height="24" rx="4" fill="#111111"></rect><path d="M7 11 V25 M17 11 V25 M7 18 H17" stroke="#FFFFFF" stroke-width="2.5"></path><text x="32" y="25" font-family="Inter, sans-serif" font-weight="700" font-size="20" fill="#111111">hager</text></svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-title-md font-bold text-brand-black">Hager</h2>
+          <p class="text-body-sm text-text-secondary">Design 10/30 consumer units &amp; RCBOs.</p>
+        </div>
+        <span class="text-label-sm font-semibold text-brand-black">View Brand →</span>
+      </a>
+
+      <a href="../bbew-screen-015-brand-detail/Screen015BrandDetail.html" data-letter="M" data-cat="safety" class="brand-card rounded-lg border border-outline bg-surface p-6 hover:border-brand-black transition-colors flex flex-col justify-between gap-4">
+        <div class="h-12 flex items-center">
+          <svg viewBox="0 0 150 36" class="h-8 w-auto" aria-label="Megger logo"><circle cx="14" cy="18" r="12" fill="#111111"></circle><path d="M8 23 L11 13 L14 19 L17 13 L20 23" stroke="#FFD600" stroke-width="2" fill="none" stroke-linejoin="round"></path><text x="34" y="24" font-family="Inter, sans-serif" font-weight="700" font-size="18" fill="#111111">Megger</text></svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-title-md font-bold text-brand-black">Megger</h2>
+          <p class="text-body-sm text-text-secondary">Multifunction testers &amp; clamp meters.</p>
+        </div>
+        <span class="text-label-sm font-semibold text-brand-black">View Brand →</span>
+      </a>
+
+      <a href="../bbew-screen-015-brand-detail/Screen015BrandDetail.html" data-letter="P" data-cat="cables" class="brand-card rounded-lg border border-outline bg-surface p-6 hover:border-brand-black transition-colors flex flex-col justify-between gap-4">
+        <div class="h-12 flex items-center">
+          <svg viewBox="0 0 170 36" class="h-8 w-auto" aria-label="Prysmian logo"><rect x="0" y="6" width="24" height="24" rx="12" fill="#111111"></rect><circle cx="12" cy="18" r="4" fill="#FFD600"></circle><text x="32" y="24" font-family="Inter, sans-serif" font-weight="700" font-size="17" fill="#111111">Prysmian</text></svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-title-md font-bold text-brand-black">Prysmian</h2>
+          <p class="text-body-sm text-text-secondary">BASEC-approved SWA &amp; twin-and-earth cable.</p>
+        </div>
+        <span class="text-label-sm font-semibold text-brand-black">View Brand →</span>
+      </a>
+
+      <a href="../bbew-screen-015-brand-detail/Screen015BrandDetail.html" data-letter="S" data-cat="switchgear" class="brand-card rounded-lg border border-outline bg-surface p-6 hover:border-brand-black transition-colors flex flex-col justify-between gap-4">
+        <div class="h-12 flex items-center">
+          <svg viewBox="0 0 190 36" class="h-8 w-auto" aria-label="Schneider Electric logo"><rect x="0" y="6" width="24" height="24" rx="4" fill="#166534"></rect><path d="M16 12 C10 12 8 15 12 18 C16 21 14 24 8 24" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"></path><text x="32" y="24" font-family="Inter, sans-serif" font-weight="700" font-size="17" fill="#111111">Schneider</text></svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-title-md font-bold text-brand-black">Schneider Electric</h2>
+          <p class="text-body-sm text-text-secondary">Acti9, Easy9 &amp; Lisse wiring accessories.</p>
+        </div>
+        <span class="text-label-sm font-semibold text-brand-black">View Brand →</span>
+      </a>
+    </section>
+
+    <div id="brandEmpty" class="hidden rounded-lg border border-outline bg-surface p-10 text-center space-y-2">
+      <p class="text-title-md font-bold text-brand-black">No matching brands</p>
+      <p class="text-body-sm text-text-secondary">Select ALL or clear your search filter.</p>
+    </div>
+  </main>
+
+  <script>
+    let activeLetter = 'ALL';
+    function setLetter(l, btn) {
+      activeLetter = l;
+      document.querySelectorAll('.alpha-btn').forEach(b => {
+        b.className = 'alpha-btn h-8 px-2.5 rounded-sm border border-outline text-label-xs font-semibold hover:bg-surface-secondary';
+      });
+      btn.className = 'alpha-btn h-8 px-3 rounded-sm bg-brand-black text-on-brand-black text-label-xs font-semibold';
+      filterBrands();
+    }
+    function filterBrands() {
+      const q = document.getElementById('brandSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('brandCat').value;
+      let shown = 0;
+      document.querySelectorAll('.brand-card').forEach(c => {
+        const okL = activeLetter === 'ALL' || c.dataset.letter === activeLetter;
+        const okC = cat === 'all' || c.dataset.cat === cat;
+        const okQ = !q || c.textContent.toLowerCase().includes(q);
+        const ok = okL && okC && okQ;
+        c.classList.toggle('hidden', !ok);
+        if (ok) shown++;
+      });
+      document.getElementById('brandEmpty').classList.toggle('hidden', shown > 0);
+    }
+  </script>
+
+
+</body></html>

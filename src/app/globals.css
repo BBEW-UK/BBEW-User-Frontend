@@ -1,0 +1,511 @@
+@import "tailwindcss";
+
+/*
+ * BBEW storefront design tokens. See docs/design-system.md and ADR 0002.
+ *
+ * Sources, in order of authority:
+ *   1. docs/BBEW_Website_Style_Guide.pdf (the client's designer): colours, fonts, the
+ *      full type scale with its weights (450–700) and the yellow button rule.
+ *   2. docs/designs/ (Stitch): layout, components, radii, spacing, glass surfaces,
+ *      elevation, motion and semantic tag colours where the guide is silent.
+ *
+ * Every colour, radius, shadow, font, size and weight the UI uses comes from this file.
+ * Components never use raw hex values, raw shadow-* values or arbitrary text sizes.
+ *
+ * House rules: no gradients. Shadows only through the elevation tokens (shadow-card,
+ * shadow-pop, shadow-modal, shadow-glass).
+ *
+ * Themes: light is the default (:root). [data-theme='dark'] redefines the same colour
+ * variables. The inline script in app/layout.js sets data-theme on <html> before first
+ * paint; src/lib/theme/ keeps it in sync. Every colour token MUST have a value in both
+ * blocks. The designs are light only: dark values are derived and contrast-checked
+ * (docs/design-system.md#themes).
+ *
+ * Yellow is a fill, never a text colour on white: bg-primary with text-on-primary.
+ * For brand-coloured text and icons use text-primary-ink.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+/* Short windows (most laptops once the browser's own bars are counted): the contact
+   page tightens its spacing so the whole card fits without scrolling. */
+@custom-variant short (@media (max-height: 47.5rem));
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces (guide: Background #FFFFFF, Panels #F3F3EF, Warm panels #FBF3E4) */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --panel: #f3f3ef;
+  --panel-warm: #fbf3e4;
+  --surface-hover: #ebece6;
+  --surface-press: #e2e3dc;
+
+  /* Lines (guide: Dividers #E3E4DD) */
+  --border: #e3e4dd;
+  --border-strong: #c8cac1;
+
+  /* Text (guide: Main text #191A18, Captions #5D605A) */
+  --fg: #191a18;
+  --fg-muted: #5d605a;
+
+  /* Brand yellow (guide: #FFCE20, #FFDB54 on hover, always #191A18 text on it) */
+  --primary: #ffce20;
+  --primary-hover: #ffdb54;
+  --primary-press: #f2c000;
+  --on-primary: #191a18;
+  --primary-soft: #fbf3e4;
+  --primary-ink: #7a5c00;
+
+  /* Coming soon page (docs/Coming_Soon_Draft_1.pdf). The yellow panel stays yellow in
+     both themes, so the two shades drawn on it keep their values in dark. */
+  --primary-deep: #eebb00; /* swooshes and B marks on the yellow panel */
+  --panel-warm-mark: #fffaeb; /* B mark on the warm panel */
+
+  /* Ink: the designs' brand-black surfaces (announcement bar, All Categories trigger,
+     dark promotional cards, best-seller tag) */
+  --ink: #191a18;
+  --ink-hover: #2a2b28;
+  --on-ink: #ffffff;
+
+  /* Trade-exclusive tag (Stitch; the guide has no value for it) */
+  --trade: #fff3b0;
+  --on-trade: #191a18;
+
+  /* Keyboard focus (guide: Focus ring #375FC1) */
+  --focus: #375fc1;
+
+  /* Status and merchandising tags (Stitch semantic colours). Status only, never decoration. */
+  --success: #166534;
+  --success-soft: #ecfdf3;
+  --on-success: #ffffff;
+  --danger: #b91c1c;
+  --danger-soft: #fff1f0;
+  --on-danger: #ffffff;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+
+  /* Frosted glass (Stitch .glass-white / .glass-dark): sticky header, mega menu,
+     filter toolbar, basket drawer, comparison tray. Never behind specs or photos. */
+  --glass: rgb(255 255 255 / 0.88);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-ink: rgb(25 26 24 / 0.9);
+  /* Clear frosted glass on brand colour (coming soon page: logo strip, Call us, email).
+     Thin enough that the yellow and the shapes behind show through, blurred. */
+  --glass-bright: rgb(255 255 255 / 0.42);
+  --glass-bright-border: rgb(255 255 255 / 0.75);
+
+  /* Backdrop behind drawers and dialogs */
+  --overlay: rgb(25 26 24 / 0.45);
+
+  /* Elevation (Stitch: card, glass, modal; pop is for menus and popovers) */
+  --elev-card: 0 4px 20px rgb(25 26 24 / 0.04);
+  --elev-pop: 0 12px 32px -8px rgb(25 26 24 / 0.16), 0 2px 6px -2px rgb(25 26 24 / 0.06);
+  --elev-modal: 0 24px 80px rgb(25 26 24 / 0.12);
+  --elev-glass: 0 8px 32px rgb(25 26 24 / 0.04);
+}
+
+/*
+ * Dark theme (derived; the guide and the designs are light only). Warm dark greys built
+ * from the guide's #191A18, the same yellow, and a lighter focus blue. WCAG AA checked:
+ * fg 15.2:1 and muted 8.2:1 on surface, muted 7.5:1 on panel; primary-ink 11.4:1;
+ * focus 6.8:1; status colours ≥ 5.9:1 on their soft fills; on-trade 10.1:1.
+ */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #121311;
+  --surface: #1c1d1b;
+  --panel: #232421;
+  --panel-warm: #2d2610;
+  --surface-hover: #2a2b28;
+  --surface-press: #333430;
+
+  --border: #2e2f2c;
+  --border-strong: #4a4c47;
+
+  --fg: #f3f3ef;
+  --fg-muted: #b3b5ad;
+
+  --primary: #ffce20;
+  --primary-hover: #ffdb54;
+  --primary-press: #f2c000;
+  --on-primary: #191a18;
+  --primary-soft: #2d2610;
+  --primary-ink: #ffce20;
+
+  --primary-deep: #eebb00;
+  --panel-warm-mark: #352d14;
+
+  --ink: #262724;
+  --ink-hover: #30312e;
+  --on-ink: #f3f3ef;
+
+  --trade: #3a3112;
+  --on-trade: #ffe27a;
+
+  --focus: #86a3ee;
+
+  --success: #30d158;
+  --success-soft: #0e2a17;
+  --on-success: #0b1f10;
+  --danger: #ff6961;
+  --danger-soft: #351311;
+  --on-danger: #2b0806;
+  --warning: #ff9f0a;
+  --warning-soft: #2e1e06;
+
+  --glass: rgb(28 29 27 / 0.82);
+  --glass-border: rgb(255 255 255 / 0.06);
+  --glass-ink: rgb(12 13 11 / 0.9);
+  /* Only used on brand-coloured surfaces, which stay light in dark mode */
+  --glass-bright: rgb(255 255 255 / 0.42);
+  --glass-bright-border: rgb(255 255 255 / 0.75);
+
+  --overlay: rgb(0 0 0 / 0.6);
+
+  --elev-card: 0 4px 20px rgb(0 0 0 / 0.4);
+  --elev-pop: 0 12px 32px -8px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --elev-modal: 0 24px 80px rgb(0 0 0 / 0.7);
+  --elev-glass: 0 8px 32px rgb(0 0 0 / 0.35);
+}
+
+/*
+ * Theme-independent tokens. The font variables come from next/font in app/layout.js:
+ * Fraunces for page and section titles, Archivo (variable) for everything else.
+ */
+:root {
+  --font-stack-body: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Arial, sans-serif;
+  --font-stack-title: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-stack-code: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Motion (Stitch): restrained, transform/opacity/colour only */
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  /* Colours */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-panel-warm: var(--panel-warm);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-press: var(--surface-press);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-press: var(--primary-press);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-deep: var(--primary-deep);
+  --color-panel-warm-mark: var(--panel-warm-mark);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-on-ink: var(--on-ink);
+  --color-trade: var(--trade);
+  --color-on-trade: var(--on-trade);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-on-success: var(--on-success);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-glass-ink: var(--glass-ink);
+  --color-glass-bright: var(--glass-bright);
+  --color-glass-bright-border: var(--glass-bright-border);
+  --color-overlay: var(--overlay);
+
+  /* Elevation */
+  --shadow-card: var(--elev-card);
+  --shadow-pop: var(--elev-pop);
+  --shadow-modal: var(--elev-modal);
+  --shadow-glass: var(--elev-glass);
+
+  /* Fonts */
+  --font-sans: var(--font-stack-body);
+  --font-title: var(--font-stack-title);
+  --font-mono: var(--font-stack-code);
+  /*
+   * Coming soon page only (docs/design-system.md#departures-from-the-designs). Its draft
+   * is set in Calibri and Agency FB. Carlito is metric-compatible with Calibri; Teko is
+   * the closest open match to Agency FB. Both are loaded by src/features/coming-soon,
+   * which sets --font-carlito and --font-teko on its own root element.
+   */
+  --font-cs-text: var(--font-carlito), Calibri, ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --font-cs-display: var(--font-teko), "Agency FB", "Arial Narrow", sans-serif;
+
+  /*
+   * Weights. Archivo is variable, so the guide's exact weights render as designed.
+   *   font-text 450     body text, card captions
+   *   font-medium 500   small UI labels (Stitch label-md/sm)
+   *   font-strong 600   buttons, H6, small headings
+   *   font-label 640    form labels, H5
+   *   font-heading 650  H3 product card, H4
+   *   font-bold 700     Fraunces titles (H1, H2)
+   */
+  --font-weight-text: 450;
+  --font-weight-strong: 600;
+  --font-weight-label: 640;
+  --font-weight-heading: 650;
+
+  /*
+   * Type scale from the style guide. Sizes and line heights scale fluidly from the
+   * guide's mobile value at a 390px viewport to its desktop value at 1440px, and stop
+   * there. Each text-* utility also sets the guide's weight. Titles also need font-title
+   * (h1 and h2 get it by default). Values in rem; the px pairs are in the comments.
+   */
+  --text-h1-home: clamp(3.125rem, 2.1036rem + 4.1905vw, 5.875rem); /* 50/51 → 94/96 */
+  --text-h1-home--line-height: clamp(3.1875rem, 2.1429rem + 4.2857vw, 6rem);
+  --text-h1-home--font-weight: 700;
+  --text-h1-catalogue: clamp(2.875rem, 2.1089rem + 3.1429vw, 4.9375rem); /* 46/47 → 79/80 */
+  --text-h1-catalogue--line-height: clamp(2.9375rem, 2.1714rem + 3.1429vw, 5rem);
+  --text-h1-catalogue--font-weight: 700;
+  --text-h1-product: clamp(2.5625rem, 1.9589rem + 2.4762vw, 4.1875rem); /* 41/43 → 67/69 */
+  --text-h1-product--line-height: clamp(2.6875rem, 2.0839rem + 2.4762vw, 4.3125rem);
+  --text-h1-product--font-weight: 700;
+  --text-h2: clamp(2rem, 1.5589rem + 1.8095vw, 3.1875rem); /* 32/33 → 51/52 */
+  --text-h2--line-height: clamp(2.0625rem, 1.6214rem + 1.8095vw, 3.25rem);
+  --text-h2--font-weight: 700;
+  --text-h3: clamp(1.125rem, 1.0089rem + 0.4762vw, 1.4375rem); /* 18/20 → 23/26 */
+  --text-h3--line-height: clamp(1.25rem, 1.1107rem + 0.5714vw, 1.625rem);
+  --text-h3--font-weight: 650;
+  --text-h4: clamp(1.0625rem, 1.0393rem + 0.0952vw, 1.125rem); /* 17/23 → 18/24 */
+  --text-h4--line-height: clamp(1.4375rem, 1.4143rem + 0.0952vw, 1.5rem);
+  --text-h4--font-weight: 650;
+  --text-h5: 1rem; /* 16/22 */
+  --text-h5--line-height: 1.375rem;
+  --text-h5--font-weight: 640;
+  --text-h6: 0.875rem; /* 14/20 */
+  --text-h6--line-height: 1.25rem;
+  --text-h6--font-weight: 600;
+  --text-body: 1rem; /* 16/23 */
+  --text-body--line-height: 1.4375rem;
+  --text-body--font-weight: 450;
+  --text-caption: 1rem; /* 16/20 → 16/21 */
+  --text-caption--line-height: clamp(1.25rem, 1.2268rem + 0.0952vw, 1.3125rem);
+  --text-caption--font-weight: 450;
+  --text-label: 1.0625rem; /* 17/24 */
+  --text-label--line-height: 1.5rem;
+  --text-label--font-weight: 640;
+  --text-button: 1rem; /* 16/20 */
+  --text-button--line-height: 1.25rem;
+  --text-button--font-weight: 600;
+  --text-add-to-list: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem); /* 16/20 → 18/22 */
+  --text-add-to-list--line-height: clamp(1.25rem, 1.2036rem + 0.1905vw, 1.375rem);
+  --text-add-to-list--font-weight: 600;
+  /* Dense UI sizes from the Stitch scale, for places the guide does not cover
+     (badges, table cells, helper text). Weight comes from font-* utilities. */
+  --text-small: 0.875rem; /* 14/22 */
+  --text-small--line-height: 1.375rem;
+  --text-xsmall: 0.8125rem; /* 13/18 */
+  --text-xsmall--line-height: 1.125rem;
+  --text-tag: 0.75rem; /* 12/16 */
+  --text-tag--line-height: 1rem;
+  --text-micro: 0.6875rem; /* 11/14 */
+  --text-micro--line-height: 0.875rem;
+
+  /*
+   * Coming soon page (docs/Coming_Soon_Draft_1.pdf, a 1440 × 810 frame). The -split
+   * sizes apply from xl, where the page is two columns; they scale with the viewport
+   * and stop at the draft's 1440px value. The base sizes are for the stacked layout.
+   */
+  --text-cs-title: clamp(2.25rem, 9.2vw, 3.5rem); /* 36 → 56, stacked */
+  --text-cs-title--line-height: 1.2;
+  --text-cs-title-split: clamp(4.5rem, 5.625vw, 5.0625rem); /* → 81/97 at 1440 */
+  --text-cs-title-split--line-height: 1.2;
+  --text-cs-lead: 1.125rem; /* 18/22, stacked */
+  --text-cs-lead--line-height: 1.2;
+  --text-cs-lead-split: clamp(1.5rem, 1.875vw, 1.6875rem); /* → 27/32 at 1440 */
+  --text-cs-lead-split--line-height: 1.2;
+  --text-cs-display: 6rem; /* 96, stacked: COMING / SOON */
+  --text-cs-display--line-height: 0.71;
+  --text-cs-display-split: clamp(8.125rem, 10.21vw, 9.1875rem); /* → 147 (91px caps) at 1440 */
+  --text-cs-display-split--line-height: 0.71;
+  --text-cs-ui: 1.125rem; /* 18/22: Call us, Contact us */
+  --text-cs-ui--line-height: 1.375rem;
+  --text-cs-label: 1.03125rem; /* 16.5/20: Get Launch Updates */
+  --text-cs-label--line-height: 1.25rem;
+
+  /*
+   * Contact page (docs/Coming_Soon_Draft_1.pdf, page 3). Its card is set in Archivo;
+   * sizes are the draft's at 1440px, scaling down for phones.
+   */
+  --text-ct-title: clamp(1.375rem, 1.1rem + 1.1vw, 1.9375rem); /* 22 → 31: PLACE AN ORDER… */
+  --text-ct-title--line-height: 1.2;
+  --text-ct-lead: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* 16 → 18 */
+  --text-ct-lead--line-height: 1.4;
+  --text-ct-callout: 1.25rem; /* 20/24: Prefer to speak to us?, the phone number */
+  --text-ct-callout--line-height: 1.5rem;
+
+  /* Letter spacing that brings Teko Light to Agency FB's width for COMING in the draft
+     (277px at 1440). SOON uses Teko Medium drawn at 91% width (scale-x-91) instead:
+     Agency FB Bold is narrower than any Teko weight. */
+  --tracking-cs-coming: -0.02em;
+
+  /* Border widths: 1.5px outlines on the coming soon page (the draft's 1pt strokes) */
+  --border-width-line: 1.5px;
+
+  /* Radii (Stitch): controls 10–12, product cards 16–20, hero cards and modals 24–28 */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 40px; /* contact page card (draft page 3) */
+
+  /* Breakpoints: Tailwind defaults plus 3xl for 1920px screens (6 product columns) */
+  --breakpoint-3xl: 120rem;
+
+  /* Content widths (Stitch): standard page, wide catalogue grids, reading column */
+  --container-page: 90rem; /* 1440 */
+  --container-wide: 110rem; /* 1760 */
+  --container-prose: 51.25rem; /* 820 */
+
+  /* Spacing roles (Stitch) */
+  --spacing-page-x: 1rem; /* 16px phone side margin */
+  --spacing-page-x-lg: 3rem; /* 48px desktop side margin */
+  --spacing-section: 4rem; /* 64px between sections */
+
+  /* Motion */
+  --ease-brand: var(--motion-ease);
+
+  /* Endless logo strip: the track holds two identical copies and moves by one. */
+  --animate-marquee: marquee 32s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-stack-body);
+    font-weight: 450;
+    font-size: 1rem;
+    line-height: 1.4375rem;
+    /* Prices, quantities, SKUs and VAT figures line up (Stitch voice rules) */
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Page and section titles are Fraunces Bold (style guide). */
+  h1,
+  h2 {
+    font-family: var(--font-stack-title);
+    font-weight: 700;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+  }
+}
+
+@layer utilities {
+  /* Frosted glass surfaces (Stitch .glass-white / .glass-dark). Pair with shadow-glass. */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
+    backdrop-filter: blur(22px) saturate(130%);
+  }
+  .glass-ink {
+    background: var(--glass-ink);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
+    backdrop-filter: blur(22px) saturate(130%);
+  }
+  /* Clear glass over brand colour (coming soon page). Pair with shadow-glass. */
+  .glass-bright {
+    background: var(--glass-bright);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+
+  /* Page side margins: 16px on phones, 48px from lg (Stitch) */
+  .px-page {
+    padding-inline: var(--spacing-page-x);
+  }
+  @media (min-width: 64rem) {
+    .px-page {
+      padding-inline: var(--spacing-page-x-lg);
+    }
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Pauses a running CSS animation (the coming soon logo strip, on hover). */
+@utility animation-paused {
+  animation-play-state: paused;
+}
+
+/* Coming soon page columns: the draft splits its 960pt frame at 610.9pt. */
+@utility grid-cols-coming-soon {
+  grid-template-columns: minmax(0, 610.9fr) minmax(0, 349.1fr);
+}
+
+/* Contact page columns from xl: fields, divider, the 250px "Prefer to speak to us?" card. */
+@utility grid-cols-contact {
+  grid-template-columns: minmax(0, 1fr) auto 15.625rem;
+}
+
+/* Without backdrop-filter, glass falls back to a solid surface so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--surface);
+  }
+  .glass-ink {
+    background: var(--ink);
+  }
+  .glass-bright {
+    background: var(--surface);
+  }
+}
+
+/*
+ * Theme switch reveal (View Transitions API), as in the admin: src/lib/theme/theme.js
+ * runs the clip-path animation; these rules stop the default cross-fade only while
+ * .theme-switching is on <html>.
+ */
+:root.theme-switching::view-transition-old(root),
+:root.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

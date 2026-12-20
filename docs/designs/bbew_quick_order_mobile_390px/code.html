@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Order — BBEW Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-hover': '#F2C900',
+        'primary-pressed': '#E6BD00',
+        'primary-soft': '#FFF9DB',
+        'on-primary-soft': '#111111',
+        'trade-badge': '#FFF3B0',
+        'on-trade-badge': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D1D1F',
+        'surface-secondary': '#F5F5F7',
+        'on-surface-secondary': '#1D1D1F',
+        'surface-dark': '#171717',
+        'on-surface-dark': '#FFFFFF',
+        'brand-black': '#111111',
+        'on-brand-black': '#FFFFFF',
+        'charcoal': '#27272A',
+        'on-charcoal': '#FFFFFF',
+        'text-secondary': '#6E6E73',
+        'outline': '#E5E5E7',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-soft': '#FEF3C7',
+      },
+      boxShadow: {
+        'card': '0 4px 20px rgba(0, 0, 0, 0.04)',
+        'modal': '0 24px 80px rgba(0, 0, 0, 0.12)',
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.04)',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', '"Inter"', 'sans-serif'],
+        'headline': ['"Manrope"', '"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'poppins': ['"Poppins"', 'sans-serif'],
+        'manrope': ['"Manrope"', 'sans-serif'],
+        'inter': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hover-menu': '180ms',
+        'drawer-enter': '260ms',
+        'modal-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-menu': '0ms',
+        'drawer-enter': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hover-menu': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      -webkit-font-smoothing: antialiased;
+    }
+    .apple-glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Mobile Apple Glass Header -->
+  <header class="sticky top-0 z-40 apple-glass border-b border-outline">
+    <div class="px-page-margin-mobile h-14 flex items-center justify-between">
+      <a href="../bbew-home-mobile/BBEWStorefrontMobile.html" class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-sm bg-brand-black text-on-brand-black flex items-center justify-center font-bold text-label-xs">B</span>
+        <span class="text-title-md font-bold tracking-tight text-brand-black">BBEW</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full bg-trade-badge text-on-trade-badge text-label-xs font-semibold">Trade</span>
+        <a href="../bbew-basket-mobile/BBEWShoppingBasketMobile.html" class="h-9 px-3 rounded-full bg-brand-black text-on-brand-black text-label-xs font-semibold flex items-center gap-1.5">
+          <span>Basket</span>
+          <span id="mobileBasketCount" class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-bold leading-none">3</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Mobile Hero & Intelligent Search -->
+  <section class="bg-surface-secondary border-b border-outline px-page-margin-mobile py-5 space-y-3.5">
+    <div>
+      <p class="text-label-xs uppercase tracking-widest text-text-secondary font-semibold">PROFESSIONAL PURCHASING</p>
+      <h1 class="text-headline-lg-mobile text-brand-black mt-0.5">Everything you need. Faster.</h1>
+    </div>
+
+    <div class="flex items-center bg-surface border border-outline focus-within:border-brand-black rounded-xl h-12 px-3.5">
+      <svg class="w-4 h-4 text-text-secondary shrink-0 mr-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.64 5.64a7.5 7.5 0 0010.61 10.61z"></path></svg>
+      <input id="mobileSearchInput" type="text" oninput="renderMobileCatalogue()" placeholder="Search name, SKU, brand..." class="w-full bg-transparent text-body-md text-on-surface placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    </div>
+
+    <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+      <button type="button" onclick="resetMobileFilters()" class="h-9 px-3.5 rounded-full bg-brand-black text-on-brand-black text-label-xs font-semibold shrink-0">Browse All</button>
+      <button type="button" onclick="openMobileModal(&#39;mobileFilterSheet&#39;)" class="h-9 px-3.5 rounded-full bg-surface border border-outline text-label-xs font-semibold shrink-0">Filters</button>
+      <button type="button" onclick="openMobileModal(&#39;mobilePasteModal&#39;)" class="h-9 px-3.5 rounded-full bg-surface border border-outline text-label-xs font-semibold shrink-0">Paste SKUs</button>
+      <button type="button" onclick="toggleMobileVat()" id="mobileVatBtn" class="h-9 px-3.5 rounded-full bg-surface border border-outline text-label-xs font-semibold shrink-0">Excl. VAT</button>
+    </div>
+  </section>
+
+  <!-- Single-Column Mobile Catalogue -->
+  <main class="flex-1 px-page-margin-mobile py-5 space-y-3">
+    <div class="flex items-center justify-between text-body-sm text-text-secondary">
+      <span id="mobileResultCount">Showing 6 products</span>
+      <span class="text-label-xs font-semibold text-success">Next-Day UK Trade</span>
+    </div>
+
+    <div id="mobileProductList" class="space-y-3"></div>
+  </main>
+
+  <!-- Shared Mobile Footer -->
+  <footer class="border-t border-outline bg-surface-secondary px-page-margin-mobile py-8 text-body-sm text-text-secondary space-y-2 mt-6">
+    <div class="flex items-center gap-2 text-brand-black font-bold">
+      <span class="w-6 h-6 rounded-sm bg-brand-black text-on-brand-black flex items-center justify-center text-label-xs">B</span>
+      <span>BBEW UK</span>
+    </div>
+    <p class="text-balance">British Building &amp; Electrical Wholesale · VAT GB 842 1903 44</p>
+    <p>London Trade Desk: 020 7946 0821</p>
+  </footer>
+
+  <!-- Sticky Bottom Quick Order Summary Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-40 apple-glass border-t border-outline px-page-margin-mobile py-3">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <span id="stickyBarMeta" class="text-label-xs text-text-secondary block">3 SKUs · 17 units</span>
+        <span id="stickyBarTotal" class="text-title-md font-bold text-brand-black">£371.48</span>
+      </div>
+      <button type="button" onclick="openMobileModal(&#39;mobileSummarySheet&#39;)" class="h-11 px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-md font-semibold shrink-0">View Quick Order</button>
+    </div>
+  </div>
+
+  <!-- Full-Height Mobile Quick Order Summary Sheet -->
+  <div id="mobileSummarySheet" class="hidden fixed inset-0 z-50 bg-brand-black/40 backdrop-blur-sm flex items-end">
+    <div class="bg-surface w-full max-h-[777px] rounded-t-3xl flex flex-col overflow-hidden" data-stitch-vh="max-h-[777px]===max-h-[88vh]">
+      <div class="px-5 py-4 border-b border-outline flex items-center justify-between">
+        <h2 class="text-title-md font-bold text-brand-black">Quick order</h2>
+        <button type="button" onclick="closeMobileModal(&#39;mobileSummarySheet&#39;)" class="w-8 h-8 rounded-full bg-surface-secondary flex items-center justify-center text-text-secondary">✕</button>
+      </div>
+      <div id="mobileSummaryItems" class="flex-1 overflow-y-auto divide-y divide-outline px-5"></div>
+      <div class="p-5 border-t border-outline bg-surface space-y-3">
+        <div class="space-y-1.5 text-body-sm">
+          <div class="flex justify-between text-text-secondary"><span>Net Subtotal</span><span id="mNetSubtotal" class="font-medium text-on-surface">£0.00</span></div>
+          <div class="flex justify-between text-text-secondary"><span>VAT (20%)</span><span id="mVatTotal" class="font-medium text-on-surface">£0.00</span></div>
+          <div class="flex justify-between text-title-sm font-bold text-brand-black pt-1 border-t border-outline"><span>Total (Incl. VAT)</span><span id="mGrandTotal">£0.00</span></div>
+        </div>
+        <button type="button" onclick="mobileAddAllToBasket()" class="w-full h-12 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-md font-semibold">Add All to Basket</button>
+        <button type="button" onclick="window.location.href=&#39;../bbew-checkout-account-mobile/BBEWCheckoutAccountMobile.html&#39;" class="w-full h-11 rounded-full bg-brand-black text-on-brand-black text-label-md font-semibold">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Filter Sheet -->
+  <div id="mobileFilterSheet" class="hidden fixed inset-0 z-50 bg-brand-black/40 backdrop-blur-sm flex items-end">
+    <div class="bg-surface w-full rounded-t-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-title-md font-bold text-brand-black">Filter by Category</h3>
+        <button type="button" onclick="closeMobileModal(&#39;mobileFilterSheet&#39;)" class="w-8 h-8 rounded-full bg-surface-secondary flex items-center justify-center">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-label-sm">
+        <button type="button" onclick="selectMobileCategory(&#39;All&#39;)" class="h-10 rounded-xl border border-outline bg-surface-secondary font-semibold">All Products</button>
+        <button type="button" onclick="selectMobileCategory(&#39;Lighting&#39;)" class="h-10 rounded-xl border border-outline font-medium">Lighting</button>
+        <button type="button" onclick="selectMobileCategory(&#39;Wiring Accessories&#39;)" class="h-10 rounded-xl border border-outline font-medium">Wiring</button>
+        <button type="button" onclick="selectMobileCategory(&#39;Circuit Protection&#39;)" class="h-10 rounded-xl border border-outline font-medium">Circuit Protection</button>
+        <button type="button" onclick="selectMobileCategory(&#39;Cables &amp; Cable Management&#39;)" class="h-10 rounded-xl border border-outline font-medium">Cables</button>
+        <button type="button" onclick="selectMobileCategory(&#39;Smart Controls &amp; Safety&#39;)" class="h-10 rounded-xl border border-outline font-medium">Smart Controls</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Paste SKU Modal -->
+  <div id="mobilePasteModal" class="hidden fixed inset-0 z-50 bg-brand-black/40 backdrop-blur-sm flex items-end">
+    <div class="bg-surface w-full rounded-t-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-title-md font-bold text-brand-black">Paste SKU List</h3>
+        <button type="button" onclick="closeMobileModal(&#39;mobilePasteModal&#39;)" class="w-8 h-8 rounded-full bg-surface-secondary flex items-center justify-center">✕</button>
+      </div>
+      <textarea id="mobilePasteText" rows="4" class="w-full rounded-xl border border-outline p-3 text-body-sm font-mono">BB-LED-01, 10
+BB-SOC-02, 5</textarea>
+      <button type="button" onclick="applyMobilePaste()" class="w-full h-11 rounded-full bg-primary text-on-primary text-label-md font-semibold">Add Valid SKUs</button>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="cfbe23445550473f===../../images/prod_led_downlight.jpg|||ed5f3d3f593df77e===../../images/prod_double_socket.jpg|||050c6f58fbbd168b===../../images/prod_consumer_unit.jpg|||46048eb9470d5c98===../../images/prod_armoured_cable.jpg|||da22fdf85267e634===../../images/prod_mcb_breaker.jpg|||badbc47214da2383===../../images/prod_smart_thermostat.jpg">
+    const PRODUCTS = [
+      { sku: 'BB-LED-01', brand: 'Ansell', category: 'Lighting', title: 'Fire-Rated LED Downlight 8W', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbFd5WMronyw9Pcc3M1oV7qQt2VKqA8AdAJVDruFsThvlL5KPedPiGK9ufTCFQJu2nNvS56nXbVgdZFejW1EHEXXerny5dP7pGRiWJ4sQsWXaeTUczlh70rFQU7TceRJm4oQb5PEkmh7AJkpnbm6T2t2yqubhmQX4A9vTcmMV0DevcTrKJS04ythSA_SK-CmQH23IDXpJs2Tp_2cw_XD444RpkS9Qcpbrvw534Ii2o1I9lwuogqsJuV9Q_gA', basePrice: 14.50, configs: ['3000K Warm · White', '4000K Cool · White'] },
+      { sku: 'BB-SOC-02', brand: 'BG Electrical', category: 'Wiring Accessories', title: '13A 2-Gang Socket + USB-C PD', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBFaMsJjACil19GQUNb0m8kJMyoETH2LnFD9JeTbrW_jthm8X2Iv718_tmsZOHn6yBHSCKSpbgz1nffqz_CQaI3JW6VtL6aAbFREnpVl7NeTFSrIGYD5rOnMyDWiHeMYQM3fXh-Mcj2O15pjI3MgHxouNf4pGuNZbgFIgvUjP0ZmTaxdnIDIZ-kbGXN0gO0Bn6JqFOlx6JD9i24M9gBuWhcLvc2ICpTGAyWye_LkBJwveTFCYEOrSnwQvghg', basePrice: 22.80, configs: ['Brushed Steel', 'Matt Black'] },
+      { sku: 'BB-CU-03', brand: 'Hager', category: 'Circuit Protection', title: '10-Way Dual-SPD Consumer Unit', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA1hw0zOuXA3FjIUSKs1DBb0kt8EpSG3d5xVM-JeZwIGTExIql1YZFZm0r6RLLY5otAm52BOEoIHSzz8X5zmOP_9Pj0yviONyrKJjGNkQeijXctn7KVBX989f_bmkgy5JUvOAZzJAB6fpgARlCYJ75UIY2VV1OKBQGZ9bqFeB7qbEBY_FKAtsCIqtDuNmNM-4S_uJuMrFS_yS8h0xHZXwfyzEReqGDKc3ReSSzqe6Dyu4_MJhFye2yC7mgGcQ', basePrice: 138.00, configs: ['10-Way + SPD', '14-Way + SPD'] },
+      { sku: 'BB-CAB-04', brand: 'Prysmian', category: 'Cables & Cable Management', title: '6943X 3-Core SWA Cable 2.5mm²', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDB0ZtYL_quGKcNsrTN6dJb69_8ryimO7iCDLJaPStbhkUKuCb88ey3_CVVJxSlXwa3etrcdop-9iwJDBaUtylhB2KbvvgkEQAbTsGDfRHA-GE0wgy6E8_Y6S_i2GTwxsCpuSLLWuqwST1S8LW9wimGMqAyTIY6Twpsqjqf4wzAO1SVV3_qSYlLe8AXHS-FuEhkgwIYdRvaNIJJECXrZG5SpLAI37i1Uj7Y-cVVPGygzVle7A7lPxS_U0K23rY', basePrice: 94.00, configs: ['50m Drum', '100m Drum'] },
+      { sku: 'BB-RCBO-05', brand: 'Hager', category: 'Circuit Protection', title: '32A Type A RCBO 30mA', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGlM2EVpMY5kjSEShaaumhsJnMHGP3iMwJFQVU04fBI7C2RkRRQ-6hA9drEwY48EyypzTPDlStRu9urjfB83R7_Ltc2y2UMBlGWAd9ODtL32z42SWg8sm8kIqICYaCGWuXl3HkpjsOd0cvUD_xJ5ed9E7KcGu7HQGs64ra_toa1UZGrouMunlhJGcsO8AQ2_ImC1iO4Hp3yNgtgxMmLvWCFP-dy7pjquxmhhBCdoQuZMTSuk9T1rXNGUA', basePrice: 21.50, configs: ['32A Type B', '16A Type B'] },
+      { sku: 'BB-THM-07', brand: 'Aico', category: 'Smart Controls & Safety', title: 'Smart Programmable Thermostat', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBpbxEvztlZbsVaj9CDHc2rujxWLFYwsEkjgfqNNC8a1TZO5-eB9zuDeWRZ2cQYhb8l8MFraq_j1JdCbFh8bgH7OkvwGjBAPoKZDMUf5F5ohLeFy3JAVztENeyC0y2krpWdsZ8UK4bhHd48K758A-U56ICXgRC_-jDqxTI0u5DFStbtxLTTs8P-TQ3-iut5PSodwDmTdHXArtg6OG0XEWGMaOtvefPz6Ua6zXWK4r1dqFWAS438Zv4qcJszUjqjpw', basePrice: 129.00, configs: ['Stainless Steel', 'Matt Black'] }
+    ];
+
+    let mobileCategory = 'All';
+    let mobileVatIncl = false;
+    let mobileOrder = [
+      { sku: 'BB-LED-01', config: '3000K Warm · White', qty: 10 },
+      { sku: 'BB-SOC-02', config: 'Brushed Steel', qty: 6 },
+      { sku: 'BB-CU-03', config: '10-Way + SPD', qty: 1 }
+    ];
+    let drafts = {};
+    PRODUCTS.forEach(p => drafts[p.sku] = { config: p.configs[0], qty: 1 });
+
+    function getTradeUnit(p) { return p.basePrice * 0.82; }
+    function fmt(val) { return '£' + (mobileVatIncl ? val * 1.2 : val).toFixed(2); }
+
+    function toggleMobileVat() {
+      mobileVatIncl = !mobileVatIncl;
+      document.getElementById('mobileVatBtn').textContent = mobileVatIncl ? 'Incl. VAT' : 'Excl. VAT';
+      renderMobileCatalogue();
+      renderMobileSummary();
+    }
+
+    function selectMobileCategory(cat) {
+      mobileCategory = cat;
+      closeMobileModal('mobileFilterSheet');
+      renderMobileCatalogue();
+    }
+
+    function resetMobileFilters() {
+      mobileCategory = 'All';
+      document.getElementById('mobileSearchInput').value = '';
+      renderMobileCatalogue();
+    }
+
+    function renderMobileCatalogue() {
+      const q = document.getElementById('mobileSearchInput').value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        if (mobileCategory !== 'All' && p.category !== mobileCategory) return false;
+        if (q && !`${p.title} ${p.sku} ${p.brand}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('mobileResultCount').textContent = `Showing ${filtered.length} products`;
+      document.getElementById('mobileProductList').innerHTML = filtered.map(p => {
+        const d = drafts[p.sku];
+        const inOrder = mobileOrder.some(i => i.sku === p.sku);
+        return `
+          <div class="rounded-2xl border border-outline bg-surface p-3.5 space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-16 h-16 rounded-xl bg-surface-secondary shrink-0 flex items-center justify-center p-1.5">
+                <img src="${p.img}" alt="${p.title}" class="w-full h-full object-contain mix-blend-multiply" />
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-label-xs text-text-secondary font-medium">${p.sku} · ${p.brand}</span>
+                <h3 class="text-title-sm font-semibold text-brand-black leading-snug truncate">${p.title}</h3>
+                <span class="text-title-sm font-bold text-brand-black mt-1 block">${fmt(getTradeUnit(p))} <span class="text-label-xs font-normal text-text-secondary">${mobileVatIncl ? 'Incl. VAT' : 'Excl. VAT'}</span></span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline">
+              <select onchange="drafts['${p.sku}'].config=this.value" class="h-9 px-2.5 rounded-lg border border-outline bg-surface text-label-xs flex-1 min-w-0">
+                ${p.configs.map(c => `<option ${c === d.config ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+              <div class="inline-flex items-center border border-outline rounded-full h-9 px-1 shrink-0">
+                <button type="button" onclick="stepMobileDraft('${p.sku}', -1)" class="w-6 h-6 rounded-full font-semibold">-</button>
+                <span class="px-2 text-label-xs font-semibold">${d.qty}</span>
+                <button type="button" onclick="stepMobileDraft('${p.sku}', 1)" class="w-6 h-6 rounded-full font-semibold">+</button>
+              </div>
+              <button type="button" onclick="addMobileDraft('${p.sku}')" class="h-9 px-4 rounded-full ${inOrder ? 'bg-brand-black text-on-brand-black' : 'bg-primary text-on-primary'} text-label-xs font-semibold shrink-0">${inOrder ? 'Added' : 'Add'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function stepMobileDraft(sku, delta) {
+      drafts[sku].qty = Math.max(1, drafts[sku].qty + delta);
+      renderMobileCatalogue();
+    }
+
+    function addMobileDraft(sku) {
+      const d = drafts[sku];
+      const ex = mobileOrder.find(i => i.sku === sku && i.config === d.config);
+      if (ex) ex.qty += d.qty;
+      else mobileOrder.push({ sku, config: d.config, qty: d.qty });
+      renderMobileCatalogue();
+      renderMobileSummary();
+    }
+
+    function renderMobileSummary() {
+      let net = 0;
+      let units = 0;
+      document.getElementById('mobileSummaryItems').innerHTML = mobileOrder.map((i, idx) => {
+        const p = PRODUCTS.find(x => x.sku === i.sku);
+        const line = getTradeUnit(p) * i.qty;
+        net += line;
+        units += i.qty;
+        return `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-label-sm font-semibold text-brand-black truncate">${p.title}</p>
+              <p class="text-label-xs text-text-secondary">${i.config} · Qty ${i.qty}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-label-sm font-bold">${fmt(line)}</span>
+              <button type="button" onclick="mobileOrder.splice(${idx},1);renderMobileCatalogue();renderMobileSummary();" class="text-text-secondary text-label-xs">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const vat = net * 0.2;
+      const grand = net + vat;
+      document.getElementById('stickyBarMeta').textContent = `${mobileOrder.length} SKUs · ${units} units`;
+      document.getElementById('stickyBarTotal').textContent = '£' + grand.toFixed(2);
+      document.getElementById('mNetSubtotal').textContent = '£' + net.toFixed(2);
+      document.getElementById('mVatTotal').textContent = '£' + vat.toFixed(2);
+      document.getElementById('mGrandTotal').textContent = '£' + grand.toFixed(2);
+    }
+
+    function applyMobilePaste() {
+      document.getElementById('mobilePasteText').value.split('\n').forEach(line => {
+        const [skuRaw, qtyRaw] = line.split(/[,\s]+/);
+        const p = PRODUCTS.find(x => x.sku === (skuRaw || '').toUpperCase());
+        if (p) {
+          const qty = Math.max(1, parseInt(qtyRaw, 10) || 1);
+          mobileOrder.push({ sku: p.sku, config: p.configs[0], qty });
+        }
+      });
+      closeMobileModal('mobilePasteModal');
+      renderMobileCatalogue();
+      renderMobileSummary();
+    }
+
+    function mobileAddAllToBasket() {
+      const units = mobileOrder.reduce((a, b) => a + b.qty, 0);
+      const badge = document.getElementById('mobileBasketCount');
+      badge.textContent = parseInt(badge.textContent, 10) + units;
+      closeMobileModal('mobileSummarySheet');
+    }
+
+    function openMobileModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeMobileModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    renderMobileCatalogue();
+    renderMobileSummary();
+  </script>
+
+
+</body></html>

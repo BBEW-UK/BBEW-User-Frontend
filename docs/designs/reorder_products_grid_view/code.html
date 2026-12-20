@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reorder Products — Grid View | BBEW UK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500&amp;family=Poppins:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#FFD600',
+            'on-primary': '#111111',
+            'primary-hover': '#F2C900',
+            'primary-soft': '#FFF9E0',
+            'surface': '#FFFFFF',
+            'canvas': '#FAFAFA',
+            'surface-secondary': '#F5F5F7',
+            'surface-hover': '#F0F0F2',
+            'brand-black': '#111111',
+            'surface-dark': '#171717',
+            'dark-hover': '#242426',
+            'dark-border': '#2C2C2E',
+            'text-secondary': '#6E6E73',
+            'outline': '#E5E5E7',
+            'divider': '#EEEEF0',
+            'success': '#166534',
+            'warning': '#92400E',
+            'error': '#B91C1C',
+          },
+          fontFamily: {
+            'fraunces': ['"Fraunces"', 'Georgia', 'serif'],
+            'inter': ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            'poppins': ['"Poppins"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'standard': '0 4px 20px rgba(0, 0, 0, 0.04)',
+            'floating': '0 16px 48px rgba(0, 0, 0, 0.10)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; background-color: #FAFAFA; color: #111111; font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
+    [hidden] { display: none !important; }
+    .glass-white { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(22px) saturate(130%); -webkit-backdrop-filter: blur(22px) saturate(130%); }
+  </style>
+</head>
+<body class="bg-canvas text-brand-black antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- SLIM TOP BAR -->
+  <div class="bg-brand-black text-white h-9 flex items-center justify-center px-6 lg:px-10 border-b border-dark-border">
+    <div class="w-full max-w-[1640px] flex items-center justify-between text-[12px]">
+      <div class="flex items-center gap-2.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+        <span>Reorder Centre · Order Ref: BBEW-2026-90412 (11/12/2026) · Live UK stock &amp; price check</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 text-white/75">
+        <a href="../bbew-s030-order-details/Screen030OrderDetails.html" class="hover:text-white">View Original Order</a>
+        <span>·</span>
+        <span>UK Support: 0800 014 9280</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY GLASS HEADER -->
+  <header class="sticky top-0 z-40 glass-white border-b border-on-primary/10">
+    <div class="max-w-[1640px] mx-auto px-6 lg:px-10 h-[70px] flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleSidebar()" aria-label="Toggle account navigation" class="inline-flex items-center gap-1.5 h-10 px-3 rounded-[12px] border border-outline bg-surface hover:bg-surface-secondary text-[13px] font-medium text-brand-black">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          <span class="hidden sm:inline">Menu</span>
+        </button>
+        <a href="../bbew-home-desktop/BBEWStorefrontDesktop.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-9 h-9 rounded-[10px] bg-brand-black text-primary flex items-center justify-center font-poppins font-medium text-[14px]">BB</span>
+          <div class="flex flex-col">
+            <span class="font-fraunces font-medium text-[19px] text-brand-black leading-none">BBEW</span>
+            <span class="text-[11px] text-text-secondary leading-none mt-1">British Electrical Commerce</span>
+          </div>
+        </a>
+        <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-2 pl-3 ml-2 border-l border-outline text-[13px] text-text-secondary">
+          <a href="../bbew-s021-cust-dashboard/Screen021CustomerDashboard.html" class="hover:text-brand-black">Account</a>
+          <span>/</span>
+          <a href="../bbew-s023-all-orders/Screen023AllOrders.html" class="hover:text-brand-black">Orders</a>
+          <span>/</span>
+          <span class="text-brand-black font-medium">Reorder Products</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div role="group" aria-label="VAT display preference" class="hidden sm:inline-flex items-center rounded-[12px] bg-surface-secondary border border-outline p-0.5">
+          <button type="button" id="vat-incl-btn" onclick="setVatMode(&#39;incl&#39;)" class="h-9 px-3 rounded-[10px] bg-brand-black text-white font-poppins font-medium text-[12px]">Incl. VAT</button>
+          <button type="button" id="vat-excl-btn" onclick="setVatMode(&#39;excl&#39;)" class="h-9 px-3 rounded-[10px] text-text-secondary hover:text-brand-black font-poppins font-medium text-[12px]">Excl. VAT</button>
+        </div>
+        <a href="../bbew-compare-desktop/BBEWProductComparisonDesktop.html" class="hidden md:inline-flex items-center gap-1.5 h-10 px-3 rounded-[12px] border border-outline bg-surface hover:bg-surface-secondary text-[13px] font-medium text-brand-black">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+          <span>Compare</span>
+          <span id="header-compare-count" class="px-1.5 py-0.5 rounded-full bg-surface-secondary border border-outline font-poppins text-[11px]">0</span>
+        </a>
+        <a href="../bbew-quick-order-desktop/BBEWQuickOrderDesktop.html" class="hidden lg:inline-flex items-center gap-1.5 h-10 px-3 rounded-[12px] border border-outline bg-surface hover:bg-surface-secondary text-[13px] font-medium text-brand-black">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          <span>Quick Order</span>
+        </a>
+        <button type="button" onclick="openBasketDrawer()" class="inline-flex items-center gap-2 h-10 px-4 rounded-[12px] bg-brand-black text-white hover:bg-surface-dark font-poppins font-medium text-[13px]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          <span>Basket</span>
+          <span id="header-basket-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary text-[11px]">3</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PORTAL SHELL -->
+  <div class="flex-1 max-w-[1640px] w-full mx-auto px-6 lg:px-10 py-8 flex items-start gap-7">
+    <!-- 260px COLLAPSIBLE LUXURY BLACK SIDEBAR -->
+    <aside id="acctSidebar" aria-label="Account Navigation" class="w-[260px] shrink-0 sticky top-24 rounded-[20px] bg-brand-black text-white p-4 space-y-1.5 shadow-standard">
+      <div class="px-3 py-2.5 mb-2 border-b border-dark-border">
+        <p class="text-[11px] text-white/60 uppercase tracking-wider">Personal Account</p>
+        <p class="font-fraunces font-medium text-[16px] text-white mt-0.5">Oliver Bennett</p>
+        <p class="text-[12px] text-white/70">Demo · ACC-2026-4108</p>
+      </div>
+      <a href="../bbew-s021-cust-dashboard/Screen021CustomerDashboard.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] text-white/75 hover:bg-dark-hover hover:text-white text-[13px] font-medium">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Overview</span>
+      </a>
+      <a href="../bbew-s023-all-orders/Screen023AllOrders.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] text-white/75 hover:bg-dark-hover hover:text-white text-[13px] font-medium">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">package_2</span><span>My Orders</span>
+      </a>
+      <a href="../bbew-saved-basket-grid/SavedBasketProductsGrid.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] text-white/75 hover:bg-dark-hover hover:text-white text-[13px] font-medium">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span><span>Saved Baskets</span>
+      </a>
+      <a href="ReorderProductsGrid.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] bg-primary text-on-primary text-[13px] font-medium">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span><span>Reorder Products</span>
+      </a>
+      <a href="../bbew-cust-rec-grid/CustomerRecommendationsGrid.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] text-white/75 hover:bg-dark-hover hover:text-white text-[13px] font-medium">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span><span>Recommendations</span>
+      </a>
+      <a href="../bbew-s035-new-quote/Screen035NewQuote.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] text-white/75 hover:bg-dark-hover hover:text-white text-[13px] font-medium">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">request_quote</span><span>Quotations</span>
+      </a>
+      <a href="../bbew-s051-invoices/Screen051Invoices.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] text-white/75 hover:bg-dark-hover hover:text-white text-[13px] font-medium">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span><span>Invoices</span>
+      </a>
+      <a href="../bbew-s061-addresses/Screen061AddressBook.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] text-white/75 hover:bg-dark-hover hover:text-white text-[13px] font-medium">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span><span>Addresses</span>
+      </a>
+      <div class="pt-3 mt-3 border-t border-dark-border">
+        <a href="../bbew-home-desktop/BBEWStorefrontDesktop.html" class="flex items-center justify-center gap-2 h-10 rounded-[12px] bg-surface-dark border border-dark-border hover:bg-dark-hover text-white text-[13px] font-medium">
+          <span>Return to Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 space-y-6">
+      <!-- HEADER & ORDER CONTEXT -->
+      <section class="rounded-[20px] bg-surface border border-outline p-6 shadow-standard space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-[8px] bg-surface-secondary border border-outline text-[12px] font-medium text-brand-black">Previous Order · BBEW-2026-90412</span>
+              <span class="px-2.5 py-0.5 rounded-[8px] bg-primary-soft text-[12px] font-medium text-brand-black">Ordered 11/12/2026</span>
+            </div>
+            <h1 class="font-fraunces font-medium text-[32px] leading-tight text-brand-black tracking-tight">Reorder Previously Purchased Products</h1>
+            <p class="text-[14px] text-text-secondary max-w-2xl">Review previously ordered electrical supplies with live UK stock checks and updated pricing. Existing basket items are preserved cleanly.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="addSelectedToBasket()" class="h-11 px-5 rounded-[12px] bg-primary hover:bg-primary-hover text-on-primary font-poppins font-medium text-[13px] inline-flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              <span>Reorder Selected</span>
+            </button>
+            <a href="../bbew-s033-reorder-confirm/Screen033ReorderConfirm.html" class="h-11 px-4 rounded-[12px] bg-surface border border-outline hover:bg-surface-hover font-poppins font-medium text-[13px] text-brand-black inline-flex items-center gap-2">
+              <span>Validate Transfer</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SUMMARY STRIP -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-divider">
+          <div class="rounded-[16px] bg-surface-secondary p-4">
+            <p class="text-[12px] text-text-secondary">Previously Ordered</p>
+            <p class="font-poppins font-medium text-[22px] text-brand-black mt-0.5">6 SKUs</p>
+          </div>
+          <div class="rounded-[16px] bg-surface-secondary p-4">
+            <p class="text-[12px] text-text-secondary">Eligible In Stock</p>
+            <p class="font-poppins font-medium text-[22px] text-success mt-0.5">5 SKUs</p>
+          </div>
+          <div class="rounded-[16px] bg-surface-secondary p-4">
+            <p class="text-[12px] text-text-secondary">Price Updated</p>
+            <p class="font-poppins font-medium text-[22px] text-brand-black mt-0.5">1 SKU Lower</p>
+          </div>
+          <div class="rounded-[16px] bg-surface-secondary p-4">
+            <p class="text-[12px] text-text-secondary">Discontinued</p>
+            <p class="font-poppins font-medium text-[22px] text-error mt-0.5">1 Excluded</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROL TOOLBAR WITH SEGMENTED GRID / LIST SWITCH -->
+      <section class="rounded-[16px] bg-surface border border-outline p-4 shadow-standard flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 h-10 px-3.5 rounded-[12px] bg-surface-secondary border border-outline text-[13px] font-medium text-brand-black cursor-pointer">
+            <input type="checkbox" id="select-all-chk" onchange="toggleSelectAll(this.checked)" class="rounded border-outline text-brand-black focus:ring-primary">
+            <span>Select Eligible (<span id="selected-count" class="font-poppins">3</span>)</span>
+          </label>
+          <select id="filter-status" onchange="renderGrid()" aria-label="Filter by availability" class="h-10 rounded-[12px] bg-surface-secondary border border-outline text-[13px] text-brand-black pr-8">
+            <option value="ALL">All Items (6)</option>
+            <option value="ELIGIBLE">Eligible In Stock (5)</option>
+            <option value="UNAVAILABLE">Unavailable Only (1)</option>
+          </select>
+          <select id="sort-select" onchange="renderGrid()" aria-label="Sort reorder items" class="h-10 rounded-[12px] bg-surface-secondary border border-outline text-[13px] text-brand-black pr-8">
+            <option value="default">Sort: Order Sequence</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- SEGMENTED VIEW SWITCHER -->
+          <div role="group" aria-label="View layout switcher" class="inline-flex items-center h-10 rounded-[12px] bg-surface-secondary border border-outline p-1 gap-1">
+            <a href="ReorderProductsGrid.html" aria-current="page" class="h-8 px-3 rounded-[9px] bg-brand-black text-white font-poppins font-medium text-[12px] inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+              <span>Grid View</span>
+            </a>
+            <a href="../bbew-reorder-list/ReorderProductsList.html" class="h-8 px-3 rounded-[9px] text-text-secondary hover:text-brand-black hover:bg-surface font-poppins font-medium text-[12px] inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+              <span>List View</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT GRID -->
+      <section aria-label="Reorder Products Grid">
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 min-[1400px]:grid-cols-4 gap-5 items-stretch"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- COMPACT FOOTER -->
+  <footer class="bg-brand-black text-white border-t border-dark-border mt-12">
+    <div class="max-w-[1640px] mx-auto px-6 lg:px-10 py-6 flex flex-wrap items-center justify-between gap-4 text-[12px] text-white/70">
+      <span>© 2026 BBEW Electrical Wholesale Ltd · VAT Reg: GB 842 9104 32 · Reorder Centre</span>
+      <span>GBP (£) · Actual 20% UK VAT · Existing basket items preserved</span>
+    </div>
+  </footer>
+
+  <!-- QUICK VIEW MODAL -->
+  <dialog id="quick-order-modal" aria-labelledby="qo-title" class="rounded-[24px] bg-surface border border-outline p-0 max-w-[820px] w-full shadow-floating backdrop:bg-black/30 backdrop:backdrop-blur-sm">
+    <div class="p-5 border-b border-divider flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-1 rounded-[8px] bg-primary text-on-primary font-poppins font-medium text-[11px]">Quick Order</span>
+        <h2 id="qo-title" class="font-fraunces font-medium text-[20px] text-brand-black">Product Details</h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;quick-order-modal&#39;).close()" aria-label="Close modal" class="w-9 h-9 rounded-full bg-surface-secondary flex items-center justify-center hover:bg-surface-hover">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="qo-body" class="p-6"></div>
+  </dialog>
+
+  <!-- RIGHT SLIDING BASKET DRAWER -->
+  <div id="basket-drawer-backdrop" hidden onclick="closeBasketDrawer()" class="fixed inset-0 bg-black/30 z-50"></div>
+  <aside id="basket-drawer" hidden aria-label="Shopping Basket" class="fixed top-0 right-0 bottom-0 w-[440px] max-w-full bg-surface border-l border-outline z-50 flex flex-col shadow-floating rounded-l-[20px]">
+    <div class="p-5 border-b border-divider flex items-center justify-between">
+      <h2 class="font-fraunces font-medium text-[20px] text-brand-black">Shopping Basket (<span id="drawer-basket-count" class="font-poppins">3</span>)</h2>
+      <button type="button" onclick="closeBasketDrawer()" aria-label="Close basket" class="w-9 h-9 rounded-full bg-surface-secondary flex items-center justify-center hover:bg-surface-hover">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="basket-items-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-divider bg-surface-secondary space-y-3 rounded-bl-[20px]">
+      <div class="flex justify-between font-poppins font-medium text-[15px] text-brand-black"><span>Estimated Total (Incl. VAT)</span><span id="basket-gross">£40.68</span></div>
+      <a href="../bbew-checkout-desktop/BBEWCheckoutDesktop.html" class="w-full h-11 rounded-[12px] bg-primary hover:bg-primary-hover text-on-primary font-poppins font-medium text-[13px] flex items-center justify-center">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <script data-stitch-original-script="147f0f42ad069543===../../images/prod_led_downlight.jpg|||03ca3ebf3b9ef938===../../images/prod_double_socket.jpg|||bcc1c68654c17b35===../../images/prod_multimeter.jpg|||badbc47214da2383===../../images/prod_smart_thermostat.jpg|||66e414de1f32e62f===../../images/prod_outdoor_floodlight.jpg|||da22fdf85267e634===../../images/prod_mcb_breaker.jpg">
+    const PRODUCTS = [
+      { id: 0, brand: 'Aurora Lighting', name: 'Fire-Rated Architectural LED Downlight 8W', sku: 'BBEW-LED-08W', mpn: 'AU-FRD0830', spec: '3000K Warm White · IP65 · Matt White', stock: 'In stock (420+)', available: true, net: 13.50, histNet: 13.50, lastQty: 10, lastDate: '11/12/2026', badge: 'Ordered 10×', img: 'https://lh3.googleusercontent.com/aida/ALJJyrARUIbrOPLkatSei1nvK5_6Q3oI-j6cFGNTfGQ_AzyZpchiF9zhOh_LhRnq2yFcE-dz1uPutac0VOzzXy-IDhE-iMKf-TXn5A6djomav4OAJLl0PIcJsIcm_mufh2GC9Mzmdqxd72zcBNB8vHwenymRCH8mZrsYDi5MojEmWoAdfHZbiDcHksZ7T6st5fCp9Ug4xjtHvcENp1ISW_CmsIUGDnbN-OmF-BBaAqwTnNcAJXKcR8KD0NPt_QaBjg', selected: true },
+      { id: 1, brand: 'MK Electric', name: '13A Screwless 2-Gang Switched Socket', sku: 'BBEW-SKT-2G', mpn: 'MK-K2747BSS', spec: 'Brushed Steel · Black Inserts · BS 1363', stock: 'In stock (215)', available: true, net: 12.45, histNet: 13.50, lastQty: 4, lastDate: '11/12/2026', badge: 'Price Lowered', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBznVqhLEosAQDJ_V4ZKiV8X6GRXsdjOVWnsxPs6LHWkB34g3yQK1dYERs71CDFQTD2f_T0hECq8kVDPjwOT2nZUBq1qZ2MbeV-SkbT7X01WKVa9fTWFc8DZiYcYlD_d-nKOvGAGyqLMI_LmdVfaYJzDZdUSHaTDOfZvbaoTPGF8TrdxAiWkcENyhRmTisfwGJy-KY6KYLAaOsQnSOen9XONNhciAzf8Vl1dASOyGDaEwwNH67-fhggbASjGw', selected: true },
+      { id: 2, brand: 'Fluke UK', name: 'True-RMS Digital Clamp Multimeter', sku: 'BBEW-FLU-323', mpn: 'FLUKE-323', spec: '400A AC · CAT IV 300V · Carry Case', stock: 'In stock (19)', available: true, net: 148.00, histNet: 148.00, lastQty: 1, lastDate: '24/11/2026', badge: 'Ordered 1×', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCG6bci3clBs_05kvI0B9b2zXy38cIWilOnHXf91u8BBxtly4hyAKso_pVZLujtN4g_L2czWWjTXIehXaKwwYdPR3n13Mv84j1nifSKL_Hei4gEnB57I-rbYXLdnZ78dZ_se7wQfCrNF2w1uopVsXIJM94WYIJwOT77ppRiWFsQBvCM9JuATbBi_ws9GuzWjM9oNr4dg_bzvBKsO-TIl-9Yh5wYZg0uXCM4GqNpppZmtzgq_a9NhD5d', selected: true },
+      { id: 3, brand: 'Google Nest', name: 'Smart Learning Thermostat Pro (3rd Gen)', sku: 'BBEW-THM-03', mpn: 'T3028GB', spec: 'Stainless Steel · OpenTherm · UK Heat Link', stock: 'In stock (32)', available: true, net: 174.00, histNet: 174.00, lastQty: 1, lastDate: '24/11/2026', badge: 'Ordered 1×', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBpbxEvztlZbsVaj9CDHc2rujxWLFYwsEkjgfqNNC8a1TZO5-eB9zuDeWRZ2cQYhb8l8MFraq_j1JdCbFh8bgH7OkvwGjBAPoKZDMUf5F5ohLeFy3JAVztENeyC0y2krpWdsZ8UK4bhHd48K758A-U56ICXgRC_-jDqxTI0u5DFStbtxLTTs8P-TQ3-iut5PSodwDmTdHXArtg6OG0XEWGMaOtvefPz6Ua6zXWK4r1dqFWAS438Zv4qcJszUjqjpw', selected: false },
+      { id: 4, brand: 'Steinel', name: '50W IP65 LED Outdoor Floodlight with PIR', sku: 'BBEW-FLD-50P', mpn: 'XLED-PRO-50', spec: '4000K Neutral · 5200 lm · Black Die-Cast', stock: 'In stock (54)', available: true, net: 64.50, histNet: 64.50, lastQty: 2, lastDate: '10/11/2026', badge: 'Ordered 2×', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBssn_ZoaRyZlpF-uqtuQX4V6CveSgw5F7l9GadMR0o37RkTQGuiXaM67EIykAuJJWt2KEsXFLAGqD9FygY1BygGBEGAL9uABbdMbr8dlAct4mzUAhDeh6d4U9BLZQx9JHxepD5BBgZtct8Ho6KF6ncO2k6Dx8tpSPvj_j6_blhUoulQxoFhB3_CkFBqjK37Mw7-PMTMVQa1lS8MHQNTnIBpl_FNYTQXmwXqeNoG1jfNarnEot_lbxE8sm44fv1zFe7', selected: false },
+      { id: 5, brand: 'Hager UK', name: 'Legacy Type AC 16A MCB (Discontinued)', sku: 'BBEW-MCB-16AC', mpn: 'MTN116-OLD', spec: 'Superseded by Type A RCBO · Excluded', stock: 'Unavailable', available: false, net: 11.20, histNet: 11.20, lastQty: 2, lastDate: '11/12/2026', badge: 'Discontinued', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGlM2EVpMY5kjSEShaaumhsJnMHGP3iMwJFQVU04fBI7C2RkRRQ-6hA9drEwY48EyypzTPDlStRu9urjfB83R7_Ltc2y2UMBlGWAd9ODtL32z42SWg8sm8kIqICYaCGWuXl3HkpjsOd0cvUD_xJ5ed9E7KcGu7HQGs64ra_toa1UZGrouMunlhJGcsO8AQ2_ImC1iO4Hp3yNgtgxMmLvWCFP-dy7pjquxmhhBCdoQuZMTSuk9T1rXNGUA', selected: false }
+    ];
+
+    let vatMode = 'incl';
+    let compareIds = [];
+    let basket = [{ id: 0, qty: 2 }];
+
+    function gbp(v) { return '£' + v.toFixed(2); }
+    function getPriceObj(p) {
+      const gross = p.net * 1.2;
+      return vatMode === 'incl'
+        ? { primary: gbp(gross), vatLabel: 'Incl. VAT', secondary: gbp(p.net) + ' Excl. VAT' }
+        : { primary: gbp(p.net), vatLabel: 'Excl. VAT', secondary: gbp(gross) + ' Incl. VAT' };
+    }
+    function setVatMode(mode) {
+      vatMode = mode;
+      document.getElementById('vat-incl-btn').className = mode === 'incl' ? 'h-9 px-3 rounded-[10px] bg-brand-black text-white font-poppins font-medium text-[12px]' : 'h-9 px-3 rounded-[10px] text-text-secondary hover:text-brand-black font-poppins font-medium text-[12px]';
+      document.getElementById('vat-excl-btn').className = mode === 'excl' ? 'h-9 px-3 rounded-[10px] bg-brand-black text-white font-poppins font-medium text-[12px]' : 'h-9 px-3 rounded-[10px] text-text-secondary hover:text-brand-black font-poppins font-medium text-[12px]';
+      renderGrid();
+    }
+    function toggleSidebar() { document.getElementById('acctSidebar').classList.toggle('hidden'); }
+    function toggleSelect(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p.available) return;
+      p.selected = !p.selected;
+      document.getElementById('selected-count').textContent = PRODUCTS.filter(x => x.selected).length;
+      renderGrid();
+    }
+    function toggleSelectAll(checked) {
+      PRODUCTS.forEach(p => { if (p.available) p.selected = checked; });
+      document.getElementById('selected-count').textContent = PRODUCTS.filter(x => x.selected).length;
+      renderGrid();
+    }
+    function toggleCompare(id) {
+      if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+      else if (compareIds.length < 4) compareIds.push(id);
+      document.getElementById('header-compare-count').textContent = compareIds.length;
+    }
+    function stepQty(id, delta) {
+      const p = PRODUCTS.find(x => x.id === id);
+      p.lastQty = Math.max(1, p.lastQty + delta);
+      document.getElementById('qty-' + id).value = p.lastQty;
+    }
+    function addToBasket(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p.available) return;
+      const ex = basket.find(b => b.id === id);
+      if (ex) ex.qty += p.lastQty; else basket.push({ id, qty: p.lastQty });
+      renderBasket();
+      openBasketDrawer();
+    }
+    function addSelectedToBasket() {
+      const sel = PRODUCTS.filter(p => p.selected && p.available);
+      if (!sel.length) return;
+      sel.forEach(p => {
+        const ex = basket.find(b => b.id === p.id);
+        if (ex) ex.qty += p.lastQty; else basket.push({ id: p.id, qty: p.lastQty });
+      });
+      renderBasket();
+      openBasketDrawer();
+    }
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const pr = getPriceObj(p);
+      document.getElementById('qo-title').textContent = p.name;
+      document.getElementById('qo-body').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <img src="${p.img}" alt="${p.name}" class="md:col-span-5 w-full aspect-square rounded-[16px] object-cover bg-surface-secondary border border-outline" />
+          <div class="md:col-span-7 space-y-4">
+            <div>
+              <p class="text-[12px] text-text-secondary">${p.brand} · SKU: ${p.sku} · Last Ordered ${p.lastDate}</p>
+              <h3 class="font-fraunces font-medium text-[22px] text-brand-black mt-1">${p.name}</h3>
+              <p class="text-[14px] text-text-secondary mt-1.5">${p.spec}</p>
+            </div>
+            <div class="p-4 rounded-[16px] bg-surface-secondary flex items-baseline justify-between">
+              <div>
+                <p class="font-poppins font-medium text-[26px] text-brand-black">${pr.primary}</p>
+                <p class="text-[12px] text-text-secondary font-poppins">${pr.vatLabel} · ${pr.secondary}</p>
+              </div>
+              <span class="text-[12px] ${p.available ? 'text-success' : 'text-error'} font-medium">${p.stock}</span>
+            </div>
+            <div class="flex items-center gap-3 pt-2">
+              <button type="button" ${p.available ? '' : 'disabled'} onclick="addToBasket(${p.id}); document.getElementById('quick-order-modal').close();" class="flex-1 h-11 rounded-[12px] ${p.available ? 'bg-primary hover:bg-primary-hover text-on-primary' : 'bg-surface-secondary text-text-secondary cursor-not-allowed'} font-poppins font-medium text-[13px]">${p.available ? 'Add ' + p.lastQty + ' to Basket' : 'Unavailable'}</button>
+              <a href="../bbew-product-desktop/BBEWProductDetailsDesktop.html" class="h-11 px-4 rounded-[12px] border border-outline bg-surface hover:bg-surface-hover font-poppins font-medium text-[13px] flex items-center">Full Spec Page</a>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('quick-order-modal').showModal();
+    }
+    function renderBasket() {
+      const count = basket.reduce((s, b) => s + b.qty, 0);
+      document.getElementById('header-basket-count').textContent = count;
+      document.getElementById('drawer-basket-count').textContent = count;
+      let netSum = 0;
+      document.getElementById('basket-items-list').innerHTML = basket.map(b => {
+        const p = PRODUCTS.find(x => x.id === b.id);
+        netSum += p.net * b.qty;
+        return `<div class="flex items-center gap-3 p-3 rounded-[14px] border border-outline bg-surface">
+          <img src="${p.img}" alt="${p.name}" class="w-14 h-14 rounded-[10px] object-cover bg-surface-secondary shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-[12px] text-text-secondary">${p.brand} · ${p.sku}</p>
+            <p class="text-[13px] font-medium text-brand-black truncate">${p.name}</p>
+            <p class="font-poppins text-[13px] text-brand-black mt-0.5">${b.qty} × ${gbp(p.net * 1.2)} Incl. VAT</p>
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('basket-gross').textContent = gbp(netSum * 1.2);
+    }
+    function openBasketDrawer() { document.getElementById('basket-drawer-backdrop').hidden = false; document.getElementById('basket-drawer').hidden = false; }
+    function closeBasketDrawer() { document.getElementById('basket-drawer-backdrop').hidden = true; document.getElementById('basket-drawer').hidden = true; }
+
+    function renderGrid() {
+      const st = document.getElementById('filter-status').value;
+      const sort = document.getElementById('sort-select').value;
+      let list = PRODUCTS.filter(p => st === 'ALL' || (st === 'ELIGIBLE' ? p.available : !p.available));
+      if (sort === 'price-asc') list.sort((a, b) => a.net - b.net);
+      if (sort === 'price-desc') list.sort((a, b) => b.net - a.net);
+
+      document.getElementById('products-grid').innerHTML = list.map(p => {
+        const pr = getPriceObj(p);
+        const isComp = compareIds.includes(p.id);
+        return `
+          <article class="rounded-[20px] ${p.available ? 'bg-surface' : 'bg-surface-secondary'} border ${p.selected ? 'border-brand-black' : 'border-outline'} p-4 shadow-standard flex flex-col justify-between gap-3.5">
+            <div class="space-y-3">
+              <div class="relative aspect-square w-full rounded-[16px] bg-surface-secondary overflow-hidden group">
+                <a href="../bbew-product-desktop/BBEWProductDetailsDesktop.html" class="block w-full h-full">
+                  <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover ${p.available ? '' : 'opacity-60'}" />
+                </a>
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-[8px] ${p.badge === 'Discontinued' ? 'bg-surface text-error border border-error' : p.badge === 'Price Lowered' ? 'bg-primary text-on-primary' : 'glass-white border border-outline text-brand-black'} text-[11px] font-medium">${p.badge}</span>
+                <label class="absolute top-2.5 right-2.5 w-7 h-7 rounded-[8px] bg-surface border border-outline flex items-center justify-center ${p.available ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'}">
+                  <input type="checkbox" ${p.selected ? 'checked' : ''} ${p.available ? '' : 'disabled'} onchange="toggleSelect(${p.id})" class="rounded border-outline text-brand-black focus:ring-primary" />
+                </label>
+                <button type="button" onclick="openQuickView(${p.id})" class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-[8px] glass-white border border-outline text-[11px] font-medium text-brand-black">Quick View</button>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[12px] text-text-secondary">
+                  <span class="font-medium text-brand-black">${p.brand}</span>
+                  <span>SKU: ${p.sku}</span>
+                </div>
+                <h2 class="text-[15px] font-medium text-brand-black leading-snug line-clamp-2">${p.name}</h2>
+                <p class="text-[12px] text-text-secondary line-clamp-1">${p.spec}</p>
+                <p class="text-[12px] ${p.available ? 'text-success' : 'text-error'} flex items-center gap-1.5 pt-0.5"><span class="w-1.5 h-1.5 rounded-full ${p.available ? 'bg-success' : 'bg-error'}"></span><span>${p.stock} · Last: ${p.lastDate}</span></p>
+              </div>
+            </div>
+            <div class="space-y-3 pt-3 border-t border-divider">
+              <div>
+                <p class="font-poppins font-medium text-[22px] leading-tight text-brand-black">${pr.primary}</p>
+                <p class="text-[12px] text-text-secondary font-poppins">${pr.vatLabel} · ${pr.secondary}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="inline-flex items-center h-11 rounded-[12px] border border-outline bg-surface-secondary px-1 shrink-0">
+                  <button type="button" ${p.available ? '' : 'disabled'} onclick="stepQty(${p.id}, -1)" aria-label="Decrease quantity" class="w-7 h-9 text-[15px] font-poppins text-brand-black">-</button>
+                  <input id="qty-${p.id}" type="number" min="1" value="${p.lastQty}" ${p.available ? '' : 'disabled'} aria-label="Quantity" class="w-10 h-9 border-0 bg-transparent text-center font-poppins text-[13px] text-brand-black focus:ring-0 p-0" />
+                  <button type="button" ${p.available ? '' : 'disabled'} onclick="stepQty(${p.id}, 1)" aria-label="Increase quantity" class="w-7 h-9 text-[15px] font-poppins text-brand-black">+</button>
+                </div>
+                <button type="button" ${p.available ? '' : 'disabled'} onclick="addToBasket(${p.id})" class="flex-1 h-11 px-3 rounded-[12px] ${p.available ? 'bg-primary hover:bg-primary-hover text-on-primary' : 'bg-surface border border-outline text-text-secondary cursor-not-allowed'} font-poppins font-medium text-[13px]">${p.available ? 'Add to Basket' : 'Unavailable'}</button>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="openQuickView(${p.id})" class="flex-1 h-10 px-3 rounded-[12px] bg-surface border border-outline hover:bg-surface-hover font-poppins font-medium text-[13px] text-brand-black">Quick Order</button>
+                <label class="inline-flex items-center gap-1.5 h-10 px-3 rounded-[12px] border border-outline bg-surface hover:bg-surface-hover text-[12px] text-text-secondary hover:text-brand-black cursor-pointer">
+                  <input type="checkbox" ${isComp ? 'checked' : ''} onchange="toggleCompare(${p.id})" class="rounded border-outline text-brand-black focus:ring-primary" />
+                  <span>Compare</span>
+                </label>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    renderGrid();
+    renderBasket();
+  </script>
+
+
+</body></html>

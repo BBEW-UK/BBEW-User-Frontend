@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Mobile | BBEW UK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-hover': '#F2C900',
+        'primary-pressed': '#E6BD00',
+        'primary-soft': '#FFF9DB',
+        'on-primary-soft': '#111111',
+        'trade-badge': '#FFF3B0',
+        'on-trade-badge': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D1D1F',
+        'surface-secondary': '#F5F5F7',
+        'on-surface-secondary': '#1D1D1F',
+        'surface-dark': '#171717',
+        'on-surface-dark': '#FFFFFF',
+        'brand-black': '#111111',
+        'on-brand-black': '#FFFFFF',
+        'charcoal': '#27272A',
+        'on-charcoal': '#FFFFFF',
+        'text-secondary': '#6E6E73',
+        'outline': '#E5E5E7',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-soft': '#FEF3C7',
+      },
+      boxShadow: {
+        'card': '0 4px 20px rgba(0, 0, 0, 0.04)',
+        'modal': '0 24px 80px rgba(0, 0, 0, 0.12)',
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.04)',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', '"Inter"', 'sans-serif'],
+        'headline': ['"Manrope"', '"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'poppins': ['"Poppins"', 'sans-serif'],
+        'manrope': ['"Manrope"', 'sans-serif'],
+        'inter': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hover-menu': '180ms',
+        'drawer-enter': '260ms',
+        'modal-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-menu': '0ms',
+        'drawer-enter': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hover-menu': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- SIMPLIFIED MOBILE CHECKOUT HEADER -->
+  <header class="sticky top-0 z-40 glass-surface border-b border-outline px-page-margin-mobile py-3 flex items-center justify-between">
+    <a href="#basket" class="inline-flex items-center gap-1.5 font-label text-label-md text-brand-black">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      <span>Basket</span>
+    </a>
+    <div class="inline-flex items-center gap-1.5 font-label text-label-xs text-brand-black">
+      <span class="material-symbols-outlined text-[15px] text-success" aria-hidden="true">lock</span>
+      <span>Secure Checkout</span>
+    </div>
+    <span class="font-label text-label-xs text-text-secondary">0800 014 9280</span>
+  </header>
+
+  <main class="px-page-margin-mobile py-5 space-y-6">
+
+    <!-- MOBILE 6-STAGE PROGRESS -->
+    <nav aria-label="Checkout progress" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-surface-secondary border border-outline font-label text-label-xs">
+      <span class="text-brand-black">✓ Basket</span>
+      <span class="text-brand-black">✓ Account</span>
+      <span class="text-brand-black font-semibold border-b-2 border-primary pb-0.5">3. Details</span>
+      <span class="text-text-secondary">4. Pay</span>
+    </nav>
+
+    <!-- EXPANDABLE ORDER SUMMARY -->
+    <details class="rounded-xl bg-surface-secondary border border-outline p-4">
+      <summary class="flex items-center justify-between cursor-pointer list-none">
+        <span class="font-label text-label-md text-brand-black font-semibold">Order Summary (16 units)</span>
+        <span class="font-title text-title-md text-brand-black tabular-nums">£389.94 Incl. VAT</span>
+      </summary>
+      <div class="pt-3 mt-3 border-t border-outline space-y-1.5 font-body text-body-sm">
+        <div class="flex justify-between"><span>LED Downlight 8W × 10</span><span class="tabular-nums">£129.60</span></div>
+        <div class="flex justify-between"><span>MK LED Dimmer × 2</span><span class="tabular-nums">£37.20</span></div>
+        <div class="flex justify-between"><span>Prysmian Twin &amp; Earth × 4</span><span class="tabular-nums">£216.00</span></div>
+        <div class="flex justify-between text-text-secondary"><span>UK Standard Delivery</span><span class="tabular-nums">£7.14</span></div>
+      </div>
+    </details>
+
+    <!-- CUSTOMER INFORMATION -->
+    <section class="rounded-2xl bg-surface border border-outline p-4 space-y-3">
+      <h2 class="font-title text-title-md text-brand-black">1. Customer Information</h2>
+      <input type="text" value="Oliver Bennett" aria-label="Full Name" class="w-full h-12 px-3.5 rounded-md border border-outline font-body text-body-md">
+      <input type="email" value="oliver.bennett@brightspark-uk.co.uk" aria-label="Email Address" class="w-full h-12 px-3.5 rounded-md border border-outline font-body text-body-md">
+      <input type="tel" value="07700 900412" aria-label="Telephone" class="w-full h-12 px-3.5 rounded-md border border-outline font-body text-body-md">
+    </section>
+
+    <!-- DELIVERY ADDRESS & POSTCODE LOOKUP -->
+    <section class="rounded-2xl bg-surface border border-outline p-4 space-y-3">
+      <h2 class="font-title text-title-md text-brand-black">2. UK Delivery Address</h2>
+      <div class="flex gap-2">
+        <input type="text" value="SW1A 1AA" aria-label="UK Postcode" class="flex-1 h-12 px-3.5 rounded-md border border-outline font-body text-body-md uppercase">
+        <button type="button" class="h-12 px-4 rounded-md bg-brand-black text-on-brand-black font-label text-label-sm">Find</button>
+      </div>
+      <input type="text" value="14 Bishopsgate" aria-label="Address Line 1" class="w-full h-12 px-3.5 rounded-md border border-outline font-body text-body-md">
+      <input type="text" value="London" aria-label="Town or City" class="w-full h-12 px-3.5 rounded-md border border-outline font-body text-body-md">
+    </section>
+
+    <!-- DELIVERY OPTIONS -->
+    <section class="rounded-2xl bg-surface border border-outline p-4 space-y-2.5">
+      <h2 class="font-title text-title-md text-brand-black">3. Delivery Method</h2>
+      <div class="rounded-xl border-2 border-primary bg-primary-soft p-3.5 flex items-center justify-between">
+        <div>
+          <p class="font-title text-title-sm text-brand-black">Standard UK Mainland</p>
+          <p class="font-label text-label-xs text-text-secondary">2–3 working days</p>
+        </div>
+        <span class="font-title text-title-sm text-brand-black tabular-nums">£7.14</span>
+      </div>
+      <div class="rounded-xl border border-outline bg-surface p-3.5 flex items-center justify-between">
+        <div>
+          <p class="font-title text-title-sm text-brand-black">Next Working Day</p>
+          <p class="font-label text-label-xs text-text-secondary">Order before 17:00 GMT</p>
+        </div>
+        <span class="font-title text-title-sm text-brand-black tabular-nums">£11.94</span>
+      </div>
+    </section>
+
+    <!-- PAYMENT METHOD -->
+    <section class="rounded-2xl bg-surface border border-outline p-4 space-y-3">
+      <h2 class="font-title text-title-md text-brand-black">4. Payment (Stripe)</h2>
+      <input type="text" placeholder="4242 •••• •••• 4242" aria-label="Card Number" class="w-full h-12 px-3.5 rounded-md border border-outline font-body text-body-md tabular-nums">
+      <div class="grid grid-cols-2 gap-3">
+        <input type="text" placeholder="MM / YY" aria-label="Expiry" class="h-12 px-3.5 rounded-md border border-outline font-body text-body-md tabular-nums">
+        <input type="text" placeholder="CVC" aria-label="CVC" class="h-12 px-3.5 rounded-md border border-outline font-body text-body-md tabular-nums">
+      </div>
+      <label class="flex items-start gap-2 font-body text-body-sm text-text-secondary pt-1">
+        <input type="checkbox" checked class="mt-0.5 rounded-sm border-outline text-brand-black">
+        <span>I agree to the BBEW Terms &amp; Conditions and Delivery Policy.</span>
+      </label>
+    </section>
+  </main>
+
+  <!-- STICKY BOTTOM PAY BAR -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 glass-surface border-t border-outline px-page-margin-mobile py-3 flex items-center justify-between gap-3">
+    <div>
+      <p class="font-label text-label-xs text-text-secondary">Final Payable</p>
+      <p class="font-title text-title-lg text-brand-black tabular-nums">£389.94</p>
+    </div>
+    <button type="button" class="flex-1 min-h-12 rounded-md bg-primary text-on-primary font-label text-label-md">Pay £389.94 &amp; Place Order</button>
+  </div>
+
+
+</body></html>
