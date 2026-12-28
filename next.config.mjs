@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  trailingSlash: true,
-  images: { unoptimized: true },
+  // output: 'export',
+  // trailingSlash: true,
+  // images: { unoptimized: true },
   // cacheComponents: true,
   // partialPrefetching: true,
   experimental: {
@@ -13,9 +13,9 @@ const nextConfig = {
     turbopackFileSystemCacheForDev: false,
   },
   // The enquiry list's address as first asked for, spelt "enquery".
-  // async redirects() {
-  //   return [{ source: '/customer-enquery/:path*', destination: '/customer-enquiry/:path*', permanent: false }];
-  // },
+  async redirects() {
+    return [{ source: '/customer-enquery/:path*', destination: '/customer-enquiry/:path*', permanent: false }];
+  },
   turbopack: {
     rules: {
       '*.css': {
