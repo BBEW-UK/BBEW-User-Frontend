@@ -25,9 +25,8 @@
  * For brand-coloured text and icons use text-primary-ink.
  */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
-/* Short windows (most laptops once the browser's own bars are counted): the contact
-   page tightens its spacing so the whole card fits without scrolling. */
-@custom-variant short (@media (max-height: 47.5rem));
+/* Benefit cards pin and play as a scroll stack (coming soon). Same query as STACK_QUERY. */
+@custom-variant stack (@media (min-width: 48rem) and (min-height: 33rem) and (prefers-reduced-motion: no-preference));
 
 :root,
 [data-theme='light'] {
@@ -236,15 +235,6 @@
   --font-title: var(--font-stack-title);
   --font-mono: var(--font-stack-code);
   /*
-   * Coming soon page only (docs/design-system.md#departures-from-the-designs). Its draft
-   * is set in Calibri and Agency FB. Carlito is metric-compatible with Calibri; Teko is
-   * the closest open match to Agency FB. Both are loaded by src/features/coming-soon,
-   * which sets --font-carlito and --font-teko on its own root element.
-   */
-  --font-cs-text: var(--font-carlito), Calibri, ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
-  --font-cs-display: var(--font-teko), "Agency FB", "Arial Narrow", sans-serif;
-
-  /*
    * Weights. Archivo is variable, so the guide's exact weights render as designed.
    *   font-text 450     body text, card captions
    *   font-medium 500   small UI labels (Stitch label-md/sm)
@@ -314,47 +304,6 @@
   --text-micro: 0.6875rem; /* 11/14 */
   --text-micro--line-height: 0.875rem;
 
-  /*
-   * Coming soon page (docs/Coming_Soon_Draft_1.pdf, a 1440 × 810 frame). The -split
-   * sizes apply from xl, where the page is two columns; they scale with the viewport
-   * and stop at the draft's 1440px value. The base sizes are for the stacked layout.
-   */
-  --text-cs-title: clamp(2.25rem, 9.2vw, 3.5rem); /* 36 → 56, stacked */
-  --text-cs-title--line-height: 1.2;
-  --text-cs-title-split: clamp(4.5rem, 5.625vw, 5.0625rem); /* → 81/97 at 1440 */
-  --text-cs-title-split--line-height: 1.2;
-  --text-cs-lead: 1.125rem; /* 18/22, stacked */
-  --text-cs-lead--line-height: 1.2;
-  --text-cs-lead-split: clamp(1.5rem, 1.875vw, 1.6875rem); /* → 27/32 at 1440 */
-  --text-cs-lead-split--line-height: 1.2;
-  --text-cs-display: 6rem; /* 96, stacked: COMING / SOON */
-  --text-cs-display--line-height: 0.71;
-  --text-cs-display-split: clamp(8.125rem, 10.21vw, 9.1875rem); /* → 147 (91px caps) at 1440 */
-  --text-cs-display-split--line-height: 0.71;
-  --text-cs-ui: 1.125rem; /* 18/22: Call us, Contact us */
-  --text-cs-ui--line-height: 1.375rem;
-  --text-cs-label: 1.03125rem; /* 16.5/20: Get Launch Updates */
-  --text-cs-label--line-height: 1.25rem;
-
-  /*
-   * Contact page (docs/Coming_Soon_Draft_1.pdf, page 3). Its card is set in Archivo;
-   * sizes are the draft's at 1440px, scaling down for phones.
-   */
-  --text-ct-title: clamp(1.375rem, 1.1rem + 1.1vw, 1.9375rem); /* 22 → 31: PLACE AN ORDER… */
-  --text-ct-title--line-height: 1.2;
-  --text-ct-lead: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* 16 → 18 */
-  --text-ct-lead--line-height: 1.4;
-  --text-ct-callout: 1.25rem; /* 20/24: Prefer to speak to us?, the phone number */
-  --text-ct-callout--line-height: 1.5rem;
-
-  /* Letter spacing that brings Teko Light to Agency FB's width for COMING in the draft
-     (277px at 1440). SOON uses Teko Medium drawn at 91% width (scale-x-91) instead:
-     Agency FB Bold is narrower than any Teko weight. */
-  --tracking-cs-coming: -0.02em;
-
-  /* Border widths: 1.5px outlines on the coming soon page (the draft's 1pt strokes) */
-  --border-width-line: 1.5px;
-
   /* Radii (Stitch): controls 10–12, product cards 16–20, hero cards and modals 24–28 */
   --radius: 10px;
   --radius-sm: 6px;
@@ -363,7 +312,7 @@
   --radius-xl: 20px;
   --radius-2xl: 24px;
   --radius-3xl: 28px;
-  --radius-4xl: 40px; /* contact page card (draft page 3) */
+  --radius-4xl: 34px; /* contact page card (docs/bbew-contact.html) */
 
   /* Breakpoints: Tailwind defaults plus 3xl for 1920px screens (6 product columns) */
   --breakpoint-3xl: 120rem;
@@ -380,14 +329,6 @@
 
   /* Motion */
   --ease-brand: var(--motion-ease);
-
-  /* Endless logo strip: the track holds two identical copies and moves by one. */
-  --animate-marquee: marquee 32s linear infinite;
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 @layer base {
@@ -461,19 +402,37 @@
   }
 }
 
-/* Pauses a running CSS animation (the coming soon logo strip, on hover). */
-@utility animation-paused {
-  animation-play-state: paused;
-}
-
-/* Coming soon page columns: the draft splits its 960pt frame at 610.9pt. */
+/* Coming soon hero (docs/bbew-coming-soon.html): yellow panel and warm sign-up panel,
+   side by side from md. */
 @utility grid-cols-coming-soon {
-  grid-template-columns: minmax(0, 610.9fr) minmax(0, 349.1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(20.625rem, 0.9fr);
+  @media (width >= 64rem) {
+    grid-template-columns: minmax(0, 1.62fr) minmax(22.5rem, 0.92fr);
+  }
 }
 
-/* Contact page columns from xl: fields, divider, the 250px "Prefer to speak to us?" card. */
+/* Coming soon hero: the yellow panel's height on wide screens (the design's 660px). */
+@utility min-h-hero {
+  min-height: 41.25rem;
+}
+
+/* Scroll room for the pinned benefit cards: one screen to sit in, the rest to play. */
+/* Side padding that holds a section's content to 100rem, centred, and never under 4.5rem. */
+@utility px-wide {
+  padding-inline: max(4.5rem, calc((100% - 100rem) / 2));
+}
+
+@utility h-card-stack {
+  height: 250svh;
+}
+
+/* Contact card (docs/bbew-contact.html) from md: title beside its intro copy, and the
+   form beside the 286px "Talk it through." card. */
+@utility grid-cols-contact-intro {
+  grid-template-columns: minmax(0, 1.1fr) minmax(16.25rem, 0.9fr);
+}
 @utility grid-cols-contact {
-  grid-template-columns: minmax(0, 1fr) auto 15.625rem;
+  grid-template-columns: minmax(0, 1fr) 17.875rem;
 }
 
 /* Without backdrop-filter, glass falls back to a solid surface so text stays readable. */
@@ -487,6 +446,53 @@
   .glass-bright {
     background: var(--surface);
   }
+}
+
+/* The contact page's map marker pulse (docs/bbew-contact.html, marker-pulse). */
+@theme {
+  --animate-marker-pulse: marker-pulse 2.8s ease-out infinite;
+
+  @keyframes marker-pulse {
+    0% {
+      transform: scale(0.65);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
+}
+
+/*
+ * The contact page's Leaflet map (src/features/contact/ContactView.js): Leaflet's popup,
+ * close button and credit in the brand's tokens. Unlayered and more specific than
+ * leaflet.css's own selectors, so they win whichever loads first.
+ */
+.bbew-map.leaflet-container {
+  @apply bg-panel font-sans;
+}
+.bbew-map.leaflet-container .leaflet-popup-content-wrapper {
+  @apply rounded-md bg-panel-warm text-fg shadow-pop;
+}
+.bbew-map.leaflet-container .leaflet-popup-tip {
+  @apply bg-panel-warm shadow-none;
+}
+.bbew-map.leaflet-container .leaflet-popup-content {
+  @apply my-3 mr-9 ml-3.5;
+}
+.bbew-map.leaflet-container a.leaflet-popup-close-button {
+  /* A 44px target around Leaflet's small ×. */
+  @apply grid size-11 place-items-center text-body text-muted hover:text-fg;
+}
+.bbew-map.leaflet-container a.leaflet-popup-close-button span {
+  @apply leading-none;
+}
+.bbew-map.leaflet-container .leaflet-control-attribution {
+  @apply rounded-tl-sm bg-panel-warm/80 text-micro text-muted;
+}
+.bbew-map.leaflet-container .leaflet-marker-icon:focus-visible {
+  @apply rounded-full outline-2 outline-offset-2 outline-ink;
 }
 
 /*

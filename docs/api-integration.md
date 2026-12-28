@@ -52,7 +52,7 @@ raise them with the backend; never change BBEW-Backend from this repo.
 | 1 | An endpoint to capture an email address for launch updates, with consent recorded | Coming soon page "Get Launch Updates" form (`launchService.subscribe`, mock only today) |
 | 2 | Basket API (server-side basket per account and guest) | Basket, Quick Order, Bulk Order, checkout |
 | 3 | CMS content API (pages, help articles, FAQ, blog, homepage banners) | Screens 001–013, storefront home |
-| 4 | An endpoint to receive contact enquiries (first and last name, optional business name, phone, email, request type, message) and notify the team | Contact page form (`contactService.sendEnquiry`). **Until then** enquiries go to an interim store on this site (see below) |
+| 4 | An endpoint to receive contact enquiries (request type, optional name, email and phone as separate fields with at least one given, message) and notify the team | Contact page form (`contactService.sendEnquiry`). **Until then** enquiries go to an interim store on this site (see below) |
 
 ## Interim enquiry store (until backend request #4)
 

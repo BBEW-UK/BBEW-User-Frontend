@@ -1,195 +1,231 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { useRef } from 'react';
 
-import { CallFilledIcon, FacebookIcon, InstagramIcon, WhatsAppIcon } from '@/components/icons';
-import { MaybeLink } from '@/components/ui/MaybeLink';
+import { CallIcon, FacebookIcon, InstagramIcon, SendIcon } from '@/components/icons';
+import { BrandMark } from '@/components/layout/BrandMark';
+import { CurrentYear } from '@/components/layout/CurrentYear';
 import { cn } from '@/lib/cn';
-import { entrance } from '@/lib/motion';
+import { EMAIL, PHONE, SOCIAL_LINKS } from '@/lib/site';
 
-import { BrandStrip } from './BrandStrip';
-import { COPY, CONTACT, SOCIAL } from './content';
+import { FOOTER, HEADER, HERO, SIGN_UP } from './content';
 import { PanelDecorations, WarmPanelDecoration } from './Decorations';
 import { LaunchUpdatesForm } from './LaunchUpdatesForm';
-
-const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon};
-
-/** Fade in while moving `y` pixels into place, starting after `delay` seconds. */
-function rise(delay, y = 20) {
-  return {
-    initial: { opacity: 0, y },
-    animate: { opacity: 1, y: 0 },
-    transition: { ...entrance.item, delay },
-  };
-}
+import { BUTTON_STYLES, Eyebrow, PAGE_X, rise, SECTION_X } from './parts';
+import { PrivacyDialog } from './PrivacyDialog';
+import { Benefits, FinalCta, Process } from './Sections';
+import { TrustStrip } from './TrustStrip';
 
 /**
- * Coming soon page, built from docs/Coming_Soon_Draft_1.pdf (page 2, a 1440 × 810
- * frame). From xl the page is the draft's two panels side by side: yellow on the left
- * (logo, title, lead, trusted-by strip), warm on the right (contact, COMING SOON,
- * launch updates, social links). Below xl the panels stack in that order.
+ * Coming soon page, built from docs/bbew-coming-soon.html: header, a hero split into the
+ * yellow panel (title, actions, trust strip) and the warm sign-up panel, then the
+ * benefits, the launch stages, a closing call to action and the footer. From md the
+ * hero's panels sit side by side; below, they stack.
  *
- * Everything arrives in one short choreography (transform and opacity only); with
- * reduced motion, MotionConfig keeps the fades and drops the movement.
+ * The yellow panel keeps the brand's B marks and three thick swooshes behind it, and the
+ * warm panel its large B mark (Decorations.js).
  *
- * @param {{ className?: string }} props  The page passes its font variables here.
+ * Like the contact page it keeps its light brand colours in both themes.
  */
-export function ComingSoonView({ className }) {
-  const reduceMotion = useReducedMotion();
+export function ComingSoonView() {
+  const privacyRef = useRef(null);
+  const openPrivacy = () => privacyRef.current?.open();
 
   return (
-    // data-theme="light": the page keeps its light brand colours in both themes (the
-    // owner's choice), so every token inside resolves to its light value.
-    <main data-theme="light" className={cn('font-cs-text xl:grid xl:min-h-dvh xl:grid-cols-coming-soon', className)}>
-      {/* Yellow panel */}
-      <section
-        aria-labelledby="coming-soon-title"
-        className="relative isolate flex flex-col overflow-hidden bg-primary px-4 pt-4 pb-10 text-on-primary sm:px-8 xl:px-18 xl:pt-5.5 xl:pb-11.5"
-      >
-        <PanelDecorations />
+    <div data-theme="light" className="bg-panel-warm text-fg">
+      <Header />
 
-        <motion.div className="xl:-ml-13" {...rise(0.05, -12)}>
-          <Image
-            src="/images/brand/bbew-old-logo.png"
-            alt="BB Electrical Wholesalers"
-            width={216}
-            height={86}
-            loading="eager"
-            className="h-auto w-40 xl:w-54"
-          />
-        </motion.div>
-
-        <h1 id="coming-soon-title" className="mt-10 font-cs-text text-cs-title font-bold xl:mt-19 xl:text-cs-title-split">
-          {COPY.title.map((line, i) => (
-            <span key={line} className="block overflow-hidden">
-              <motion.span
-                className="block"
-                initial={{ y: '105%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, ease: entrance.item.ease, delay: 0.2 + i * 0.12 }}
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
-
-        <motion.p className="mt-2 max-w-193 text-cs-lead font-normal xl:-mt-1 xl:text-cs-lead-split" {...rise(0.55)}>
-          {COPY.lead}
-        </motion.p>
-
-        <motion.div className="mt-12 xl:-mx-3 xl:mt-auto xl:max-w-197.5" {...rise(0.7)}>
-          <p className="mb-3.5 text-center text-cs-lead font-normal xl:text-cs-lead-split">{COPY.trustedBy}</p>
-          <BrandStrip />
-        </motion.div>
-      </section>
-
-      {/* Warm panel */}
-      <section
-        aria-label="Coming soon"
-        className="relative isolate flex flex-col items-center overflow-hidden bg-panel-warm px-4 pt-6 pb-12 text-center text-fg sm:px-8 xl:px-6 xl:pb-13"
-      >
-        <WarmPanelDecoration />
-
-        <motion.div className="flex flex-wrap items-start justify-end gap-2.5 self-stretch" {...rise(0.15, -16)}>
-          <MaybeLink
-            href={CONTACT.phoneHref}
+      <main id="main-content">
+        <section aria-labelledby="hero-title" className="overflow-hidden md:grid md:grid-cols-coming-soon">
+          {/* Yellow panel */}
+          <div
             className={cn(
-              'glass-bright flex h-11 items-center gap-2.5 rounded-full border-line border-glass-bright-border pr-4 pl-2.5 text-cs-ui font-normal text-fg shadow-glass xl:w-60',
-              CONTACT.phoneHref && 'transition-colors duration-150 ease-brand hover:bg-surface-hover',
+              'relative isolate flex flex-col justify-between overflow-hidden bg-primary pt-13.5 pb-6 text-on-primary md:pt-16 md:pb-9.5 lg:min-h-hero xl:pt-22',
+              PAGE_X,
+              'md:pr-8 lg:pr-20 xl:pr-26',
             )}
           >
-            <CallFilledIcon className="size-4" />
-            {CONTACT.phoneLabel}
-          </MaybeLink>
-          <span aria-hidden="true" className="hidden h-13.5 w-px bg-fg sm:block" />
-          <MaybeLink
-            href={CONTACT.contactHref}
-            className={cn(
-              'flex h-11 items-center rounded-full bg-primary px-5 text-cs-ui font-normal text-on-primary',
-              CONTACT.contactHref && 'transition-colors duration-150 ease-brand hover:bg-primary-hover',
-            )}
-          >
-            {CONTACT.contactLabel}
-          </MaybeLink>
-        </motion.div>
+            <PanelDecorations />
 
-        <div className="mt-16 flex w-full flex-col items-center xl:my-auto xl:pb-2.5">
-          <motion.p className="text-cs-lead font-normal xl:text-cs-lead-split" {...rise(0.3)}>
-            {COPY.notice.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </motion.p>
+            <motion.div className="max-w-202.5" {...rise(0.1)}>
+              <Eyebrow className="mb-5.5">{HERO.eyebrow}</Eyebrow>
+              <h1 id="hero-title" className="mb-5 max-w-190 text-h1-home tracking-tight">
+                {HERO.title}
+              </h1>
+              <p className="max-w-154 text-body">{HERO.lead}</p>
+              <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <a href="#launch-updates" className={cn(BUTTON_STYLES.ink, 'group h-13 sm:h-14')}>
+                  {HERO.updates}
+                  <SendIcon className="size-5 transition-transform duration-150 ease-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <a href={PHONE.href} className={cn(BUTTON_STYLES.outline, 'h-13 sm:h-14')}>
+                  {HERO.call}
+                </a>
+              </div>
+            </motion.div>
 
-          <p className="mt-7 font-cs-display leading-none">
-            <span className="sr-only">Coming soon</span>
-            <span aria-hidden="true" className="block text-cs-display font-light tracking-cs-coming xl:text-cs-display-split">
-              {[...COPY.coming].map((letter, i) => (
-                <motion.span
-                  key={`${letter}-${i}`}
-                  className="inline-block"
-                  initial={{ opacity: 0 }}
-                  // A fluorescent tube striking on: two quick dips, then steady.
-                  animate={{ opacity: reduceMotion ? 1 : [0, 1, 0.15, 1, 0.45, 1] }}
-                  transition={{
-                    duration: reduceMotion ? 0.4 : 0.9,
-                    times: reduceMotion ? undefined : [0, 0.2, 0.3, 0.45, 0.6, 1],
-                    delay: 0.5 + i * 0.09,
-                  }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </span>
-            <span aria-hidden="true" className="block scale-x-91 text-cs-display font-medium xl:text-cs-display-split">
-              {[...COPY.soon].map((letter, i) => (
-                <motion.span
-                  key={`${letter}-${i}`}
-                  className="inline-block"
-                  initial={{ opacity: 0, y: '45%' }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 1.1 + i * 0.08 }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </span>
-          </p>
-
-          <div className="mt-2 w-full">
-            <LaunchUpdatesForm delay={1.45} />
+            <motion.div className="mt-12 md:mt-15" {...rise(0.35)}>
+              <TrustStrip />
+            </motion.div>
           </div>
-        </div>
 
-        <ul aria-label="Follow us" className="mt-16 flex items-center gap-8 xl:mt-0">
-          {SOCIAL.map((network, i) => {
-            const Icon = SOCIAL_ICONS[network.id];
-            return (
-              <motion.li
-                key={network.id}
-                initial={{ opacity: 0, scale: 0.6, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ ...entrance.item, delay: 1.7 + i * entrance.stagger }}
-              >
-                <MaybeLink
-                  href={network.href}
-                  aria-label={network.href ? `${network.label} (opens in a new tab)` : undefined}
-                  className={cn(
-                    'block text-fg',
-                    network.href && 'transition-transform duration-150 ease-brand hover:-translate-y-1',
-                  )}
-                >
-                  <Icon className="size-12" />
-                  {!network.href && <span className="sr-only">{network.label}</span>}
-                </MaybeLink>
-              </motion.li>
-            );
-          })}
+          {/* Warm sign-up panel */}
+          <aside
+            id="launch-updates"
+            aria-labelledby="coming-title"
+            className="relative isolate flex scroll-mt-20 flex-col justify-center overflow-hidden bg-panel-warm px-5.5 py-11 md:px-5.5 md:py-10 lg:px-10 lg:py-19 xl:px-15.5"
+          >
+            <WarmPanelDecoration />
+
+            <motion.p className="mb-1.5 text-center text-xsmall font-medium" {...rise(0.2)}>
+              {SIGN_UP.kicker}
+            </motion.p>
+            <motion.h2
+              id="coming-title"
+              className="mx-auto mb-5 max-w-90 text-center text-h1-catalogue leading-none tracking-tight uppercase"
+              {...rise(0.25)}
+            >
+              {SIGN_UP.title.map((line) => (
+                <span key={line} className="block not-first:mt-2">
+                  {line}
+                </span>
+              ))}
+            </motion.h2>
+            <motion.p className="mx-auto mb-6 max-w-90 text-center text-small font-text" {...rise(0.3)}>
+              {SIGN_UP.note}
+            </motion.p>
+            <motion.div className="w-full" {...rise(0.35)}>
+              <LaunchUpdatesForm onOpenPrivacy={openPrivacy} />
+            </motion.div>
+            <motion.p className="mt-4 text-center text-micro font-text text-muted" {...rise(0.4)}>
+              {SIGN_UP.help}{' '}
+              <a href={PHONE.href} className="font-strong text-fg underline underline-offset-2">
+                {SIGN_UP.helpCall}
+              </a>
+            </motion.p>
+            <motion.div {...rise(0.45)}>
+              <SocialLinks />
+            </motion.div>
+          </aside>
+        </section>
+
+        <Benefits />
+        <Process />
+        <FinalCta />
+      </main>
+
+      <Footer onOpenPrivacy={openPrivacy} />
+      <PrivacyDialog ref={privacyRef} />
+    </div>
+  );
+}
+
+function Header() {
+  return (
+    <header
+      className={cn(
+        'sticky top-0 z-40 flex items-center justify-between gap-2.5 border-b border-border bg-panel-warm py-3 md:gap-5 md:py-3.5',
+        PAGE_X,
+      )}
+    >
+      <Link href="/" aria-label={HEADER.logoLabel} className="block shrink-0">
+        <Image
+          src="/images/brand/bbew-old-logo.png"
+          alt=""
+          width={2170}
+          height={725}
+          preload
+          className="h-12 w-auto md:h-15"
+        />
+      </Link>
+      <nav aria-label="Main navigation" className="flex shrink-0 items-center gap-5.5">
+        <a
+          href={PHONE.href}
+          className="hidden min-h-11 items-center gap-2 text-small font-strong whitespace-nowrap opacity-80 underline-offset-4 hover:underline hover:opacity-100 md:inline-flex"
+        >
+          <CallIcon className="size-4.5" />
+          {HEADER.call}
+        </a>
+        <Link href="/contact" className={cn(BUTTON_STYLES.primary, 'px-4.5')}>
+          {HEADER.contact}
+        </Link>
+      </nav>
+    </header>
+  );
+}
+
+const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon };
+
+/**
+ * Instagram and Facebook under the sign-up, in the design's .social-row style (round
+ * outlined buttons that fill yellow on hover), 56px across where the design has 40.
+ */
+function SocialLinks() {
+  const links = SOCIAL_LINKS.filter((network) => network.href && SOCIAL_ICONS[network.id]);
+  return (
+    <ul aria-label="Follow BBEW" className="mt-6 flex justify-center gap-5">
+      {links.map((network) => {
+        const Icon = SOCIAL_ICONS[network.id];
+        return (
+          <li key={network.id}>
+            <a
+              href={network.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${network.label} (opens in a new tab)`}
+              className="grid size-14 place-items-center rounded-full border border-border-strong text-fg transition duration-150 ease-brand hover:-translate-y-0.5 hover:border-primary hover:bg-primary"
+            >
+              <Icon className="size-7" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** @param {{ onOpenPrivacy: () => void }} props */
+function Footer({ onOpenPrivacy }) {
+  const link = 'opacity-80 underline-offset-4 hover:underline hover:opacity-100';
+  return (
+    <footer className={cn('border-t border-on-ink/15 bg-ink pt-9 pb-7 text-on-ink', SECTION_X)}>
+      <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+        <div className="flex items-center gap-3">
+          <BrandMark className="size-9.5" />
+          <span>
+            <strong className="block text-h6">{FOOTER.name}</strong>
+            <small className="mt-1 block text-micro tracking-widest opacity-65">{FOOTER.tagline}</small>
+          </span>
+        </div>
+        <ul className="flex flex-wrap gap-x-5.5 gap-y-1 text-tag md:justify-end">
+          <li>
+            <a href={PHONE.href} className={cn('inline-block py-1', link)}>
+              {PHONE.display}
+            </a>
+          </li>
+          <li>
+            <a href={EMAIL.href} className={cn('inline-block py-1', link)}>
+              {EMAIL.display}
+            </a>
+          </li>
+          <li>
+            <Link href="/contact" className={cn('inline-block py-1', link)}>
+              {FOOTER.contact}
+            </Link>
+          </li>
+          <li>
+            <button type="button" onClick={onOpenPrivacy} className={cn('py-1', link)}>
+              {FOOTER.privacy}
+            </button>
+          </li>
         </ul>
-      </section>
-    </main>
+      </div>
+      <p className="mt-6 border-t border-on-ink/12 pt-4 text-micro opacity-55">
+        © <CurrentYear /> {FOOTER.copyright}
+      </p>
+    </footer>
   );
 }

@@ -2,6 +2,7 @@
 
 import { motion } from 'motion/react';
 
+import { Swooshes } from '@/components/layout/Swooshes';
 import { entrance } from '@/lib/motion';
 
 import { PANEL_MARKS, PANEL_SWOOSHES, WARM_MARK } from '@/components/layout/brandShapes';
@@ -29,19 +30,7 @@ export function PanelDecorations() {
         ))}
       </svg>
 
-      <svg viewBox={PANEL_SWOOSHES.viewBox} className="absolute bottom-0 left-0 h-auto w-full" fill="none">
-        {PANEL_SWOOSHES.paths.map((d, i) => (
-          <motion.path
-            key={d.slice(0, 16)}
-            d={d}
-            stroke="currentColor"
-            strokeWidth={PANEL_SWOOSHES.strokeWidth}
-            initial={{ opacity: 0, x: -320 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ ...entrance.shape, delay: 0.35 + i * 0.14 }}
-          />
-        ))}
-      </svg>
+      <Swooshes shape={PANEL_SWOOSHES} delay={0.35} className="absolute bottom-0 left-0 w-full" />
     </div>
   );
 }

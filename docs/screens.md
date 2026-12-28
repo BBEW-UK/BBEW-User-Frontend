@@ -17,8 +17,8 @@ the screen runs on mock data.
 
 | Design | Route | Backend |
 | ------ | ----- | ------- |
-| [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf), page 2 (1440 × 810 only) | `/` until launch (**built**: `src/features/coming-soon`) | Mock (sign-up capture has no API, open question #4) |
-| [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf), page 3 (1440 × 810 only) | `/contact` (**built**: `src/features/contact`) | Interim store on this site until backend request #4 |
+| [bbew-coming-soon.html](bbew-coming-soon.html) (responsive), with the B marks and swooshes of [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf) | `/` until launch (**built**: `src/features/coming-soon`) | Mock (sign-up capture has no API, open question #4) |
+| [bbew-contact.html](bbew-contact.html) (responsive), with the same background shapes | `/contact` (**built**: `src/features/contact`) | Interim store on this site until backend request #4 |
 | No design (internal, temporary) | `/customer-enquiry`, password protected (**built**: `src/features/customer-enquiries`) | Reads the interim store; Excel download |
 
 ## Shop (paired designs)

@@ -160,41 +160,30 @@ cells, helper text, meta lines). Set their weight with `font-text`, `font-medium
 H4–H6 are marked in the guide as "suggested styles for future pages"; use them where a
 design shows that level of heading.
 
-### Coming soon page tokens
+### Coming soon and contact page tokens
 
-The coming soon page follows its own draft ([Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf)),
-which uses other typefaces than the guide (see [Departures](#departures-from-the-designs)).
-Its tokens are used only there.
-
-| Token | Value | Use |
-| ----- | ----- | --- |
-| `font-cs-text` | Carlito (metric-compatible with the draft's Calibri), 400 and 700 | All text on the page |
-| `font-cs-display` | Teko (closest open match to the draft's Agency FB) | COMING SOON |
-| `text-cs-title`, `-split` | 36→56px stacked; →81/97 at 1440 | Page title |
-| `text-cs-lead`, `-split` | 18px stacked; →27/32 at 1440 | Lead, trusted-by label, notice |
-| `text-cs-display`, `-split` | 96px stacked; →147px (91px caps) at 1440 | COMING SOON |
-| `text-cs-ui` | 18/22 | Call us, Contact us |
-| `text-cs-label` | 16.5/20 | Get Launch Updates |
-| `tracking-cs-coming` | −0.02em | COMING, to match Agency FB's width |
-| `border-line` | 1.5px | Outlines (the draft's 1pt strokes) |
-| `grid-cols-coming-soon` | 610.9fr / 349.1fr | The draft's two panels, from `xl` |
-| `animate-marquee`, `animation-paused` | 32s linear loop; pause | Trusted-by logo strip |
-
-Fonts load in `src/lib/draftFonts.js`, only on the pages built from the draft.
-
-### Contact page tokens
-
-The contact page (draft page 3) sets its card in Archivo and its HOME link in Carlito.
+The coming soon page (`/`) and the contact page (`/contact`) are built from
+[bbew-coming-soon.html](bbew-coming-soon.html) and [bbew-contact.html](bbew-contact.html).
+Their text uses the guide's type scale above (Fraunces titles, Archivo everything else).
+Behind the yellow areas they keep the brand shapes from the earlier draft
+([Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf)): the large B marks and the three
+thick swooshes (`src/components/layout/brandShapes.js`).
 
 | Token | Value | Use |
 | ----- | ----- | --- |
-| `text-ct-title` | 22 → 31px, ExtraBold, uppercase | PLACE AN ORDER OR MAKE AN ENQUIRY |
-| `text-ct-lead` | 16 → 18px | The line under the title |
-| `text-ct-callout` | 20/24 | Prefer to speak to us?, the phone number |
-| `rounded-4xl` | 40px | The card |
-| `grid-cols-contact` | 1fr / auto / 250px | Fields, divider, call card, from `xl` |
+| `primary-deep` | `#EEBB00` | B marks and swooshes on yellow |
+| `panel-warm-mark` | `#FFFAEB` | The B mark on the warm sign-up panel |
+| `.glass-bright` (+ `glass-bright-border`) | white 42%, blurred | Logo strip, sign-up card |
+| `grid-cols-coming-soon` | 1.25fr / min 330px 0.9fr from `md`; 1.62fr / min 360px 0.92fr from `lg` | Hero: yellow panel and sign-up panel |
+| `min-h-hero` | 660px | The yellow panel's height from `lg` |
+| `grid-cols-contact-intro` | 1.1fr / min 260px 0.9fr | Contact title beside its intro copy, from `md` |
+| `grid-cols-contact` | 1fr / 286px | Contact form beside the call card, from `lg` |
+| `rounded-4xl` | 34px | The contact card (28px, `rounded-3xl`, on phones) |
 
-Labels use `text-h6`, buttons `text-button` (Send Enquiry) and `text-h4` (Call Our Team).
+Type roles used there: hero H1 `text-h1-home`; COMING SOON `text-h1-catalogue`; contact
+H1 `text-h1-product`; section titles `text-h2`; card titles (benefit cards, "Talk it
+through.") `text-h3` in Archivo; form labels `text-h6`; eyebrows, hints and fine print
+`text-micro`.
 
 ### Shape, elevation, layout and motion
 
@@ -305,26 +294,34 @@ Record every place a built screen differs from its design, and why.
 | ------ | --------- | ------ |
 | (all) | Colours, fonts, type scale and weights follow the style guide | ADR 0002 |
 | (all) | Dark theme added | ADR 0003 |
-| Coming soon | Text in **Carlito** and COMING SOON in **Teko**, not the guide's Fraunces / Archivo | The draft is set in Calibri and Agency FB, and the owner asked for the draft to be matched strictly. Calibri and Agency FB can't be served on the web; Carlito is metric-compatible with Calibri (same line breaks and widths), Teko is the nearest open face to Agency FB. The guide's H1 (Fraunces 94px) would not fit the draft's two-line title. Open question #1 |
-| Coming soon | SOON in Teko Medium at 91% width | Agency FB Bold is narrower than any Teko weight; this matches its width, weight and spacing |
-| Coming soon | Trusted-by strip, Call us pill and email field are clear frosted glass (`.glass-bright` + `shadow-glass`) | Owner's request. The draft fills the strip with a faint yellow-to-cream gradient (not allowed, ADR 0007) and the others with flat white; ADR 0007 doesn't list these surfaces for glass |
-| Coming soon | Light palette in both themes (`data-theme="light"` on the page) | Owner's request: the brand yellow and warm panels stay light in dark mode |
-| Coming soon | Call us, Contact us, email field and submit button are 44px tall (draft: 41px) | Touch targets (rule 7) |
-| Coming soon | Email field text is 16px (draft placeholder: 15px) | iOS zoom (rule 8) |
-| Coming soon | "Be the first to know…" note is 11px (`text-micro`), not 9px | Legibility |
-| Coming soon | Text in the warm panel is centred on the panel | The draft's lines sit up to 13px either side of centre, a layout slip rather than intent |
-| Coming soon | Below 1280px the two panels stack (yellow, then warm) | The draft has one 1440 × 810 frame only (open question #1) |
-| Coming soon | Logo strip scrolls endlessly; its first frame is the draft's five logos | The draft repeats Aico and Saxby, which reads as a carousel. Static with reduced motion |
-| Coming soon | Sign-up result shown as one line under the field | The draft has no success or error state |
-| Coming soon | Entrance animation (0.7–1.4s), longer than the 150–260ms UI presets | Plays once on arrival; transform and opacity only, `entrance` in `src/lib/motion.js` |
-| Contact | The map is the owner's Google Maps embed with the place block removed, so Google draws no pin or place card; the draft's yellow BB pin and label sit on top at the map centre (the shop) | Owner asked for the BB pin. The map is a still view (`inert`): pan and zoom happen through "Open in Maps" |
-| Contact | Below `sm` the pin label sits to the left of the pin, and the map is 192px tall | On a phone a right-hand label runs into the "Open in Maps" chip, and from about 200px Google adds its own Open in Maps link, satellite toggle and pan control |
-| Contact | Card text in Archivo, HOME in Carlito | The draft's card is a picture set in a grotesque like Archivo (the guide's text face); HOME is Calibri, as on page 2 |
-| Contact | Inputs, select and buttons are 44px tall (draft: about 34px) on phones, tablets and touch screens; with a mouse from 1280px (`xl:pointer-fine:`) they are the draft's 34px | Touch targets (rule 7) only where there is touch; 16px input text (rule 8) |
-| Contact | In windows 760px tall or less (`short:`, from 1280px) the map is 96px (draft 140px) and the gaps between title, fields and card are tighter | Owner asked for the form to fit the screen: with the browser's bars, most laptops show 620 to 760px, and the draft's card is about 680px |
-| Contact | From 1280px to 1535px the card keeps 220px each side (draft at 1440: 219px) instead of growing to 1002px | At narrower widths the full-width card ran under the logo |
-| Contact | Request types: Order request (draft), Product enquiry, Trade account, Other | The draft shows only the first; the rest were agreed with the owner |
-| Contact | Errors under each field (icon and text), result beside Send Enquiry | The draft has no error or success state |
-| Contact | Below 1280px the fields, Send Enquiry and the call card stack | The draft has one 1440 × 810 frame only |
-| Contact | Light palette in both themes | As the coming soon page |
+| Coming soon, contact | Type follows the style guide, not the HTML designs: Fraunces only for H1/H2 and the 200+ figure (Fraunces Bold at the guide's H1 product size, 41 → 67px, by the owner's choice); card titles in Archivo, sizes from the guide's roles, nothing under 11px (`text-micro`) where the designs go down to 7–10px | Owner asked for the typography rules to be followed; legibility |
+| Coming soon, contact | The yellow backgrounds keep the draft's two B marks and three thick (26.75pt) swooshes in `primary-deep`, and the warm sign-up panel its large B mark, instead of the designs' faint cable lines | Owner's request |
+| Coming soon, contact | No gradients: the designs' radial highlights, gradient sign-up card, map vignette and moving sheen are left out; their custom shadows use `shadow-glass`, `shadow-pop` and `shadow-modal` | ADR 0007 |
+| Coming soon, contact | Focus is the guide's blue ring, not the designs' ink or yellow outline | Style guide |
+| Coming soon, contact | Icons are Material Symbols (call, notifications, north east, request quote, package, help, home, location, asterisk) in place of the designs' inline SVGs and ↗ characters | ADR 0004 |
+| Coming soon, contact | Light palette in both themes (`data-theme="light"`) | Owner's request: the brand yellow and warm panels stay light in dark mode |
+| Coming soon | "200+ trade companies trust BBEW" sits centred above the logo strip instead of inside it; the strip holds only the logos, centred and larger (28 → 40px tall); the logos are the supplier files, not the design's typed wordmarks | Owner's request; real logos (open question #5) |
+| Coming soon, contact | Header logo is the earlier BBEW logo (`bbew-old-logo.png`), not the design's mark and typed wordmark | Owner's request |
+| Coming soon, contact | Headers stick to the top. On contact it is a light bar at every scroll position (see the header row below) | Owner's request |
+| Coming soon, contact | The swooshes stay plain solid strips in `primary-deep`. They slide in on arrival, then one gentle wave keeps travelling along all three together (they bend a few points either side of their line, crests lined up across the band, 5.6s a cycle). Drawn in the browser only while on screen; still with reduced motion | Owner's request |
+| Coming soon, contact | Eyebrows have no rule in front; "Website rebuild in progress" chip, the "One less trip" lines, the benefit card numbers and the dash in the benefits intro are removed | Owner's request |
+| Coming soon, contact | Redirect and send buttons use the Material Symbols send (paper plane) icon instead of arrows | Owner's request |
+| Coming soon | The submit button sits inside the email field | Owner's request |
+| Coming soon | In "From the counter to the screen." a small yellow circle follows the mouse (spring, mouse only, not with reduced motion), replacing the design's fixed circle | Owner's request |
+| Coming soon | The bell in "Get launch updates" swings like it's ringing while the heading is hovered | Owner's request |
+| Coming soon | The "Less searching" cards play as a scroll-linked stack (after Framer's Scroll Card Stack): the section pins for 250svh (`h-card-stack`) and the cards rise in tilted and pile up in one centred stack (560px wide): yellow first, then "Find the right range" lands on it, then "Talk it through" lands on that. Each card under the top one sits back 22px higher and 5% smaller per card above it, so their top edges peek out. They stay piled; they don't spread into the design's row. Only the top card takes clicks; clicking the peeking edge of a lower card, or tabbing to its link, scrolls back to where that card is on top. Only when the `stack:` variant matches (from 768px wide, 528px tall, no reduced motion); otherwise the cards reveal as before. On phones the cards stack as a deck instead: yellow first, each card sticks under the header 12px lower than the last and the next slides over it. Card colours unchanged | Owner's request |
+| Coming soon | Responsive fixes the HTML doesn't cover: partner logos sit in a three-column grid and shrink to fit, so they stay on one row from 320px; the launch steps show their state under the text below 640px; the final "Get launch updates" button is full width and never wraps on phones; section headings use `text-balance`; tighter sign-up card and benefit card padding on tablets; on very wide screens the sections below the hero stop at 100rem and centre (`px-wide`) | Owner's request: responsive at all sizes |
+| Contact | Below 640px the header shows the Home icon and "Call" only (labels kept for screen readers) so the logo keeps its size, and the three starting points stack as full-width rows | Owner's request: responsive at all sizes |
+| Contact | The header's "Home" label is `text-button` (16px) instead of the design's 11px, to match its 24px icon | Owner's request |
+| Contact | The header is the home page header's cream bar (`bg-panel-warm`, hairline under it) at every scroll position, not the design's clear-over-yellow header, and Home and Call are dark (`bg-ink`) buttons. Hover splash on Send to the BBEW team (ink spreads from the pointer, label turns yellow) and on the header Home and Call buttons (yellow spreads in, label and the call dot turn ink). Mouse and pen only; `useSplash` in `src/features/contact/splash.js` | Owner's request |
+| Contact | The "Talk it through" call card tilts in 3D towards the mouse (up to 10°, spring-smoothed, flat again when the mouse leaves), as well as the design's small lift on hover. Mouse only, not with reduced motion; `useTilt` in `ContactView.js` | Owner's request |
+| Contact | Lighter shadows: the card and call card use `shadow-card`, the map chips `shadow-glass` | Owner asked for less shadow |
+| Coming soon | Instagram and Facebook links under the sign-up, styled from the design's `.social-row` CSS (which its markup doesn't use), 56px instead of 40px | Owner asked to keep the social links, larger |
+| Coming soon | The design's note "Brand names shown as visual examples…" is left out | A note to the owner, not page copy |
+| Coming soon | The sign-up goes through `launchService` with the consent box required, not an email draft; the privacy note is reworded to match | The design's form and privacy text describe a front-end demo (open question #4) |
+| Coming soon | Hero buttons, header Contact us and the email field are at least 44px tall; button text is `text-button` (16px) where the design has 12–13px | Touch targets, style guide |
+| Contact | The map is the design's Leaflet/OpenStreetMap map (the `leaflet` package, loaded only in the browser, not from unpkg). Visitors drag it and zoom with pinch, double-click or the − / + buttons (44px, from 640px; Leaflet's own zoom control is off because it sat under the location chip). Clicking or tapping the pulsing marker, or Enter on it, opens the address popup as in the design. Once the map is moved or zoomed a "Recentre map" button (icon only below 640px) brings it back. Below 640px the shop starts a little left of centre so "Open in Maps" doesn't cover it, and while the address is open the chip and "Open in Maps" fade out below 768px so they don't cover it. Popup, credit and focus ring use tokens (`.bbew-map` in `globals.css`) | Owner's request: marker popup and dragging; touch targets |
+| Contact | Form and call card stack below 1024px (`lg`); the design puts them side by side from 760px | Between 768 and 1024px the three starting points get too narrow beside the call card |
+| Contact | Sending goes to the interim enquiry store (`contactService`), not an email draft. The design's fields are kept: starting point (optional, stored as "General enquiry" when none is chosen), name (optional), email and phone as separate fields (at least one needed; the owner asked for them apart), details | Enquiries are kept for the owner at `/customer-enquiry` (backend request #4) |
+| Contact | Errors under each field (icon and text), result under the button | The design only uses the browser's own messages |
 | Customer enquiries | `/customer-enquiry` has no design: a heading, a count, a Download Excel button and a plain table, built only from existing tokens | Internal, temporary page the owner asked for until the admin takes enquiries (backend request #4); not for customers |
