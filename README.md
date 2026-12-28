@@ -43,8 +43,9 @@ Port 3000 matches the backend's `STOREFRONT_URL` and its CORS allowlist.
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:4000/api/v1` | BBEW API base                                         |
 | `NEXT_PUBLIC_SITE_URL`     | `http://localhost:3000`        | This site's public URL (canonical links, Open Graph)  |
 | `NEXT_PUBLIC_API_MODE`     | `live`                         | `mock` = sample data for modules the API lacks; `live` = real API |
+| `NEXT_PUBLIC_GOOGLE_MAPS_KEY` | empty | Maps JavaScript API key for the contact map's marker and address box; empty = Google's plain embed |
 
-All three are inlined at build time, so rebuild after changing them. Unset mode means
+All four are inlined at build time, so rebuild after changing them. Unset mode means
 `live`, so a forgotten variable can never ship mock data.
 
 Server-only variables for the interim enquiry store (until the backend takes contact

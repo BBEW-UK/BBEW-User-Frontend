@@ -133,12 +133,12 @@ function Header() {
     >
       <Link href="/" aria-label={HEADER.logoLabel} className="block shrink-0">
         <Image
-          src="/images/brand/bbew-old-logo.png"
+          src="/images/logo/BBEW_logo_black.png"
           alt=""
           width={2170}
           height={725}
           preload
-          className="h-12 w-auto md:h-15"
+          className="h-12 w-auto md:h-16"
         />
       </Link>
       <nav aria-label="Main navigation" className="flex shrink-0 items-center gap-5.5">

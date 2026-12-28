@@ -17,7 +17,6 @@
  * single-colour 24px SVGs drawn to match the designs, and follow the same rules.
  */
 
-export { default as AddIcon } from '@material-symbols/svg-300/outlined/add.svg';
 export { default as ArrowForwardIcon } from '@material-symbols/svg-300/outlined/arrow_forward.svg';
 export { default as AsteriskIcon } from '@material-symbols/svg-300/outlined/asterisk.svg';
 export { default as CallFilledIcon } from '@material-symbols/svg-300/outlined/call-fill.svg';
@@ -41,8 +40,6 @@ export { default as NorthEastIcon } from '@material-symbols/svg-300/outlined/nor
 export { default as NotificationsIcon } from '@material-symbols/svg-300/outlined/notifications.svg';
 export { default as Package2Icon } from '@material-symbols/svg-300/outlined/package_2.svg';
 export { default as PersonIcon } from '@material-symbols/svg-300/outlined/person.svg';
-export { default as RecenterIcon } from '@material-symbols/svg-300/outlined/recenter.svg';
-export { default as RemoveIcon } from '@material-symbols/svg-300/outlined/remove.svg';
 export { default as RequestQuoteIcon } from '@material-symbols/svg-300/outlined/request_quote.svg';
 export { default as SearchIcon } from '@material-symbols/svg-300/outlined/search.svg';
 export { default as SendIcon } from '@material-symbols/svg-300/outlined/send.svg';

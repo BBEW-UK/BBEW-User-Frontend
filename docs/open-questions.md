@@ -38,7 +38,8 @@ architectural) and mark it **Answered**.
   repo. An SVG logo (light and dark), a favicon / app icon, and a default social sharing
   image are needed. The coming soon page uses the logo and the supplier logos (Aico,
   Saxby Lighting, Milwaukee) as low-resolution PNGs cut from the draft PDF
-  (`public/images/`); they look soft on high-density screens. SVG or 2× files, and
+  (`public/images/`); they look soft on high-density screens. Shelly and WAGO are SVGs
+  from their websites, recoloured black. SVG or 2× files for the first three, and
   confirmation that the suppliers' logos may be shown, are needed.
 
 ## Design
@@ -58,13 +59,13 @@ architectural) and mark it **Answered**.
 - **#11 Theme toggle placement.** To be settled by the header design.
 - **#13 Cookie consent (screen 011).** Which cookies or analytics will the site use, and
   should consent be stored only in the browser or also on the backend? The contact page
-  shows an OpenStreetMap map, which sets no cookies, but loading its tiles sends
-  visitors' IP addresses to OpenStreetMap's tile servers.
-- **#17 Contact map tiles and pin.** The map uses OpenStreetMap's free tile servers, as
-  the design does. Their usage policy allows a light-traffic page like this but not heavy
-  use. Should launch use a paid tile provider? Also confirm the pin: it is the B30 2YP
-  reference point from the design (`MAP.centre` in `src/lib/site.js`), not the exact
-  trade-counter entrance.
+  embeds Google Maps, which sends visitors' IP addresses to Google and may set Google
+  cookies as soon as it loads. Should the map wait for consent?
+- **#17 Google Maps API key and pin.** The marker and address box need a Maps JavaScript
+  API key (`NEXT_PUBLIC_GOOGLE_MAPS_KEY`), from a Google Cloud project with billing on and
+  the key restricted to the site's addresses. Until then the page shows Google's keyless
+  embed, which Google does not document or guarantee. The pin is the shop's own Google
+  listing: confirm it marks the trade-counter entrance.
 - **#14 Form control outlines.** The designs' input outlines are below the 3:1 contrast WCAG
   asks for (see `docs/known-issues.md`). Keep the design, or darken them?
 

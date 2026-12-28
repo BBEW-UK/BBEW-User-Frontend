@@ -3,31 +3,26 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import 'leaflet/dist/leaflet.css';
 import {
-  AddIcon,
   AsteriskIcon,
   CallFilledIcon,
   CallIcon,
   CheckIcon,
-  ChevronRightIcon,
   HomeIcon,
   LocationOnIcon,
-  RecenterIcon,
-  RemoveIcon,
   SendIcon,
 } from '@/components/icons';
 import { BrandMark } from '@/components/layout/BrandMark';
 import { CurrentYear } from '@/components/layout/CurrentYear';
 import { cn } from '@/lib/cn';
 import { entrance } from '@/lib/motion';
-import { ADDRESS, EMAIL, MAP, PHONE } from '@/lib/site';
+import { ADDRESS, EMAIL, PHONE } from '@/lib/site';
 
 import { ContactDecorations } from './ContactDecorations';
 import { CALL_CARD, FOOTER, HEADER, INTRO, MAP_COPY } from './content';
 import { EnquiryForm } from './EnquiryForm';
+import { ShopMap } from './ShopMap';
 import { useSplash } from './splash';
 
 /** The design's page width: 1240px of content, 14 to 32px from the edges. */
@@ -130,19 +125,11 @@ export function ContactView() {
       <footer
         className={cn(
           FRAME,
-          'mt-auto flex flex-col gap-1 pb-5 text-tag md:min-h-14.5 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-3',
+          'mt-auto flex flex-col pb-5 text-tag md:min-h-14.5 md:flex-row md:items-center',
         )}
       >
         <span className="opacity-75">
           © <CurrentYear /> {FOOTER.company}
-        </span>
-        <span className="flex gap-4">
-          <a href={EMAIL.href} className="inline-block py-1 font-strong underline-offset-2 hover:underline">
-            {FOOTER.email}
-          </a>
-          <a href={PHONE.href} className="inline-block py-1 font-strong underline-offset-2 hover:underline">
-            {FOOTER.call}
-          </a>
         </span>
       </footer>
     </div>
@@ -157,12 +144,12 @@ function Header() {
         <motion.div {...rise(0.05, -12)}>
           <Link href="/" aria-label={HEADER.logoLabel} className="block shrink-0">
             <Image
-              src="/images/brand/bbew-old-logo.png"
+              src="/images/logo/BBEW_logo_black.png"
               alt=""
               width={2170}
               height={725}
               preload
-              className="h-10 w-auto md:h-14"
+              className="h-10 w-auto md:h-16"
             />
           </Link>
         </motion.div>
@@ -250,137 +237,17 @@ function SortedMark({ children }) {
   );
 }
 
-/** The address popup on the shop's marker, built as nodes so no HTML is parsed. */
-function addressPopup() {
-  const box = document.createElement('p');
-  box.className = 'text-tag text-fg';
-  const name = document.createElement('strong');
-  name.className = 'block font-strong';
-  name.textContent = ADDRESS.company;
-  box.append(name);
-  ADDRESS.lines.forEach((line) => {
-    const row = document.createElement('span');
-    row.className = 'block';
-    row.textContent = line;
-    box.append(row);
-  });
-  return box;
-}
-
-/** The design's marker: a yellow dot ringed in ink with a pulse, in a 44px tap area. */
-const MARKER_HTML =
-  '<span class="grid size-11 place-items-center">' +
-  '<span class="relative size-5 rounded-full border-4 border-ink bg-primary shadow-card">' +
-  '<span class="absolute -inset-3.25 rounded-full border border-ink/55 motion-safe:animate-marker-pulse"></span>' +
-  '</span></span>';
-
 /**
- * The map strip across the top of the card: the design's OpenStreetMap map (Leaflet),
- * which visitors can drag and zoom. The shop's marker sits on the map, so it moves with
- * it; clicking or tapping it (or Enter on it) opens the address. Once the map has been
- * moved or zoomed, Recentre brings it back to the shop.
+ * The map strip across the top of the card (ShopMap). Keep it over 200px tall: below that
+ * Google's embed freezes and hides its controls. The embed uses every corner but the top
+ * right, so our chip sits there, from 640px where it fits.
  */
 function MapStrip() {
-  const nodeRef = useRef(null);
-  const mapRef = useRef(null);
-  const [moved, setMoved] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    // Leaflet reads window when it loads, so it only loads in the browser.
-    import('leaflet').then(({ default: L }) => {
-      if (cancelled || !nodeRef.current) return;
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const map = L.map(nodeRef.current, {
-        zoomControl: false,
-        scrollWheelZoom: false,
-        zoomAnimation: !calm,
-        fadeAnimation: !calm,
-        markerZoomAnimation: !calm,
-      }).setView(MAP.centre, MAP.zoom);
-      L.tileLayer(MAP.tiles, { maxZoom: 19, attribution: MAP.tilesAttribution }).addTo(map);
-      L.marker(MAP.centre, {
-        icon: L.divIcon({ className: '', html: MARKER_HTML, iconSize: [44, 44], iconAnchor: [22, 22] }),
-        title: MAP_COPY.marker,
-        alt: MAP_COPY.marker,
-        riseOnHover: true,
-      })
-        .addTo(map)
-        .bindPopup(addressPopup(), { offset: [0, -8], autoPanPadding: [16, 16] });
-      map.on('dragstart', () => setMoved(true));
-      map.on('zoomend', () => {
-        if (map.getZoom() !== MAP.zoom) setMoved(true);
-      });
-      mapRef.current = map;
-    });
-    return () => {
-      cancelled = true;
-      mapRef.current?.remove();
-      mapRef.current = null;
-    };
-  }, []);
-
-  // Activity keeps the page mounted while hidden; come back to the shop.
-  useLayoutEffect(
-    () => () => {
-      mapRef.current?.closePopup();
-      setMoved(false);
-    },
-    [],
-  );
-
-  function recentre() {
-    mapRef.current?.setView(MAP.centre, MAP.zoom);
-    setMoved(false);
-  }
-
-  const control =
-    'glass grid size-11 place-items-center border-border text-fg shadow-glass transition-colors duration-150 ease-brand hover:bg-surface';
-
   return (
-    <div className="relative mx-2.5 mt-2.5 h-33 overflow-hidden rounded-t-2xl rounded-b-md border border-border bg-panel sm:h-37.5 md:mx-3.5 md:mt-3.5 md:h-43">
-      <div
-        ref={nodeRef}
-        role="region"
-        aria-label={MAP_COPY.mapLabel}
-        className="bbew-map absolute inset-0 z-0 size-full"
-      />
+    <div className="relative mx-2.5 mt-2.5 h-55 overflow-hidden rounded-t-2xl rounded-b-md border border-border bg-panel md:mx-3.5 md:mt-3.5 md:h-60">
+      <ShopMap />
 
-      <div className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-2 md:bottom-3.5 md:left-3.5">
-        <div className="hidden overflow-hidden rounded-full border border-border sm:flex">
-          <button
-            type="button"
-            onClick={() => mapRef.current?.zoomOut()}
-            aria-label={MAP_COPY.zoomOut}
-            className={cn(control, 'border-r')}
-          >
-            <RemoveIcon className="size-4.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => mapRef.current?.zoomIn()}
-            aria-label={MAP_COPY.zoomIn}
-            className={control}
-          >
-            <AddIcon className="size-4.5" />
-          </button>
-        </div>
-        {moved && (
-          <motion.button
-            type="button"
-            onClick={recentre}
-            className="glass flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3.5 text-tag font-strong shadow-glass transition-colors duration-150 ease-brand hover:bg-surface"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-          >
-            <RecenterIcon className="size-4" />
-            <span className="max-sm:sr-only">{MAP_COPY.recentre}</span>
-          </motion.button>
-        )}
-      </div>
-
-      <div className="glass pointer-events-none absolute top-2.5 left-2.5 z-10 flex min-h-10 items-center gap-2 rounded-full border border-border py-1 pr-3.5 pl-1.5 shadow-glass md:top-3.5 md:left-3.5 md:min-h-11">
+      <div className="glass pointer-events-none absolute top-2.5 right-2.5 z-10 hidden min-h-11 items-center gap-2 rounded-full border border-border py-1 pr-3.5 pl-1.5 shadow-glass sm:flex">
         <span
           aria-hidden="true"
           className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-on-primary"
@@ -389,21 +256,9 @@ function MapStrip() {
         </span>
         <span className="flex flex-col leading-tight">
           <strong className="text-micro font-strong md:text-tag">{MAP_COPY.chipTitle}</strong>
-          <small className="hidden text-micro font-medium opacity-65 sm:block">{MAP_COPY.chipPlace}</small>
+          <small className="text-micro font-medium opacity-65">{MAP_COPY.chipPlace}</small>
         </span>
       </div>
-
-      <a
-        href={MAP.openHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="glass absolute right-2.5 bottom-6 z-10 flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3.5 text-tag font-strong shadow-glass transition-colors duration-150 ease-brand hover:bg-surface md:top-3.5 md:right-3.5 md:bottom-auto"
-      >
-        <LocationOnIcon className="size-4" />
-        {MAP_COPY.open}
-        <ChevronRightIcon className="size-4" />
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
     </div>
   );
 }

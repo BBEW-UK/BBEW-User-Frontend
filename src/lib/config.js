@@ -21,3 +21,6 @@ export const AUTH_REALM = 'storefront';
 /** Password length rules mirrored from the backend policy for instant feedback only. */
 export const PASSWORD_MIN = 10;
 export const PASSWORD_MAX = 128;
+
+/** Google Maps JavaScript API key for the contact page's map. Public: restrict it by website. */
+export const GOOGLE_MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || '';

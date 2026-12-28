@@ -33,16 +33,11 @@ export const SOCIAL_LINKS = [
 ];
 
 export const MAP = {
-  /**
-   * The shop on the contact page's map: the B30 2YP reference point the design uses.
-   * Confirm the exact trade-counter entrance before launch (docs/open-questions.md).
-   */
-  centre: [52.432456, -1.920923],
+  /** The shop's pin on its Google listing. */
+  centre: { lat: 52.4326883, lng: -1.9196314 },
   zoom: 16,
-  /** OpenStreetMap's standard tiles, as in the design; they need the credit below. */
-  tiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  tilesAttribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
-  /** The same place in Google Maps (BB Electrical Wholesalers Ltd's CID). */
+  /** The listing in Google Maps (BB Electrical Wholesalers Ltd's CID). */
   openHref: 'https://maps.google.com/?cid=5108283201473453353',
+  /** The same listing as Google's keyless embed, used when there is no Maps API key. */
+  embedSrc: 'https://maps.google.com/maps?cid=5108283201473453353&z=16&hl=en-GB&output=embed',
 };
