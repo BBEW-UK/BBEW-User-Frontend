@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFCE20">
+  <meta name="description" content="Contact BB Electrical Wholesalers. Send a quick message, call the Stirchley trade counter or find us on the map.">
+  <title>Contact BBEW | BB Electrical Wholesalers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""></noscript>
+  <style>
+    :root {
+      --signal: #FFCE20;
+      --ink: #191A18;
+      --white: #FFFFFF;
+      --oat: #FBF3E4;
+      --oat-deep: #F3E8D4;
+      --muted: #6D6A60;
+      --line: rgba(25, 26, 24, .16);
+      --soft-shadow: 0 24px 75px rgba(25, 26, 24, .17);
+      --display: "Fraunces", Georgia, serif;
+      --body: "Archivo", Arial, sans-serif;
+      --page-max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background: var(--signal);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+
+    .yellow-field {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 4% 7%, rgba(255,255,255,.24), transparent 24%),
+        radial-gradient(ellipse at 92% 92%, rgba(207,155,0,.17), transparent 36%),
+        var(--signal);
+    }
+    .yellow-field svg {
+      position: absolute;
+      inset: -4% -5%;
+      width: 110%;
+      height: 108%;
+      opacity: .24;
+      animation: cable-float 26s ease-in-out infinite alternate;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 4;
+      width: min(var(--page-max), calc(100% - 64px));
+      min-height: 90px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-symbol { width: 47px; height: 38px; flex: 0 0 auto; }
+    .brand-lockup { display: flex; flex-direction: column; line-height: .92; }
+    .brand-lockup strong { font-size: 28px; font-weight: 800; letter-spacing: -.075em; }
+    .brand-lockup small { margin-top: 6px; font-size: 7px; font-weight: 700; letter-spacing: .11em; white-space: nowrap; }
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 2px 10px 14px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .home-link::after { content: "↗"; font-size: 17px; line-height: 1; transition: transform .2s ease; }
+    .home-link:hover { transform: translateY(-2px); }
+    .home-link:hover::after { transform: translate(3px, -2px); }
+
+    .page-main {
+      width: min(var(--page-max), calc(100% - 64px));
+      margin: 0 auto 44px;
+      padding: 4px 0 24px;
+    }
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(25,26,24,.24);
+      border-radius: 30px;
+      background: var(--oat);
+      box-shadow: var(--soft-shadow);
+      animation: card-enter .72s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    /* Map strip across the top of the contact card */
+    .map-shell {
+      position: relative;
+      height: 154px;
+      margin: 15px 15px 0;
+      overflow: hidden;
+      border: 1px solid rgba(25,26,24,.15);
+      border-radius: 21px 21px 13px 13px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.78), rgba(243,232,212,.92)),
+        var(--oat-deep);
+      isolation: isolate;
+    }
+    #bbew-map {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      background: #EEE9DD;
+    }
+    .map-vignette {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(251,243,228,.22), transparent 34%, transparent 76%, rgba(251,243,228,.10));
+    }
+    .map-chip, .map-open {
+      position: absolute;
+      z-index: 3;
+      top: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 39px;
+      border: 1px solid rgba(25,26,24,.12);
+      border-radius: 999px;
+      background: rgba(251,243,228,.93);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+      backdrop-filter: blur(12px) saturate(125%);
+      box-shadow: 0 5px 18px rgba(25,26,24,.10);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .map-chip { left: 13px; padding: 5px 14px 5px 9px; }
+    .map-chip-mark {
+      display: grid;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+    .map-chip-mark svg { width: 17px; height: 14px; }
+    .map-chip-copy { display: flex; flex-direction: column; gap: 1px; line-height: 1.1; }
+    .map-chip-copy strong { font-size: 11px; }
+    .map-chip-copy small { font-size: 8px; font-weight: 600; letter-spacing: .04em; opacity: .66; }
+    .map-open { right: 13px; padding: 0 14px; }
+    .map-open svg { width: 14px; height: 14px; }
+    .map-chip:hover, .map-open:hover { transform: translateY(-3px); box-shadow: 0 9px 22px rgba(25,26,24,.17); background: var(--white); }
+    .map-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      background: #E9EBDD;
+    }
+    .map-fallback > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .fallback-caption {
+      position: absolute;
+      z-index: 1;
+      left: 18px;
+      bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 10px;
+      border: 1px solid rgba(25,26,24,.10);
+      border-radius: 9px;
+      background: rgba(251,243,228,.90);
+      box-shadow: 0 4px 12px rgba(25,26,24,.08);
+    }
+    .fallback-caption strong { font-size: 10px; }
+    .fallback-caption small { color: var(--muted); font-size: 8px; }
+    .leaflet-container { font-family: var(--body); }
+    .leaflet-control-attribution { font-size: 8px !important; }
+    .leaflet-control-zoom a {
+      color: var(--ink) !important;
+      background: rgba(251,243,228,.95) !important;
+      border-color: rgba(25,26,24,.13) !important;
+    }
+    .bbew-marker { background: transparent; border: 0; }
+    .bbew-marker span {
+      position: relative;
+      display: block;
+      width: 20px;
+      height: 20px;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 3px 12px rgba(25,26,24,.35);
+    }
+    .bbew-marker span::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 1px solid rgba(25,26,24,.55);
+      border-radius: 50%;
+      animation: marker-pulse 2.8s ease-out infinite;
+    }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--oat); color: var(--ink); }
+    .leaflet-popup-content { margin: 11px 14px; font: 12px/1.5 var(--body); }
+
+    .card-content { padding: 18px clamp(22px, 3vw, 38px) 28px; }
+    .intro { margin-bottom: 21px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--signal); }
+    h1 {
+      margin: 0 0 7px;
+      font: 700 clamp(26px, 3vw, 38px)/1.08 var(--display);
+      letter-spacing: -.045em;
+    }
+    .intro-copy { max-width: 760px; margin: 0; color: rgba(25,26,24,.72); font-size: 13px; line-height: 1.55; }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 258px;
+      align-items: stretch;
+      gap: 0;
+    }
+    .message-area { min-width: 0; padding-right: clamp(24px, 3vw, 40px); }
+    .message-form { display: grid; gap: 12px; }
+    .fields-row { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 15px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .form-field label { font-size: 11px; font-weight: 800; }
+    .optional { color: var(--muted); font-weight: 500; }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      border: 1px solid rgba(25,26,24,.31);
+      border-radius: 9px;
+      background: rgba(255,255,255,.82);
+      color: var(--ink);
+      font-size: 13px;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, transform .2s ease;
+    }
+    .form-field input { height: 45px; padding: 0 13px; }
+    .form-field textarea { min-height: 104px; padding: 11px 13px; line-height: 1.5; resize: vertical; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(25,26,24,.52); }
+    .form-field input:hover, .form-field textarea:hover { border-color: rgba(25,26,24,.60); background: var(--white); }
+    .form-field input:focus, .form-field textarea:focus {
+      border-color: var(--ink);
+      outline: 0;
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(255,206,32,.55);
+    }
+    .field-hint { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .message-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 1px; }
+    .send-button, .call-button {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 49px;
+      border: 1px solid var(--signal);
+      border-radius: 999px;
+      padding: 0 22px;
+      overflow: hidden;
+      background: var(--signal);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .035em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(25,26,24,.10);
+      transition: transform .22s cubic-bezier(.2,.75,.25,1), box-shadow .22s ease, background .22s ease;
+    }
+    .send-button::before, .call-button::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -70%;
+      left: -45%;
+      width: 30%;
+      height: 240%;
+      background: rgba(255,255,255,.48);
+      transform: rotate(24deg) translateX(-220%);
+      transition: transform .65s ease;
+    }
+    .send-button:hover, .call-button:hover { transform: translateY(-3px); box-shadow: 0 9px 0 rgba(25,26,24,.10), 0 12px 26px rgba(25,26,24,.12); }
+    .send-button:hover::before, .call-button:hover::before { transform: rotate(24deg) translateX(620%); }
+    .send-button:active, .call-button:active { transform: translateY(0); box-shadow: 0 2px 0 rgba(25,26,24,.12); }
+    .send-button svg, .call-button svg { width: 16px; height: 16px; flex: 0 0 auto; transition: transform .2s ease; }
+    .send-button:hover svg { transform: translate(2px, -2px); }
+    .button-note { max-width: 265px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .form-status { min-height: 18px; margin: 0; font-size: 11px; line-height: 1.45; }
+    .form-status.success { color: #315D3B; }
+    .form-status.error { color: #9B3026; }
+    .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+
+    .call-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0 12px 26px;
+      border-left: 1px solid rgba(25,26,24,.23);
+      text-align: center;
+    }
+    .call-card {
+      display: flex;
+      width: 100%;
+      min-height: 230px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 18px;
+      border: 1px solid rgba(25,26,24,.35);
+      border-radius: 20px;
+      background: rgba(255,255,255,.22);
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .call-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.43); border-color: rgba(25,26,24,.55); box-shadow: 0 15px 30px rgba(25,26,24,.10); }
+    .phone-emblem {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 13px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 7px 17px rgba(25,26,24,.10);
+    }
+    .phone-emblem svg { width: 25px; height: 25px; }
+    .call-card h2 { margin: 0 0 7px; font: 700 21px/1.13 var(--display); letter-spacing: -.035em; }
+    .call-card p { max-width: 190px; margin: 0 0 17px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .call-button { width: 100%; min-height: 47px; padding: 0 14px; }
+    .phone-number {
+      display: inline-block;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(25,26,24,.35);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: .02em;
+      transition: opacity .2s ease;
+    }
+    .phone-number:hover { opacity: .65; }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 23px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(25,26,24,.12);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .address-line { display: inline-flex; align-items: center; gap: 8px; }
+    .address-line svg { width: 14px; height: 14px; color: var(--ink); flex: 0 0 auto; }
+    .email-link { text-decoration: none; font-weight: 700; text-underline-offset: 3px; }
+    .email-link:hover { text-decoration: underline; }
+    .site-footer {
+      width: min(var(--page-max), calc(100% - 64px));
+      margin: 0 auto;
+      padding: 0 0 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(25,26,24,.70);
+      font-size: 9px;
+    }
+
+    @keyframes card-enter { from { opacity: 0; transform: translateY(18px) scale(.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cable-float { from { transform: translate3d(-.4%, -.2%, 0); } to { transform: translate3d(.4%, .3%, 0); } }
+    @keyframes marker-pulse { 0% { transform: scale(.65); opacity: .8; } 100% { transform: scale(1.55); opacity: 0; } }
+
+    @media (max-width: 900px) {
+      .site-header, .page-main, .site-footer { width: min(100% - 40px, 760px); }
+      .contact-layout { grid-template-columns: minmax(0, 1fr) 220px; }
+      .message-area { padding-right: 22px; }
+      .call-area { padding-left: 20px; }
+      .call-card { min-height: 218px; }
+      .fields-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .site-header { min-height: 76px; }
+      .brand-symbol { width: 41px; height: 34px; }
+      .brand-lockup strong { font-size: 25px; }
+      .brand-lockup small { font-size: 6px; }
+      .home-link { font-size: 11px; }
+      .page-main { margin-bottom: 24px; padding-top: 0; }
+      .contact-card { border-radius: 23px; }
+      .map-shell { height: 142px; margin: 10px 10px 0; border-radius: 16px 16px 10px 10px; }
+      .map-chip { top: 9px; left: 9px; min-height: 35px; padding-right: 10px; }
+      .map-open { top: auto; right: 9px; bottom: 9px; min-height: 34px; padding: 0 10px; font-size: 10px; }
+      .card-content { padding: 19px 19px 22px; }
+      .intro { margin-bottom: 19px; }
+      h1 { font-size: clamp(25px, 7vw, 34px); }
+      .intro-copy { font-size: 12px; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .message-area { padding: 0; }
+      .fields-row { grid-template-columns: 1fr; gap: 11px; }
+      .form-field input { height: 48px; }
+      .form-field textarea { min-height: 110px; }
+      .message-form { gap: 11px; }
+      .send-button { width: 100%; }
+      .button-note { max-width: none; width: 100%; text-align: center; }
+      .call-area { margin-top: 22px; padding: 21px 0 0; border-left: 0; border-top: 1px solid rgba(25,26,24,.20); }
+      .call-card { min-height: 0; padding: 19px; }
+      .phone-emblem { width: 46px; height: 46px; margin-bottom: 9px; }
+      .call-card h2 { font-size: 20px; }
+      .call-card p { margin-bottom: 12px; }
+      .call-button { max-width: 320px; }
+      .phone-number { margin-top: 12px; }
+      .card-bottom { align-items: flex-start; flex-direction: column; margin-top: 19px; }
+      .site-footer { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .site-header, .page-main, .site-footer { width: calc(100% - 24px); }
+      .brand { gap: 7px; }
+      .brand-symbol { width: 36px; }
+      .brand-lockup strong { font-size: 22px; }
+      .map-chip-copy small { display: none; }
+      .map-chip { gap: 6px; }
+      .map-open { gap: 5px; font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    /* Refined BBEW contact experience */
+    :root { --signal: #FFCE20; --ink: #191A18; --white: #FFFFFF; --oat: #FBF3E4; --oat-deep: #F3E8D4; }
+    body { background: var(--signal); }
+    .yellow-field { background: radial-gradient(ellipse at 7% 3%, rgba(255,255,255,.32), transparent 28%), radial-gradient(ellipse at 90% 90%, rgba(193,139,0,.17), transparent 34%), var(--signal); }
+    .yellow-field::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; background:linear-gradient(115deg, transparent 20%, rgba(255,255,255,.7) 46%, transparent 53%); transform:translateX(-120%); animation:field-sheen 14s ease-in-out 2s infinite; }
+    .site-header { min-height:112px; align-items:center; padding:10px 0 14px; }
+    .brand { gap:12px; position:relative; }
+    .brand-symbol { width:53px; height:40px; filter:drop-shadow(0 3px 0 rgba(25,26,24,.08)); transition:transform .35s cubic-bezier(.2,.8,.2,1); }
+    .brand:hover .brand-symbol { transform:translateY(-3px) rotate(-3deg); }
+    .brand-lockup strong { font-size:31px; letter-spacing:-.075em; }
+    .brand-lockup small { margin-top:5px; font-size:6.6px; letter-spacing:.1em; }
+    .brand-lockup em { margin-top:6px; color:rgba(25,26,24,.64); font-size:9px; font-style:normal; font-weight:600; letter-spacing:.02em; }
+    .header-nav { display:flex; align-items:center; gap:13px; }
+    .nav-home { display:inline-flex; align-items:center; gap:8px; min-height:45px; padding:0 15px; border:1px solid rgba(25,26,24,.2); border-radius:999px; color:var(--ink); text-decoration:none; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; transition:background .22s ease,transform .22s ease,border-color .22s ease; }
+    .nav-home svg { width:15px; height:15px; transition:transform .22s ease; }
+    .nav-home:hover { background:rgba(255,255,255,.42); transform:translateY(-2px); border-color:rgba(25,26,24,.45); }
+    .nav-home:hover svg { transform:translateY(-2px); }
+    .nav-call { display:flex; align-items:center; gap:10px; min-height:54px; padding:7px 17px 7px 13px; border:1px solid rgba(25,26,24,.12); border-radius:16px; background:var(--ink); color:var(--oat); box-shadow:0 7px 0 rgba(25,26,24,.1); text-decoration:none; transition:transform .22s ease,box-shadow .22s ease,background .22s ease; }
+    .nav-call:hover { transform:translateY(-3px); background:#292A26; box-shadow:0 10px 22px rgba(25,26,24,.2); }
+    .nav-call > svg { width:17px; height:17px; color:var(--signal); }
+    .nav-call-copy { display:flex; flex-direction:column; gap:1px; line-height:1.2; }
+    .nav-call-copy small { color:rgba(251,243,228,.62); font-size:9px; }
+    .nav-call-copy strong { color:var(--white); font-size:12px; }
+    .nav-call-dot { width:8px; height:8px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 4px rgba(255,206,32,.15); animation:status-pulse 2.6s ease-out infinite; }
+    .page-main { padding:0 0 28px; margin-bottom:18px; }
+    .contact-card { border:1px solid rgba(25,26,24,.18); border-radius:34px; background:var(--oat); box-shadow:0 30px 90px rgba(25,26,24,.2),0 3px 0 rgba(255,255,255,.35) inset; animation:card-enter .82s cubic-bezier(.16,.78,.23,1) both; }
+    .map-shell { height:172px; margin:14px 14px 0; border-radius:25px 25px 15px 15px; }
+    .map-shell::after { content:""; position:absolute; z-index:2; inset:auto 0 0; height:28px; pointer-events:none; background:linear-gradient(transparent,rgba(25,26,24,.08)); }
+    .map-chip { top:14px; left:14px; min-height:44px; padding:6px 16px 6px 9px; }
+    .map-chip-mark { width:29px; height:29px; }
+    .map-open { top:14px; right:14px; min-height:43px; padding:0 17px; }
+    .card-content { padding:clamp(25px,3.2vw,42px) clamp(24px,4vw,52px) 27px; }
+    .intro { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr); align-items:end; gap:34px; margin-bottom:28px; }
+    .eyebrow { gap:9px; margin-bottom:12px; color:rgba(25,26,24,.68); font-size:10px; letter-spacing:.13em; }
+    .eyebrow::before { display:none; }
+    .eyebrow-live { width:8px; height:8px; border-radius:50%; background:#4F794F; box-shadow:0 0 0 4px rgba(79,121,79,.13); }
+    h1 { max-width:590px; margin:0; font:700 clamp(36px,4.4vw,59px)/.99 var(--display); letter-spacing:-.055em; }
+    h1 span { position:relative; display:inline-block; white-space:nowrap; }
+    h1 span::after { content:""; position:absolute; left:0; right:0; bottom:-5px; height:8px; border-radius:8px; background:var(--signal); z-index:-1; transform:scaleX(0); transform-origin:left; animation:underline-in .7s .65s cubic-bezier(.2,.75,.25,1) forwards; }
+    .intro-side { padding:0 0 3px 22px; border-left:1px solid rgba(25,26,24,.17); }
+    .intro-copy { max-width:390px; color:rgba(25,26,24,.78); font-size:15px; line-height:1.55; }
+    .intro-promise { display:flex; align-items:center; gap:8px; margin:11px 0 0; color:rgba(25,26,24,.68); font-size:10px; font-weight:700; }
+    .promise-mark { display:grid; width:17px; height:17px; place-items:center; border-radius:50%; background:var(--signal); color:var(--ink); font-size:11px; }
+    .contact-layout { grid-template-columns:minmax(0,1fr) 286px; gap:0; align-items:stretch; }
+    .message-area { padding-right:clamp(24px,3.4vw,46px); }
+    .message-form { gap:15px; }
+    .enquiry-types { min-width:0; margin:0; padding:0; border:0; }
+    .enquiry-types legend { margin:0 0 11px; padding:0; font-size:12px; font-weight:800; }
+    .intent-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .intent-option { position:relative; display:flex; align-items:center; gap:9px; min-width:0; min-height:68px; padding:10px 11px; border:1px solid rgba(25,26,24,.17); border-radius:13px; background:rgba(255,255,255,.57); color:var(--ink); text-align:left; cursor:pointer; transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease; }
+    .intent-option:hover { transform:translateY(-3px); border-color:rgba(25,26,24,.44); background:var(--white); box-shadow:0 8px 18px rgba(25,26,24,.08); }
+    .intent-option[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:var(--oat); box-shadow:0 8px 19px rgba(25,26,24,.16); }
+    .intent-icon { display:grid; flex:0 0 29px; width:29px; height:29px; place-items:center; border-radius:9px; background:rgba(255,206,32,.45); color:var(--ink); transition:transform .25s ease,background .25s ease; }
+    .intent-icon svg { width:17px; height:17px; }
+    .intent-option:hover .intent-icon { transform:rotate(-5deg) scale(1.06); }
+    .intent-option[aria-pressed="true"] .intent-icon { background:var(--signal); }
+    .intent-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:3px; }
+    .intent-copy strong { font-size:10px; line-height:1.2; }
+    .intent-copy small { color:inherit; opacity:.62; font-size:8px; line-height:1.25; }
+    .intent-check { display:grid; flex:0 0 16px; width:16px; height:16px; place-items:center; border:1px solid currentColor; border-radius:50%; color:var(--signal); font-size:10px; opacity:0; transform:scale(.5); transition:opacity .2s ease,transform .2s ease; }
+    .intent-option[aria-pressed="true"] .intent-check { opacity:1; transform:scale(1); }
+    .intent-hint { min-height:14px; margin:8px 0 0; color:var(--muted); font-size:10px; }
+    .fields-row { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:13px; }
+    .form-field { gap:6px; }
+    .form-field label { font-size:11px; font-weight:800; }
+    .required-mark { color:#9A6410; }
+    .optional { color:var(--muted); }
+    .form-field input,.form-field textarea { border:1px solid rgba(25,26,24,.2); border-radius:11px; background:rgba(255,255,255,.72); font-size:13px; }
+    .form-field input { height:47px; padding:0 14px; }
+    .form-field textarea { min-height:112px; padding:13px 14px; resize:vertical; }
+    .form-field input:hover,.form-field textarea:hover { border-color:rgba(25,26,24,.52); }
+    .form-field input:focus,.form-field textarea:focus { border-color:var(--ink); box-shadow:0 0 0 3px rgba(255,206,32,.5),0 6px 18px rgba(25,26,24,.05); transform:translateY(-1px); }
+    .field-hint { font-size:10px; }
+    .message-footer { align-items:center; gap:12px 16px; margin-top:0; }
+    .send-button { min-width:235px; min-height:54px; border-radius:12px; padding:0 22px; font-size:12px; box-shadow:0 5px 0 rgba(25,26,24,.13),0 9px 20px rgba(193,145,0,.12); }
+    .send-button:hover { box-shadow:0 7px 0 rgba(25,26,24,.13),0 15px 28px rgba(193,145,0,.2); }
+    .button-note { display:flex; align-items:center; gap:6px; max-width:230px; font-size:9px; }
+    .privacy-mark { display:grid; flex:0 0 15px; width:15px; height:15px; place-items:center; border-radius:50%; background:rgba(79,121,79,.13); color:#315D3B; font-size:10px; }
+    .call-area { padding:0 0 0 27px; border-left:1px solid rgba(25,26,24,.16); }
+    .call-card { position:relative; align-items:flex-start; justify-content:flex-start; min-height:100%; overflow:hidden; padding:23px 22px 18px; border:1px solid rgba(25,26,24,.08); border-radius:20px; background:var(--ink); color:var(--oat); text-align:left; box-shadow:0 12px 30px rgba(25,26,24,.13); }
+    .call-card::before { content:""; position:absolute; width:240px; height:240px; right:-120px; top:-110px; border:1px solid rgba(255,206,32,.23); border-radius:50%; box-shadow:0 0 0 22px rgba(255,206,32,.035),0 0 0 48px rgba(255,206,32,.025); pointer-events:none; }
+    .call-card:hover { transform:translateY(-5px); background:#232420; border-color:rgba(255,206,32,.35); box-shadow:0 20px 38px rgba(25,26,24,.2); }
+    .call-card-top { position:relative; z-index:1; display:flex; width:100%; justify-content:space-between; align-items:center; gap:6px; margin-bottom:25px; }
+    .call-kicker { color:rgba(251,243,228,.72); font-size:9px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .call-live { display:flex; align-items:center; gap:5px; color:rgba(251,243,228,.63); font-size:8px; }
+    .call-live i { width:6px; height:6px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 3px rgba(255,206,32,.14); }
+    .phone-emblem { width:58px; height:58px; margin-bottom:17px; background:var(--signal); color:var(--ink); box-shadow:0 7px 20px rgba(255,206,32,.18); }
+    .phone-emblem svg { width:27px; height:27px; }
+    .call-card h2 { margin:0 0 10px; color:var(--oat); font:700 27px/1.03 var(--display); letter-spacing:-.045em; }
+    .call-card p { max-width:215px; margin:0 0 21px; color:rgba(251,243,228,.68); font-size:11px; line-height:1.6; }
+    .call-button { width:100%; min-height:50px; justify-content:space-between; border-radius:11px; padding:0 14px; background:var(--signal); color:var(--ink); }
+    .call-button > span { margin-left:auto; font-size:18px; transition:transform .2s ease; }
+    .call-button:hover > span { transform:translate(3px,-2px); }
+    .phone-number { margin-top:16px; padding-top:0; border:0; color:var(--oat); font-size:19px; letter-spacing:.005em; }
+    .phone-number:hover { color:var(--signal); opacity:1; }
+    .call-email { margin-top:6px; color:rgba(251,243,228,.63); font-size:10px; text-underline-offset:3px; }
+    .call-email:hover { color:var(--signal); }
+    .call-card-foot { display:flex; align-items:center; gap:8px; width:100%; margin-top:auto; padding-top:19px; border-top:1px solid rgba(251,243,228,.16); color:rgba(251,243,228,.55); font-size:9px; }
+    .foot-spark { color:var(--signal); font-size:15px; }
+    .card-bottom { margin-top:26px; padding-top:16px; color:rgba(25,26,24,.66); font-size:10px; }
+    .email-link { color:var(--ink); }
+    .site-footer { align-items:center; min-height:58px; padding:0 0 20px; color:rgba(25,26,24,.73); font-size:10px; }
+    .footer-note { font-family:var(--display); font-size:13px; font-weight:600; }
+    .footer-links { display:flex; gap:16px; }
+    .footer-links a { text-decoration:none; font-weight:800; text-underline-offset:3px; }
+    .footer-links a:hover { text-decoration:underline; }
+    .reveal { opacity:1; transform:none; transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1); }
+    body.motion-ready .reveal:not(.is-visible) { opacity:0; transform:translateY(16px); }
+    .reveal.is-visible { opacity:1; transform:translateY(0); }
+    .message-area.reveal { transition-delay:.08s; }
+    .call-area.reveal { transition-delay:.16s; }
+    @keyframes field-sheen { 0%,65% { transform:translateX(-120%); } 88%,100% { transform:translateX(120%); } }
+    @keyframes status-pulse { 0%,100% { box-shadow:0 0 0 4px rgba(255,206,32,.12); } 50% { box-shadow:0 0 0 7px rgba(255,206,32,0); } }
+    @keyframes underline-in { to { transform:scaleX(1); } }
+    @media (max-width:1000px) {
+      .site-header,.page-main,.site-footer { width:min(100% - 40px,900px); }
+      .contact-layout { grid-template-columns:minmax(0,1fr) 250px; }
+      .intent-option { gap:7px; padding:9px 8px; }
+      .intent-copy strong { font-size:9px; }
+      .intent-copy small { font-size:7px; }
+    }
+    @media (max-width:760px) {
+      .site-header { min-height:92px; }
+      .brand-symbol { width:45px; height:36px; }
+      .brand-lockup strong { font-size:27px; }
+      .brand-lockup em { font-size:8px; }
+      .nav-home { min-height:42px; padding:0 12px; }
+      .nav-call { min-height:46px; padding:6px 11px; }
+      .nav-call-copy strong { font-size:10px; }
+      .nav-call-copy small { font-size:8px; }
+      .nav-call-dot { width:7px; height:7px; }
+      .page-main { margin-bottom:15px; }
+      .contact-card { border-radius:26px; }
+      .map-shell { height:150px; margin:10px 10px 0; border-radius:18px 18px 12px 12px; }
+      .map-chip { top:9px; left:9px; min-height:39px; }
+      .map-open { top:auto; right:9px; bottom:9px; min-height:37px; }
+      .card-content { padding:24px 22px 22px; }
+      .intro { grid-template-columns:1fr; gap:13px; margin-bottom:23px; }
+      h1 { max-width:600px; font-size:clamp(38px,8vw,53px); }
+      .intro-side { padding:0; border:0; }
+      .intro-copy { max-width:550px; margin:0; font-size:14px; }
+      .intro-promise { margin-top:8px; }
+      .contact-layout { grid-template-columns:1fr; }
+      .message-area { padding:0; }
+      .intent-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+      .intent-option { min-height:76px; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; padding:9px 10px; }
+      .intent-icon { width:25px; height:25px; flex-basis:25px; }
+      .intent-icon svg { width:15px; height:15px; }
+      .intent-copy strong { font-size:10px; }
+      .intent-copy small { font-size:8px; }
+      .intent-check { position:absolute; top:8px; right:8px; }
+      .fields-row { grid-template-columns:1fr 1fr; }
+      .call-area { margin-top:24px; padding:23px 0 0; border-left:0; border-top:1px solid rgba(25,26,24,.16); }
+      .call-card { min-height:0; padding:21px; }
+      .call-card-top { margin-bottom:15px; }
+      .call-card h2 { font-size:26px; }
+      .call-card p { max-width:440px; margin-bottom:16px; }
+      .call-button { max-width:350px; }
+      .call-card-foot { margin-top:20px; }
+      .card-bottom { align-items:flex-start; flex-direction:column; gap:9px; }
+      .site-footer { flex-wrap:wrap; padding:0 0 18px; }
+    }
+    @media (max-width:520px) {
+      .site-header,.page-main,.site-footer { width:calc(100% - 28px); }
+      .site-header { min-height:84px; gap:8px; }
+      .brand { gap:8px; }
+      .brand-symbol { width:38px; height:31px; }
+      .brand-lockup strong { font-size:23px; }
+      .brand-lockup small { font-size:5.4px; }
+      .brand-lockup em { font-size:7px; margin-top:4px; }
+      .header-nav { gap:7px; }
+      .nav-home { min-height:39px; padding:0 10px; font-size:9px; }
+      .nav-home svg { width:13px; height:13px; }
+      .nav-call { gap:7px; min-height:42px; padding:5px 9px; border-radius:12px; }
+      .nav-call-copy small { display:none; }
+      .nav-call-copy strong { font-size:9px; }
+      .nav-call > svg { width:14px; height:14px; }
+      .map-shell { height:132px; }
+      .map-chip-copy small { display:none; }
+      .map-chip { gap:7px; min-height:35px; padding:4px 10px 4px 6px; }
+      .map-chip-mark { width:25px; height:25px; }
+      .map-chip-copy strong { font-size:9px; }
+      .map-open { min-height:33px; padding:0 10px; font-size:9px; }
+      .card-content { padding:21px 16px 18px; }
+      .eyebrow { font-size:8px; margin-bottom:9px; }
+      h1 { font-size:clamp(35px,10vw,46px); }
+      .intro-copy { font-size:13px; }
+      .intro-promise { font-size:9px; }
+      .enquiry-types legend { font-size:11px; }
+      .intent-grid { gap:6px; }
+      .intent-option { min-height:78px; padding:8px 7px; border-radius:10px; }
+      .intent-copy strong { font-size:9px; }
+      .intent-copy small { font-size:7px; }
+      .intent-hint { font-size:9px; }
+      .fields-row { grid-template-columns:1fr; gap:12px; }
+      .form-field input { height:46px; }
+      .form-field textarea { min-height:120px; }
+      .send-button { width:100%; min-width:0; }
+      .button-note { max-width:none; justify-content:center; width:100%; text-align:center; }
+      .call-card { padding:18px; }
+      .footer-note { order:3; width:100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity:1 !important; transform:none !important; }
+      .yellow-field::after { display:none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="yellow-field" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-160 120 H60 C190 120 224 238 92 282 C-10 316 -52 393 30 438 C115 486 254 466 366 420 C510 361 574 296 712 296 H1740" stroke="#DFAF00" stroke-width="88" opacity=".52"/>
+        <path d="M-180 193 H42 C145 193 168 268 83 305 C-4 344 -23 398 51 426 C126 454 235 436 342 390 C507 318 564 240 733 240 H1730" stroke="#FFF2B5" stroke-width="25" opacity=".72"/>
+        <path d="M-170 266 H18 C102 266 105 319 53 343 C-8 371 2 414 67 424 C137 434 221 405 314 359 C473 280 539 198 745 198 H1750" stroke="#DFAF00" stroke-width="22" opacity=".58"/>
+        <path d="M-180 755 H130 C314 755 359 652 500 576 C650 495 749 488 900 488 H1740" stroke="#DFAF00" stroke-width="66" opacity=".42"/>
+        <path d="M-160 812 H118 C306 812 365 709 518 626 C655 552 753 544 909 544 H1740" stroke="#FFF2B5" stroke-width="17" opacity=".62"/>
+        <path d="M-160 860 H140 C334 860 408 758 550 681 C682 609 786 596 934 596 H1740" stroke="#DFAF00" stroke-width="18" opacity=".46"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="bbew-coming-soon.html" aria-label="BBEW home">
+      <svg class="brand-symbol" viewBox="0 0 283.63 212.35" role="img" aria-label="BBEW B18 Sharp mark">
+        <path fill="currentColor" d="M 106.18 0 L 224.15 0 C 233.01 0 241.76 2 249.74 5.84 C 257.73 9.69 264.74 15.28 270.27 22.21 C 275.79 29.14 279.68 37.22 281.66 45.86 C 283.63 54.5 283.63 63.47 281.66 72.11 C 279.68 80.75 275.79 88.84 270.27 95.76 C 264.74 102.69 257.73 108.29 249.74 112.13 C 241.76 115.98 233.01 117.97 224.15 117.97 C 229.39 124.97 233.02 133.04 234.76 141.61 C 236.51 150.18 236.32 159.03 234.22 167.51 C 232.13 176 228.17 183.92 222.64 190.69 C 217.1 197.46 210.14 202.91 202.24 206.66 C 194.34 210.41 185.7 212.35 176.96 212.35 L 0 212.35 L 11.8 188.76 L 176.96 188.76 C 182.28 188.76 187.53 187.56 192.32 185.25 C 197.11 182.95 201.31 179.59 204.63 175.43 C 207.95 171.27 210.28 166.42 211.46 161.24 C 212.65 156.06 212.65 150.67 211.46 145.49 C 210.28 140.31 207.95 135.46 204.63 131.3 C 201.31 127.14 197.11 123.78 192.32 121.48 C 187.53 119.17 182.28 117.97 176.96 117.97 L 73.57 117.97 L 61.77 141.57 L 176.96 141.57 C 178.73 141.57 180.48 141.97 182.08 142.74 C 183.68 143.5 185.08 144.62 186.18 146.01 C 187.29 147.4 188.07 149.01 188.46 150.74 C 188.86 152.47 188.86 154.26 188.46 155.99 C 188.07 157.72 187.29 159.33 186.18 160.72 C 185.08 162.11 183.68 163.22 182.08 163.99 L 23.59 165.16 L 82.58 47.19 L 224.15 47.19 C 225.92 47.19 227.67 47.59 229.27 48.36 C 230.86 49.13 232.27 50.25 233.37 51.63 C 234.48 53.02 235.26 54.63 235.65 56.36 C 236.04 58.09 236.04 59.88 235.65 61.61 C 235.26 63.34 234.48 64.96 233.37 66.34 C 232.27 67.73 230.86 68.85 229.27 69.62 C 227.67 70.38 225.92 70.78 224.15 70.78 L 97.16 70.78 L 85.37 94.38 L 224.15 94.38 C 229.47 94.38 234.71 93.18 239.5 90.87 C 244.3 88.57 248.5 85.21 251.82 81.05 C 255.13 76.9 257.47 72.05 258.65 66.86 C 259.84 61.68 259.84 56.29 258.65 51.11 C 257.47 45.93 255.13 41.08 251.82 36.92 C 248.5 32.76 244.3 29.41 239.5 27.1 C 234.71 24.79 229.47 23.59 224.15 23.59 L 94.38 23.59 L 106.18 0 Z"/>
+      </svg>
+      <span class="brand-lockup"><strong>BBEW</strong><small>ELECTRICAL · LIGHTING · SECURITY &amp; FIRE</small><em>Trade support, made simple.</em></span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a class="nav-home" href="bbew-coming-soon.html">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="nav-call" href="tel:+441214721095">
+        <span class="nav-call-dot" aria-hidden="true"></span>
+        <span class="nav-call-copy"><small>Need a hand?</small><strong>Call 0121 472 1095</strong></span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.1 3.2 9.3 7.6 7.5 9.2a14.3 14.3 0 0 0 7.3 7.3l1.6-1.8 4.4 2.2-.6 3a1.7 1.7 0 0 1-1.8 1.3A17.5 17.5 0 0 1 2.8 5.4a1.7 1.7 0 0 1 1.3-1.8l3-.4Z" fill="currentColor"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="contact-card" aria-labelledby="contact-title">
+      <div class="map-shell">
+        <div id="bbew-map" role="application" aria-label="Interactive map showing BB Electrical Wholesalers in Stirchley, Birmingham" hidden></div>
+        <div class="map-fallback" id="map-fallback">
+          <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="1200" height="230" fill="#E9EBDD"/>
+            <path d="M820 -20h420v180H930c-44 0-73-26-73-65V45c0-39-15-65-37-65Z" fill="#D5E2D0"/>
+            <path d="M-40 165 240 -30M160 260 470 -25M505 260 790 -30M820 260 1100 -30M1110 260 1320 110" stroke="#FFFFFF" stroke-width="26" fill="none"/>
+            <path d="M-30 55 290 255M340 -40 650 260M690 -40 1020 260M1030 -30 1280 130" stroke="#FFFFFF" stroke-width="18" fill="none"/>
+            <path d="M-30 55 290 255M340 -40 650 260M690 -40 1020 260" stroke="#D8D0C2" stroke-width="2" fill="none"/>
+            <path d="M-30 165 240 -30M160 260 470 -25M505 260 790 -30M820 260 1100 -30" stroke="#D8D0C2" stroke-width="2" fill="none"/>
+            <path d="M120 210C250 130 330 115 445 138s175 32 276-36 180-75 300-52" stroke="#FFCE20" stroke-width="8" fill="none" stroke-linecap="round" opacity=".95"/>
+            <circle cx="720" cy="103" r="17" fill="#191A18" opacity=".12"/>
+            <circle cx="720" cy="103" r="10" fill="#FFCE20" stroke="#191A18" stroke-width="4"/>
+            <g fill="#77786F" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">
+              <text x="305" y="73" transform="rotate(-37 305 73)">RIBBLESDALE ROAD</text>
+              <text x="870" y="194">STIRCHLEY</text>
+            </g>
+          </svg>
+          <span class="fallback-caption"><strong>BBEW · Stirchley, Birmingham</strong><small>2–14 Ribblesdale Road · B30 2YP</small></span>
+        </div>
+        <div class="map-vignette" aria-hidden="true"></div>
+        <div class="map-chip" aria-label="BBEW trade counter location">
+          <span class="map-chip-mark" aria-hidden="true">
+            <svg viewBox="0 0 283.63 212.35"><path fill="#191A18" d="M 106.18 0 L 224.15 0 C 233.01 0 241.76 2 249.74 5.84 C 257.73 9.69 264.74 15.28 270.27 22.21 C 275.79 29.14 279.68 37.22 281.66 45.86 C 283.63 54.5 283.63 63.47 281.66 72.11 C 279.68 80.75 275.79 88.84 270.27 95.76 C 264.74 102.69 257.73 108.29 249.74 112.13 C 241.76 115.98 233.01 117.97 224.15 117.97 C 229.39 124.97 233.02 133.04 234.76 141.61 C 236.51 150.18 236.32 159.03 234.22 167.51 C 232.13 176 228.17 183.92 222.64 190.69 C 217.1 197.46 210.14 202.91 202.24 206.66 C 194.34 210.41 185.7 212.35 176.96 212.35 L 0 212.35 L 11.8 188.76 L 176.96 188.76 C 182.28 188.76 187.53 187.56 192.32 185.25 C 197.11 182.95 201.31 179.59 204.63 175.43 C 207.95 171.27 210.28 166.42 211.46 161.24 C 212.65 156.06 212.65 150.67 211.46 145.49 C 210.28 140.31 207.95 135.46 204.63 131.3 C 201.31 127.14 197.11 123.78 192.32 121.48 L 73.57 117.97 L 61.77 141.57 L 176.96 141.57 C 178.73 141.57 180.48 141.97 182.08 142.74 C 183.68 143.5 185.08 144.62 186.18 146.01 C 187.29 147.4 188.07 149.01 188.46 150.74 C 188.86 152.47 188.86 154.26 188.46 155.99 C 188.07 157.72 187.29 159.33 186.18 160.72 C 185.08 162.11 183.68 163.22 182.08 163.99 L 23.59 165.16 L 82.58 47.19 L 224.15 47.19 Z"/></svg>
+          </span>
+          <span class="map-chip-copy"><strong>BB Electrical Wholesalers</strong><small>STIRCHLEY · BIRMINGHAM</small></span>
+        </div>
+        <a class="map-open" href="https://www.google.com/maps/dir/?api=1&amp;destination=BB+Electrical+Wholesalers%2C+2-14+Ribblesdale+Road%2C+Stirchley%2C+Birmingham+B30+2YP" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.3" stroke="currentColor" stroke-width="1.8"/></svg>
+          Open in Maps <span aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <div class="card-content">
+        <div class="intro reveal">
+          <div class="intro-heading">
+            <p class="eyebrow"><span class="eyebrow-live" aria-hidden="true"></span> The BBEW team is here to help</p>
+            <h1 id="contact-title">Let’s get it <span>sorted.</span></h1>
+          </div>
+          <div class="intro-side">
+            <p class="intro-copy">Need a price, a product or a hand with an order? Tell us what you’re working on. We’ll help you find the next step.</p>
+            <p class="intro-promise"><span class="promise-mark" aria-hidden="true">✓</span> No long forms. No need to know every part number.</p>
+          </div>
+        </div>
+
+        <div class="contact-layout">
+          <div class="message-area reveal">
+            <form class="message-form" id="contact-form" novalidate>
+              <fieldset class="enquiry-types">
+                <legend>What do you need help with?</legend>
+                <div class="intent-grid" role="group" aria-label="Choose the kind of enquiry">
+                  <button class="intent-option" type="button" data-intent="Quote request" aria-pressed="false">
+                    <span class="intent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h8l4 4V20H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M14.5 3.8V8H19M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                    <span class="intent-copy"><strong>Get a quote</strong><small>Price up a job or list</small></span>
+                    <span class="intent-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="intent-option" type="button" data-intent="Product or order help" aria-pressed="false">
+                    <span class="intent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m3.5 7 8.5-4 8.5 4v10l-8.5 4-8.5-4V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m3.8 7.2 8.2 4 8.2-4M12 11.5V21M8 5l8.5 4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+                    <span class="intent-copy"><strong>Product or order</strong><small>Find, check or track</small></span>
+                    <span class="intent-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="intent-option" type="button" data-intent="General enquiry" aria-pressed="false">
+                    <span class="intent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20.2a8.2 8.2 0 1 0 0-16.4 8.2 8.2 0 0 0 0 16.4Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.7 9.2a2.4 2.4 0 1 1 4.1 1.7c-1.1 1-1.8 1.2-1.8 2.7M12 16.7v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                    <span class="intent-copy"><strong>Something else</strong><small>Ask us anything</small></span>
+                    <span class="intent-check" aria-hidden="true">✓</span>
+                  </button>
+                </div>
+                <p class="intent-hint" id="intent-hint">Choose a starting point — we’ll take it from there.</p>
+              </fieldset>
+
+              <div class="fields-row">
+                <div class="form-field">
+                  <label for="contact-name">Your name <span class="optional">· optional</span></label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name">
+                </div>
+                <div class="form-field">
+                  <label for="contact-reply">Email or phone <span class="required-mark">*</span></label>
+                  <input id="contact-reply" name="replyTo" type="text" autocomplete="email" inputmode="text" required aria-describedby="reply-hint" placeholder="How can we reach you?">
+                  <p class="field-hint" id="reply-hint">Just one way to get back to you.</p>
+                </div>
+              </div>
+
+              <div class="form-field message-field">
+                <label for="contact-message">A few details <span class="required-mark">*</span></label>
+                <textarea id="contact-message" name="message" required minlength="5" maxlength="3000" placeholder="Tell us what you need. Product names, quantities or part numbers are helpful if you have them — but don’t worry if you don’t." aria-describedby="message-hint"></textarea>
+                <p class="field-hint" id="message-hint">A sentence or two is plenty. We’ll ask if we need anything else.</p>
+              </div>
+
+              <label class="honeypot" aria-hidden="true">Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              <div class="message-footer">
+                <button class="send-button" type="submit">
+                  <span>Send to the BBEW team</span>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <p class="button-note"><span class="privacy-mark" aria-hidden="true">✓</span> Your message goes straight to our team. No account needed.</p>
+              </div>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="call-area reveal" aria-labelledby="call-title">
+            <div class="call-card">
+              <div class="call-card-top"><span class="call-kicker">Prefer a conversation?</span><span class="call-live"><i aria-hidden="true"></i> Direct line</span></div>
+              <span class="phone-emblem" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7.1 3.2 9.3 7.6 7.5 9.2a14.3 14.3 0 0 0 7.3 7.3l1.6-1.8 4.4 2.2-.6 3a1.7 1.7 0 0 1-1.8 1.3A17.5 17.5 0 0 1 2.8 5.4a1.7 1.7 0 0 1 1.3-1.8l3-.4Z" fill="currentColor"/><path d="M14.5 3.5a6.2 6.2 0 0 1 6 6M14.5 7a2.8 2.8 0 0 1 2.6 2.5" stroke="#B58A00" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <h2 id="call-title">Talk it through.</h2>
+              <p>Sometimes it’s quicker to speak to a real person. Call the trade counter and tell us what you need.</p>
+              <a class="call-button" href="tel:+441214721095">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.1 3.2 9.3 7.6 7.5 9.2a14.3 14.3 0 0 0 7.3 7.3l1.6-1.8 4.4 2.2-.6 3a1.7 1.7 0 0 1-1.8 1.3A17.5 17.5 0 0 1 2.8 5.4a1.7 1.7 0 0 1 1.3-1.8l3-.4Z" fill="currentColor"/></svg>
+                Call the team <span>↗</span>
+              </a>
+              <a class="phone-number" href="tel:+441214721095">0121 472 1095</a>
+              <a class="call-email" href="mailto:sales@bbew.co.uk">Or email sales@bbew.co.uk</a>
+              <div class="call-card-foot"><span class="foot-spark" aria-hidden="true">✳</span> Local trade support in Stirchley</div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="card-bottom">
+          <span class="address-line">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+            2–14 Ribblesdale Road, Stirchley, Birmingham B30 2YP
+          </span>
+          <a class="email-link" href="mailto:sales@bbew.co.uk">sales@bbew.co.uk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand">© <span id="year"></span> BB Electrical Wholesalers Ltd</span>
+    <span class="footer-note">One less trip. One less thing to worry about.</span>
+    <span class="footer-links"><a href="mailto:sales@bbew.co.uk">Email</a><a href="tel:+441214721095">Call</a></span>
+  </footer>
+
+  <script>
+    (() => {
+      const emailTo = 'sales@bbew.co.uk';
+      const form = document.getElementById('contact-form');
+      const replyField = document.getElementById('contact-reply');
+      const messageField = document.getElementById('contact-message');
+      const status = document.getElementById('form-status');
+      const year = document.getElementById('year');
+      const intentButtons = [...document.querySelectorAll('.intent-option')];
+      const intentHint = document.getElementById('intent-hint');
+      let selectedIntent = '';
+      if (year) year.textContent = new Date().getFullYear();
+
+      const intentHints = {
+        'Quote request': 'For a quicker quote, add the product, quantity or part number if you know it.',
+        'Product or order help': 'A product name, part number or order reference can help — share it if you have it.',
+        'General enquiry': 'Tell us what’s happening in your own words. We’ll point you in the right direction.'
+      };
+      const placeholders = {
+        'Quote request': 'What are you looking to price? Add products, quantities or a part number if you have them. A rough list is fine.',
+        'Product or order help': 'Tell us the product or order you need help with. Add a part number or reference if it’s handy.',
+        'General enquiry': 'Tell us what you need help with and we’ll work out the best next step.'
+      };
+
+      intentButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          selectedIntent = button.dataset.intent || '';
+          intentButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          if (intentHint) intentHint.textContent = intentHints[selectedIntent] || 'Choose a starting point — we’ll take it from there.';
+          if (messageField) messageField.placeholder = placeholders[selectedIntent] || placeholders['General enquiry'];
+          if (form) form.dataset.intent = selectedIntent;
+        });
+      });
+
+      if (form) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const trap = form.querySelector('input[name="website"]');
+          if (trap && trap.value.trim()) return;
+
+          const reply = replyField.value.trim();
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply);
+          const phoneDigits = reply.replace(/\D/g, '');
+          const phoneValid = phoneDigits.length >= 7 && phoneDigits.length <= 16;
+          const message = messageField.value.trim();
+          replyField.setCustomValidity(emailValid || phoneValid ? '' : 'Enter a valid email address or phone number.');
+          messageField.setCustomValidity(message.length >= 5 ? '' : 'Please add a little detail so our team can help.');
+          status.className = 'form-status';
+          status.textContent = '';
+          if (!form.reportValidity()) return;
+
+          const name = document.getElementById('contact-name').value.trim();
+          const intent = selectedIntent || 'General enquiry';
+          const subject = encodeURIComponent('BBEW website enquiry — ' + intent);
+          const body = encodeURIComponent(
+            'Hello BBEW team,\n\n' +
+            'Enquiry type: ' + intent + '\n' +
+            (name ? 'Name: ' + name + '\n' : '') +
+            'Reply to: ' + reply + '\n\n' +
+            'Message:\n' + message + '\n\n' +
+            'Sent from the BBEW contact page.'
+          );
+          status.textContent = 'Your email app will open with your message ready. Review it and press Send to complete your enquiry.';
+          status.classList.add('success');
+          window.location.href = 'mailto:' + emailTo + '?subject=' + subject + '&body=' + body;
+        });
+        replyField.addEventListener('input', () => replyField.setCustomValidity(''));
+        messageField.addEventListener('input', () => messageField.setCustomValidity(''));
+      }
+
+      // Reveal the core form and call panel once; keep motion purposeful and restrained.
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.body.classList.add('motion-ready');
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+
+      const mapNode = document.getElementById('bbew-map');
+      const fallback = document.getElementById('map-fallback');
+      // B30 2YP postcode reference point; confirm exact trade-counter entrance pin before production.
+      const shop = [52.432456, -1.920923];
+      const showMapFallback = () => {
+        if (mapNode) mapNode.hidden = true;
+        if (fallback) fallback.hidden = false;
+      };
+      const initializeMap = () => {
+        if (!window.L || !mapNode) { showMapFallback(); return; }
+        mapNode.hidden = false;
+        if (fallback) fallback.hidden = true;
+        const map = L.map('bbew-map', { scrollWheelZoom:false, keyboard:true, zoomControl:true, attributionControl:true }).setView(shop, 16);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom:19,
+          attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
+        }).addTo(map);
+        const markerIcon = L.divIcon({ className:'bbew-marker', html:'<span aria-hidden="true"></span>', iconSize:[20,20], iconAnchor:[10,10] });
+        L.marker(shop, { icon:markerIcon }).addTo(map)
+          .bindPopup('<strong>BB Electrical Wholesalers Ltd</strong><br>2–14 Ribblesdale Road<br>Stirchley, Birmingham B30 2YP');
+        window.addEventListener('load', () => map.invalidateSize());
+        window.addEventListener('resize', () => map.invalidateSize());
+      };
+      if (mapNode) {
+        if (window.L) initializeMap();
+        else {
+          const leafletScript = document.createElement('script');
+          leafletScript.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+          leafletScript.async = true;
+          leafletScript.onload = initializeMap;
+          leafletScript.onerror = showMapFallback;
+          document.head.appendChild(leafletScript);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

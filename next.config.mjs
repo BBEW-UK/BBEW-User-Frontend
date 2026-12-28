@@ -1,11 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  // The enquiry list's address as first asked for, spelt "enquery".
-  async redirects() {
-    return [{ source: '/customer-enquery/:path*', destination: '/customer-enquiry/:path*', permanent: false }];
+  output: 'export',
+  trailingSlash: true,
+  images: { unoptimized: true },
+  // cacheComponents: true,
+  // partialPrefetching: true,
+  experimental: {
+    // Turbopack's on-disk dev cache (.next/dev/cache) sometimes serves one module's
+    // output for another after .svg icons are added or removed: globals.css came back
+    // as an SVGR icon component. Without it, each `next dev` starts from a clean
+    // compile (docs/known-issues.md).
+    turbopackFileSystemCacheForDev: false,
   },
+  // The enquiry list's address as first asked for, spelt "enquery".
+  // async redirects() {
+  //   return [{ source: '/customer-enquery/:path*', destination: '/customer-enquiry/:path*', permanent: false }];
+  // },
   turbopack: {
     rules: {
       '*.css': {

@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 
 import { PAGE_MARKS, PAGE_SWOOSHES, PANEL_MARKS } from '@/components/layout/brandShapes';
+import { Swooshes } from '@/components/layout/Swooshes';
 import { entrance } from '@/lib/motion';
 
 /**
@@ -27,19 +28,7 @@ export function ContactDecorations() {
         ))}
       </svg>
 
-      <svg viewBox={PAGE_SWOOSHES.viewBox} className="absolute bottom-0 left-0 h-auto w-full" fill="none">
-        {PAGE_SWOOSHES.paths.map((d, i) => (
-          <motion.path
-            key={d.slice(0, 16)}
-            d={d}
-            stroke="currentColor"
-            strokeWidth={PAGE_SWOOSHES.strokeWidth}
-            initial={{ opacity: 0, x: -320 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ ...entrance.shape, delay: 0.3 + i * 0.14 }}
-          />
-        ))}
-      </svg>
+      <Swooshes shape={PAGE_SWOOSHES} delay={0.3} className="absolute bottom-0 left-0 w-full" />
     </div>
   );
 }

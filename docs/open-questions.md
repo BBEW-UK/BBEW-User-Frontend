@@ -6,7 +6,12 @@ architectural) and mark it **Answered**.
 
 ## Before the coming soon page
 
-- **#1 Coming soon page design.** **Answered in part:** the design is
+- **#1 Coming soon page design.** **Update (23/12/2026):** the coming soon and contact
+  pages are now built from [bbew-coming-soon.html](bbew-coming-soon.html) and
+  [bbew-contact.html](bbew-contact.html), in the style guide's type, keeping the draft's
+  B marks and swooshes. Instagram and Facebook stay (owner, 23/12/2026), under the
+  sign-up in the design's unused `.social-row` style. Earlier notes:
+  **Answered in part:** the design is
   [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf) (page 2), built at `/`. It collects
   emails (#4), shows a phone number, a Contact us button and Instagram, Facebook and
   WhatsApp icons, and has no launch date. Still needed:
@@ -26,8 +31,9 @@ architectural) and mark it **Answered**.
 - **#4 Launch sign-up.** The coming soon page collects emails, so the backend needs an
   endpoint that stores the address with consent (UK GDPR / PECR). None exists
   (`docs/api-integration.md` backend request #1). The form works in mock mode; in live
-  mode it says sign-ups are not open yet. The draft shows no consent text or privacy
-  link: what wording should sit under the field?
+  mode it says sign-ups are not open yet. The new design has a consent box and a short
+  privacy note (reworded for a real sign-up, `src/features/coming-soon/content.js`):
+  the approved wording and the full privacy notice are still needed.
 - **#5 Brand assets.** The style guide shows the BBEW logo, but no logo file is in the
   repo. An SVG logo (light and dark), a favicon / app icon, and a default social sharing
   image are needed. The coming soon page uses the logo and the supplier logos (Aico,
@@ -52,7 +58,13 @@ architectural) and mark it **Answered**.
 - **#11 Theme toggle placement.** To be settled by the header design.
 - **#13 Cookie consent (screen 011).** Which cookies or analytics will the site use, and
   should consent be stored only in the browser or also on the backend? The contact page
-  already embeds a Google map, which sets Google's cookies when it loads.
+  shows an OpenStreetMap map, which sets no cookies, but loading its tiles sends
+  visitors' IP addresses to OpenStreetMap's tile servers.
+- **#17 Contact map tiles and pin.** The map uses OpenStreetMap's free tile servers, as
+  the design does. Their usage policy allows a light-traffic page like this but not heavy
+  use. Should launch use a paid tile provider? Also confirm the pin: it is the B30 2YP
+  reference point from the design (`MAP.centre` in `src/lib/site.js`), not the exact
+  trade-counter entrance.
 - **#14 Form control outlines.** The designs' input outlines are below the 3:1 contrast WCAG
   asks for (see `docs/known-issues.md`). Keep the design, or darken them?
 

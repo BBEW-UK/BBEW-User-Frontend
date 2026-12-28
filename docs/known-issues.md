@@ -28,3 +28,11 @@ built: keep the design's look, or add a darker control-outline token (for exampl
 
 Material Symbols SVGs have no optical-size axis, so 18–20px icons can look slightly
 lighter than the designs' icon font (`opsz` 20). See ADR 0004.
+
+## Turbopack dev cache mixes up modules after icon changes
+
+After .svg icons were added to or removed from `src/components/icons/index.js`, `next dev`
+served the SVGR output of an icon (`request_quote.svg`) as `src/app/globals.css`
+("Parsing CSS source code failed … import * as React"). `next build` was unaffected.
+The on-disk dev cache is off (`experimental.turbopackFileSystemCacheForDev: false` in
+`next.config.mjs`). If it happens anyway: stop `next dev`, delete `.next`, start again.

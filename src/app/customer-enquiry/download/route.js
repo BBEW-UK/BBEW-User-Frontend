@@ -1,11 +1,11 @@
-import { ENQUIRY_COLUMNS } from '@/lib/enquiry';
+import { ENQUIRY_COLUMNS, toCurrentEnquiry } from '@/lib/enquiry';
 import { adminAuthFailure, checkAdminAuth, PRIVATE_HEADERS } from '@/lib/server/adminAuth';
 import { listEnquiries } from '@/lib/server/enquiryStore';
 import { buildXlsx } from '@/lib/server/xlsx';
 
 /** GET /customer-enquiry/download: every enquiry as an Excel file. Password protected. */
 
-const WIDTHS = { receivedAt: 17, firstName: 16, lastName: 16, businessName: 24, phone: 16, email: 30, requestType: 17, message: 70 };
+const WIDTHS = { receivedAt: 17, requestType: 22, name: 28, email: 32, phone: 18, message: 70 };
 
 const fileDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }); // 2026-12-19
 
@@ -13,7 +13,7 @@ export async function GET(request) {
   const auth = checkAdminAuth(request.headers.get('authorization'));
   if (auth !== 'ok') return adminAuthFailure(auth);
 
-  const enquiries = await listEnquiries();
+  const enquiries = (await listEnquiries()).map(toCurrentEnquiry);
   const file = buildXlsx({
     sheetName: 'Enquiries',
     columns: ENQUIRY_COLUMNS.map(({ key, label }) => ({

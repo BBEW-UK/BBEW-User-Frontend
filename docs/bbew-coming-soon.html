@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFCE20">
+  <meta name="description" content="BB Electrical Wholesalers is building a more useful online experience for Birmingham's trade. Get launch updates or contact the team in Stirchley.">
+  <meta property="og:title" content="BBEW | Birmingham's electrical counter, coming online">
+  <meta property="og:description" content="A more useful way to browse electrical, lighting, security and fire supplies. Get launch updates from BBEW.">
+  <title>BBEW | Coming soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      --signal: #FFCE20;
+      --ink: #191A18;
+      --white: #FFFFFF;
+      --oat: #FBF3E4;
+      --ink-soft: rgba(25,26,24,.68);
+      --ink-faint: rgba(25,26,24,.12);
+      --paper-line: rgba(255,255,255,.52);
+      --glass-white: rgba(255,255,255,.34);
+      --glass-ink: rgba(25,26,24,.10);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --page-pad: clamp(22px, 4.4vw, 72px);
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Archivo", Arial, sans-serif;
+      --shadow-soft: 0 24px 70px rgba(25,26,24,.10);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--oat); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+    body, button, input, select, textarea { font-family: var(--font-body); }
+    a { color: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button, a { touch-action: manipulation; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 1000; background: var(--ink); color: var(--white); padding: 12px 16px; border-radius: 0 0 10px 10px; }
+    .skip-link:focus { top: 0; }
+    [hidden] { display: none !important; }
+
+    .topbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px var(--page-pad); background: var(--oat); border-bottom: 1px solid rgba(25,26,24,.08); }
+    .brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; min-width: 0; }
+    .brand-mark { width: 52px; height: 52px; display: block; flex: 0 0 auto; }
+    .brand-wording { display: grid; line-height: 1; }
+    .brand-wording strong { font-size: 21px; font-weight: 700; letter-spacing: -.045em; }
+    .brand-wording span { margin-top: 5px; font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+    .brand-wording small { margin-top: 6px; font-size: 8px; letter-spacing: .075em; font-weight: 600; opacity: .72; }
+    .nav { display: flex; align-items: center; gap: 22px; }
+    .nav a { text-decoration: none; font-size: 13px; font-weight: 600; }
+    .nav a:not(.button-link) { opacity: .78; }
+    .nav a:not(.button-link):hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+    .nav-telephone { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .phone-icon { width: 17px; height: 17px; }
+    .button-link { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; background: var(--signal); color: var(--ink); border: 1px solid var(--signal); font-weight: 700; text-decoration: none; box-shadow: 0 7px 0 rgba(25,26,24,.08); transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+    .button-link:hover { transform: translateY(-3px); box-shadow: 0 11px 0 rgba(25,26,24,.09), 0 12px 28px rgba(25,26,24,.12); }
+    .button-link:active { transform: translateY(0); box-shadow: 0 3px 0 rgba(25,26,24,.09); }
+    .button-link.dark { background: var(--ink); color: var(--signal); border-color: var(--ink); box-shadow: none; }
+    .button-link.outline { background: transparent; border-color: var(--ink); box-shadow: none; }
+    .button-link.small { min-height: 44px; padding: 0 17px; font-size: 13px; }
+    .button-arrow { font-size: 20px; line-height: 1; transition: transform .2s ease; }
+    .button-link:hover .button-arrow { transform: translateX(3px); }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(360px, .92fr); min-height: min(730px, calc(100svh - 90px)); overflow: hidden; }
+    .hero-left { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 660px; padding: clamp(40px, 6vw, 88px) clamp(30px, 6.5vw, 104px) 38px var(--page-pad); background: var(--signal); }
+    .hero-left::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 4% 5%, rgba(255,255,255,.23), transparent 24%), radial-gradient(ellipse at 84% 86%, rgba(25,26,24,.06), transparent 34%); }
+    .cable-art { position: absolute; z-index: -1; left: -6%; bottom: 18%; width: 115%; height: 44%; opacity: .13; pointer-events: none; }
+    .hero-copy { max-width: 810px; position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 22px; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; }
+    .eyebrow-mark { display: inline-block; width: 24px; height: 2px; background: var(--ink); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 21px; font: 600 clamp(48px, 6.2vw, 92px)/.98 var(--font-display); letter-spacing: -.055em; }
+    .hero-lede { max-width: 615px; margin: 0; font-size: clamp(16px, 1.36vw, 19px); line-height: 1.55; font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 29px; }
+    .hero-actions .button-link { min-height: 56px; padding: 0 24px; }
+    .hero-actions .button-link.outline { background: rgba(255,255,255,.16); }
+    .trust-glass { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 28px; padding: 18px 22px; max-width: 850px; margin-top: 60px; border: 1px solid rgba(255,255,255,.65); border-radius: 20px; background: rgba(255,255,255,.40); -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%); box-shadow: 0 14px 36px rgba(25,26,24,.07); }
+    .trust-copy { display: flex; align-items: center; gap: 13px; }
+    .trust-number { font: 700 42px/.9 var(--font-display); letter-spacing: -.05em; white-space: nowrap; }
+    .trust-label { max-width: 150px; font-size: 12px; font-weight: 700; line-height: 1.25; }
+    .trust-note { display: block; margin-top: 4px; font-size: 10px; font-weight: 500; opacity: .7; }
+    .logo-strip { display: flex; align-items: center; justify-content: flex-end; flex: 1; flex-wrap: wrap; gap: 13px 25px; }
+    .partner-wordmark { font-size: clamp(14px, 1.55vw, 22px); line-height: 1; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; }
+    .partner-wordmark small { display: block; margin-top: 3px; text-align: center; font-size: 7px; letter-spacing: .08em; font-weight: 600; }
+    .partner-wordmark.milwaukee { font-family: Georgia, serif; font-style: italic; font-weight: 700; letter-spacing: -.08em; }
+    .partner-wordmark.aico { font-size: 27px; letter-spacing: -.08em; }
+    .hero-footnote { margin: 14px 4px 0; font-size: 10px; opacity: .7; }
+
+    .hero-right { display: flex; flex-direction: column; align-items: stretch; justify-content: center; padding: clamp(38px, 5vw, 76px) clamp(28px, 4vw, 62px); background: var(--oat); }
+    .status-chip { align-self: center; display: inline-flex; align-items: center; gap: 10px; padding: 10px 15px; margin-bottom: 25px; border-radius: 999px; background: var(--white); border: 1px solid rgba(25,26,24,.09); font-size: 10px; line-height: 1; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(255,206,32,.22); animation: statusPulse 2.2s ease-in-out infinite; }
+    .coming-kicker { text-align: center; margin-bottom: 6px; font-size: 13px; line-height: 1.5; font-weight: 500; }
+    .coming-title { margin: 0 auto 21px; max-width: 360px; text-align: center; font: 700 clamp(54px, 5.6vw, 82px)/.82 var(--font-display); letter-spacing: -.055em; text-transform: uppercase; }
+    .coming-title span { display: block; }
+    .coming-title span + span { margin-top: 7px; }
+    .coming-note { max-width: 360px; margin: 0 auto 25px; text-align: center; font-size: 14px; line-height: 1.6; }
+    .signup-card { width: 100%; max-width: 430px; margin: 0 auto; padding: 23px; border-radius: 22px; border: 1px solid rgba(255,255,255,.85); background: linear-gradient(145deg, rgba(255,255,255,.75), rgba(255,255,255,.34)); -webkit-backdrop-filter: blur(22px) saturate(145%); backdrop-filter: blur(22px) saturate(145%); box-shadow: 0 20px 50px rgba(25,26,24,.07); }
+    .signup-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-size: 14px; font-weight: 700; }
+    .bell-icon { width: 22px; height: 22px; }
+    .form-row { display: flex; align-items: stretch; gap: 8px; }
+    .field { display: block; width: 100%; min-width: 0; height: 52px; padding: 0 15px; border: 1px solid rgba(25,26,24,.27); border-radius: 999px; color: var(--ink); background: rgba(255,255,255,.88); font-size: 14px; }
+    .field::placeholder { color: rgba(25,26,24,.55); }
+    .round-submit { width: 54px; height: 52px; flex: 0 0 54px; border: 0; border-radius: 999px; background: var(--signal); color: var(--ink); font-size: 23px; font-weight: 700; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+    .round-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(25,26,24,.12); }
+    .consent { display: flex; align-items: flex-start; gap: 9px; margin-top: 13px; font-size: 10px; line-height: 1.4; color: var(--ink-soft); }
+    .consent input { width: 15px; height: 15px; margin: 1px 0 0; accent-color: var(--ink); flex: 0 0 auto; }
+    .form-message { min-height: 19px; margin: 10px 0 0; font-size: 11px; line-height: 1.45; }
+    .form-message.error { font-weight: 700; }
+    .form-message.success { font-weight: 700; }
+    .signup-foot { margin: 15px 0 0; text-align: center; font-size: 10px; opacity: .7; }
+    .social-row { display: flex; justify-content: center; gap: 20px; margin-top: 25px; }
+    .social-link { width: 40px; height: 40px; display: grid; place-items: center; text-decoration: none; border: 1px solid rgba(25,26,24,.18); border-radius: 50%; transition: background .2s ease, transform .2s ease; }
+    .social-link:hover { background: var(--signal); transform: translateY(-2px); }
+    .social-link svg { width: 19px; height: 19px; }
+
+    .section { padding: clamp(72px, 9vw, 128px) var(--page-pad); }
+    .section-head { max-width: 760px; margin-bottom: 44px; }
+    .section-head .eyebrow { margin-bottom: 15px; }
+    h2 { margin-bottom: 15px; font: 600 clamp(38px, 4.6vw, 64px)/1 var(--font-display); letter-spacing: -.045em; }
+    .section-intro { max-width: 600px; margin: 0; font-size: 17px; line-height: 1.65; opacity: .78; }
+    .benefits { background: var(--white); }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .benefit-card { min-height: 280px; display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border: 1px solid rgba(25,26,24,.12); border-radius: var(--radius-md); background: var(--oat); }
+    .benefit-card:nth-child(2) { background: var(--signal); }
+    .benefit-index { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 32px; border-radius: 50%; color: var(--signal); background: var(--ink); font: 700 17px var(--font-display); }
+    .benefit-card h3 { margin-bottom: 9px; font: 600 28px/1.05 var(--font-display); letter-spacing: -.035em; }
+    .benefit-card p { max-width: 330px; margin: 0; font-size: 14px; line-height: 1.65; opacity: .82; }
+    .inline-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 24px; text-decoration: none; font-size: 12px; font-weight: 700; }
+    .inline-link span { font-size: 18px; transition: transform .2s ease; }
+    .inline-link:hover span { transform: translateX(4px); }
+
+    .process { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: clamp(32px, 7vw, 100px); background: var(--ink); color: var(--oat); }
+    .process h2 { max-width: 500px; }
+    .process .section-intro { color: var(--oat); opacity: .78; }
+    .process-visual { position: relative; padding: 30px; border: 1px solid rgba(255,255,255,.18); border-radius: 24px; background: rgba(255,255,255,.05); overflow: hidden; }
+    .process-visual::after { content: ""; position: absolute; right: -90px; top: -100px; width: 270px; height: 270px; border-radius: 50%; background: rgba(255,206,32,.10); filter: blur(5px); }
+    .stage { position: relative; z-index: 1; display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 14px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .stage:last-child { border-bottom: 0; }
+    .stage-number { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.38); font-size: 11px; }
+    .stage.active .stage-number { color: var(--ink); background: var(--signal); border-color: var(--signal); }
+    .stage strong { display: block; font-size: 14px; }
+    .stage small { display: block; margin-top: 3px; font-size: 11px; opacity: .62; }
+    .stage-state { color: var(--signal); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .process-visual-note { position: relative; z-index: 1; margin: 20px 0 0; font-size: 10px; opacity: .55; }
+
+    .final-cta { padding: 0 var(--page-pad) clamp(72px, 8vw, 110px); background: var(--ink); color: var(--oat); }
+    .final-cta-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: clamp(30px, 4.5vw, 60px); color: var(--ink); background: var(--signal); border-radius: 25px; }
+    .final-cta h2 { max-width: 680px; margin: 0; font-size: clamp(34px, 4vw, 55px); }
+    .final-cta p { margin: 10px 0 0; font-size: 14px; }
+    .final-cta .button-link { background: var(--ink); color: var(--signal); border-color: var(--ink); min-width: 190px; }
+
+    .footer { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 28px; padding: 35px var(--page-pad) 28px; background: var(--ink); color: var(--oat); border-top: 1px solid rgba(255,255,255,.13); }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand .brand-mark { width: 38px; height: 38px; }
+    .footer-brand strong { display: block; font-size: 14px; }
+    .footer-brand small { display: block; margin-top: 3px; font-size: 9px; letter-spacing: .15em; opacity: .65; }
+    .footer-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 22px; font-size: 11px; }
+    .footer-meta a { text-decoration: none; opacity: .8; }
+    .footer-meta a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .copyright { grid-column: 1 / -1; margin: 10px 0 0; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.12); font-size: 9px; opacity: .55; }
+
+    /* Contact page */
+    .contact-page { min-height: calc(100svh - 88px); background: var(--oat); }
+    .contact-hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px, 6vw, 88px); padding: clamp(55px, 7vw, 96px) var(--page-pad) 55px; background: var(--signal); }
+    .contact-hero h1 { max-width: 680px; font-size: clamp(46px, 5.8vw, 78px); }
+    .contact-hero p { max-width: 540px; font-size: 16px; }
+    .contact-quick { align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .quick-card { padding: 20px; border: 1px solid rgba(255,255,255,.65); border-radius: 18px; background: rgba(255,255,255,.42); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .quick-card small { display: block; margin-bottom: 7px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+    .quick-card strong { display: block; font-size: clamp(17px, 2vw, 23px); line-height: 1.15; }
+    .quick-card a { display: inline-block; margin-top: 9px; font-size: 12px; font-weight: 700; text-underline-offset: 4px; }
+    .contact-content { display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); gap: clamp(32px, 5vw, 72px); padding: clamp(55px, 7vw, 92px) var(--page-pad); }
+    .contact-form-wrap h2, .map-wrap h2 { font-size: clamp(34px, 4vw, 48px); }
+    .contact-form-wrap > p, .map-wrap > p { font-size: 14px; opacity: .72; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 11px; font-weight: 700; }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid rgba(25,26,24,.23); border-radius: 10px; background: rgba(255,255,255,.78); color: var(--ink); font-size: 13px; }
+    .form-field textarea { min-height: 120px; resize: vertical; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--ink); outline: 2px solid rgba(255,206,32,.8); outline-offset: 1px; }
+    .contact-form .button-link { justify-self: start; min-width: 180px; margin-top: 2px; }
+    .privacy-note { grid-column: 1 / -1; margin: 0; font-size: 10px; opacity: .65; }
+    .map-wrap { min-width: 0; }
+    #map { height: 420px; width: 100%; overflow: hidden; border: 1px solid rgba(25,26,24,.12); border-radius: 20px; background: var(--oat); box-shadow: var(--shadow-soft); }
+    .map-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-top: 15px; }
+    .map-meta address { font-style: normal; font-size: 13px; line-height: 1.55; }
+    .map-meta a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 11px; font-weight: 700; text-underline-offset: 4px; }
+    .map-fallback { display: none; min-height: 140px; place-items: center; border: 1px dashed rgba(25,26,24,.3); border-radius: 18px; padding: 20px; text-align: center; }
+    .contact-footer { background: var(--ink); color: var(--oat); }
+    .contact-footer .footer { padding-top: 26px; }
+    .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+
+    .route-enter .hero-copy { animation: riseIn .7s cubic-bezier(.2,.75,.25,1) both; }
+    .route-enter .hero-right > * { animation: riseIn .65s cubic-bezier(.2,.75,.25,1) both; }
+    .route-enter .status-chip { animation-delay: .1s; }
+    .route-enter .coming-title { animation-delay: .18s; }
+    .route-enter .signup-card { animation-delay: .26s; }
+    .cable-draw { stroke-dasharray: 1800; stroke-dashoffset: 1800; animation: drawLine 2.6s .2s ease-out forwards; }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    @keyframes statusPulse { 0%,100% { box-shadow: 0 0 0 4px rgba(255,206,32,.22); } 50% { box-shadow: 0 0 0 8px rgba(255,206,32,.10); } }
+
+    @media (max-width: 1000px) {
+      .hero { grid-template-columns: minmax(0, 1.25fr) minmax(330px, .9fr); }
+      .hero-left { padding-right: 34px; }
+      .trust-glass { align-items: flex-start; }
+      .logo-strip { justify-content: flex-start; flex-basis: 100%; padding-left: 2px; }
+      .contact-content { grid-template-columns: 1fr; }
+      .map-wrap { max-width: 780px; }
+    }
+    @media (max-width: 760px) {
+      .topbar { padding: 13px 20px; }
+      .brand-mark { width: 44px; height: 44px; }
+      .brand-wording strong { font-size: 18px; }
+      .brand-wording span { font-size: 9px; }
+      .brand-wording small { display: none; }
+      .nav { gap: 13px; }
+      .nav-telephone { display: none !important; }
+      .nav a:not(.button-link) { display: none; }
+      .nav .button-link { min-height: 43px; padding: 0 16px; font-size: 12px; }
+      .hero { display: flex; flex-direction: column; min-height: 0; }
+      .hero-left { min-height: auto; padding: 54px 23px 25px; }
+      .hero-copy { max-width: 640px; }
+      h1 { font-size: clamp(46px, 12vw, 68px); }
+      .hero-lede { font-size: 16px; }
+      .hero-actions { gap: 10px; }
+      .hero-actions .button-link { min-height: 52px; padding: 0 18px; font-size: 12px; }
+      .trust-glass { margin-top: 48px; padding: 17px; }
+      .trust-number { font-size: 37px; }
+      .logo-strip { gap: 15px 20px; }
+      .hero-right { padding: 44px 22px 48px; }
+      .coming-title { font-size: clamp(58px, 15vw, 76px); }
+      .signup-card { max-width: 500px; }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .benefit-card { min-height: 220px; }
+      .benefit-index { margin-bottom: 22px; }
+      .process { grid-template-columns: 1fr; }
+      .process-visual { padding: 22px; }
+      .final-cta-inner { grid-template-columns: 1fr; }
+      .final-cta .button-link { justify-self: start; }
+      .footer { grid-template-columns: 1fr; align-items: start; }
+      .footer-meta { justify-content: flex-start; }
+      .contact-hero { grid-template-columns: 1fr; gap: 28px; padding: 50px 22px 34px; }
+      .contact-hero h1 { font-size: clamp(46px, 12vw, 68px); }
+      .contact-quick { align-self: start; }
+      .contact-content { grid-template-columns: 1fr; padding: 55px 22px; }
+      #map { height: 330px; }
+      .map-meta { flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .brand-wording strong { font-size: 16px; }
+      .brand-wording span { font-size: 8px; }
+      .topbar { gap: 10px; }
+      .brand { gap: 8px; }
+      .nav .button-link { min-height: 41px; padding: 0 12px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .button-link { width: 100%; }
+      .trust-copy { width: 100%; }
+      .logo-strip { justify-content: space-between; gap: 12px; }
+      .partner-wordmark { font-size: 15px; }
+      .partner-wordmark.aico { font-size: 23px; }
+      .form-row { gap: 7px; }
+      .field { padding: 0 12px; font-size: 12px; }
+      .round-submit { width: 49px; height: 49px; flex-basis: 49px; }
+      .contact-quick { grid-template-columns: 1fr; }
+      .contact-form { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
+      .contact-form .button-link { width: 100%; }
+      .stage { grid-template-columns: 34px 1fr; }
+      .stage-state { grid-column: 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .cable-draw { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="BB Electrical Wholesalers home">
+      <svg class="brand-mark" viewBox="0 0 283.63 212.35" role="img" aria-label="BBEW B18 Sharp brand mark"><path fill="currentColor" d="M 106.18 0 L 224.15 0 C 233.01 0 241.76 2 249.74 5.84 C 257.73 9.69 264.74 15.28 270.27 22.21 C 275.79 29.14 279.68 37.22 281.66 45.86 C 283.63 54.5 283.63 63.47 281.66 72.11 C 279.68 80.75 275.79 88.84 270.27 95.76 C 264.74 102.69 257.73 108.29 249.74 112.13 C 241.76 115.98 233.01 117.97 224.15 117.97 C 229.39 124.97 233.02 133.04 234.76 141.61 C 236.51 150.18 236.32 159.03 234.22 167.51 C 232.13 176 228.17 183.92 222.64 190.69 C 217.1 197.46 210.14 202.91 202.24 206.66 C 194.34 210.41 185.7 212.35 176.96 212.35 L 0 212.35 L 11.8 188.76 L 176.96 188.76 C 182.28 188.76 187.53 187.56 192.32 185.25 C 197.11 182.95 201.31 179.59 204.63 175.43 C 207.95 171.27 210.28 166.42 211.46 161.24 C 212.65 156.06 212.65 150.67 211.46 145.49 C 210.28 140.31 207.95 135.46 204.63 131.3 C 201.31 127.14 197.11 123.78 192.32 121.48 C 187.53 119.17 182.28 117.97 176.96 117.97 L 73.57 117.97 L 61.77 141.57 L 176.96 141.57 C 178.73 141.57 180.48 141.97 182.08 142.74 C 183.68 143.5 185.08 144.62 186.18 146.01 C 187.29 147.4 188.07 149.01 188.46 150.74 C 188.86 152.47 188.86 154.26 188.46 155.99 C 188.07 157.72 187.29 159.33 186.18 160.72 C 185.08 162.11 183.68 163.22 182.08 163.99 C 180.48 164.76 178.73 165.16 176.96 165.16 L 23.59 165.16 L 82.58 47.19 L 224.15 47.19 C 225.92 47.19 227.67 47.59 229.27 48.36 C 230.86 49.13 232.27 50.25 233.37 51.63 C 234.48 53.02 235.26 54.63 235.65 56.36 C 236.04 58.09 236.04 59.88 235.65 61.61 C 235.26 63.34 234.48 64.96 233.37 66.34 C 232.27 67.73 230.86 68.85 229.27 69.62 C 227.67 70.38 225.92 70.78 224.15 70.78 L 97.16 70.78 L 85.37 94.38 L 224.15 94.38 C 229.47 94.38 234.71 93.18 239.5 90.87 C 244.3 88.57 248.5 85.21 251.82 81.05 C 255.13 76.9 257.47 72.05 258.65 66.86 C 259.84 61.68 259.84 56.29 258.65 51.11 C 257.47 45.93 255.13 41.08 251.82 36.92 C 248.5 32.76 244.3 29.41 239.5 27.1 C 234.71 24.79 229.47 23.59 224.15 23.59 L 94.38 23.59 L 106.18 0 Z"/></svg>
+      <span class="brand-wording"><strong>BB Electrical</strong><span>WHOLESALERS</span><small>ELECTRICAL · LIGHTING · SECURITY &amp; FIRE</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-telephone" href="tel:+441214721095"><svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.6 3.8 9 3.2l2 4.5-1.8 1.5a14 14 0 0 0 5.6 5.6l1.5-1.8 4.5 2-.6 2.4a2 2 0 0 1-2 1.5A15.5 15.5 0 0 1 5.1 5.8a2 2 0 0 1 1.5-2Z"/></svg>Call us: 0121 472 1095</a>
+      <a class="button-link small" href="#contact">Contact us</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div id="home-page">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-left">
+          <svg class="cable-art" viewBox="0 0 1200 430" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="#191A18" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" class="cable-draw">
+              <path d="M-40 305 H275 C430 305 465 230 575 180 C675 135 720 95 845 95 H1260"/>
+              <path d="M-40 350 H275 C447 350 490 270 600 220 C700 175 750 140 865 140 H1260"/>
+              <path d="M-40 395 H275 C465 395 520 310 625 260 C735 205 780 185 885 185 H1260"/>
+            </g>
+          </svg>
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark"></span> Birmingham's own electrical wholesalers</p>
+            <h1 id="hero-title">The trade counter, coming online.</h1>
+            <p class="hero-lede">One less trip starts with a better list. We’re building a more useful way to browse electrical, lighting, security and fire supplies, keep the details together and stay connected with the team who know the trade.</p>
+            <div class="hero-actions">
+              <a class="button-link dark" href="#launch-updates">Get launch updates <span class="button-arrow" aria-hidden="true">↗</span></a>
+              <a class="button-link outline" href="tel:+441214721095">Call the trade counter</a>
+            </div>
+          </div>
+          <div>
+            <div class="trust-glass" aria-label="Trust and brand strip">
+              <div class="trust-copy"><span class="trust-number" data-count="200">200+</span><span class="trust-label">trade companies trust BBEW<span class="trust-note">Local knowledge. Trade supply.</span></span></div>
+              <div class="logo-strip" aria-label="Supplier brands shown in the supplied design reference">
+                <span class="partner-wordmark">SAXBY<small>LIGHTING</small></span>
+                <span class="partner-wordmark milwaukee">Milwaukee</span>
+                <span class="partner-wordmark aico">aico</span>
+              </div>
+            </div>
+            <p class="hero-footnote">Brand names shown as visual examples from the supplied reference; confirm logo permissions before publication.</p>
+          </div>
+        </div>
+        <aside class="hero-right" id="launch-updates" aria-labelledby="coming-title">
+          <div class="status-chip"><span class="status-dot" aria-hidden="true"></span> Website rebuild in progress</div>
+          <p class="coming-kicker">A better way to get the right things for the job.</p>
+          <h2 class="coming-title" id="coming-title"><span>Coming</span><span>soon.</span></h2>
+          <p class="coming-note">The new BBEW website is taking shape. Leave your email and we’ll let you know when it’s ready.</p>
+          <form class="signup-card" id="launch-form">
+            <div class="signup-heading"><svg class="bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg> Get launch updates</div>
+            <label for="launch-email" class="visually-hidden">Your work email address</label>
+            <div class="form-row">
+              <input class="field" id="launch-email" name="email" type="email" placeholder="name@company.co.uk" autocomplete="email" required>
+              <button class="round-submit" type="submit" aria-label="Request launch updates">↗</button>
+            </div>
+            <label class="consent"><input type="checkbox" id="launch-consent" required><span>Yes, email me BBEW launch updates. I can unsubscribe at any time. See our <a href="#privacy" data-privacy>privacy note</a>.</span></label>
+            <p class="form-message" id="launch-message" aria-live="polite"></p>
+            <p class="signup-foot">Only launch and website updates. No countdown, no noise.</p>
+            <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </form>
+          <p class="signup-foot">Need help before launch? <a href="tel:+441214721095" style="color:var(--ink);font-weight:700;text-underline-offset:3px">Call 0121 472 1095</a></p>
+        </aside>
+      </section>
+
+      <section class="section benefits" aria-labelledby="benefits-title">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Built around the way you work</p>
+          <h2 id="benefits-title">Less searching. More getting on with it.</h2>
+          <p class="section-intro">The new online experience starts with the job in front of you - not a maze of menus. Here’s what we’re shaping it around.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <span class="benefit-index">01</span>
+            <h3>Find the right range</h3>
+            <p>Browse electrical, lighting, security and fire products in a clearer, more organised way.</p>
+            <a class="inline-link" href="#contact">Ask the team about a product <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-index">02</span>
+            <h3>Build a job list</h3>
+            <p>Keep the parts for the job together as you browse, so the small things are less likely to be missed.</p>
+            <a class="inline-link" href="#launch-updates">Get launch updates <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-index">03</span>
+            <h3>Talk it through</h3>
+            <p>Need a second pair of eyes? The BBEW team is still here to help identify a part or check what goes with it.</p>
+            <a class="inline-link" href="tel:+441214721095">Speak to BBEW <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section process" aria-labelledby="process-title">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark"></span> A launch taking shape</p>
+          <h2 id="process-title">From the counter to the screen.</h2>
+          <p class="section-intro">We’re working on a straightforward online experience that puts the job list first, with the product range alongside it. Sign up and we’ll let you know when there’s something new to see.</p>
+        </div>
+        <div class="process-visual" aria-label="Website launch status: rebuild in progress">
+          <div class="stage">
+            <span class="stage-number">01</span><span><strong>Plan the experience</strong><small>Make the essentials easier to find</small></span><span class="stage-state">Shaping</span>
+          </div>
+          <div class="stage active">
+            <span class="stage-number">02</span><span><strong>Build the website</strong><small>The new online counter is in progress</small></span><span class="stage-state">In progress</span>
+          </div>
+          <div class="stage">
+            <span class="stage-number">03</span><span><strong>Check the details</strong><small>Make sure the experience works clearly</small></span><span class="stage-state">Next</span>
+          </div>
+          <div class="stage">
+            <span class="stage-number">04</span><span><strong>Open the doors</strong><small>We’ll share the launch update</small></span><span class="stage-state">To come</span>
+          </div>
+          <p class="process-visual-note">No launch date is being advertised until it is confirmed.</p>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="final-title">
+        <div class="final-cta-inner">
+          <div><h2 id="final-title">Be ready when the new site opens.</h2><p>Get a simple update from BBEW when the online counter is ready.</p></div>
+          <a class="button-link" href="#launch-updates">Get launch updates <span class="button-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <footer class="footer">
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 283.63 212.35" role="img" aria-label="BBEW B18 Sharp brand mark"><path fill="currentColor" d="M 106.18 0 L 224.15 0 C 233.01 0 241.76 2 249.74 5.84 C 257.73 9.69 264.74 15.28 270.27 22.21 C 275.79 29.14 279.68 37.22 281.66 45.86 C 283.63 54.5 283.63 63.47 281.66 72.11 C 279.68 80.75 275.79 88.84 270.27 95.76 C 264.74 102.69 257.73 108.29 249.74 112.13 C 241.76 115.98 233.01 117.97 224.15 117.97 C 229.39 124.97 233.02 133.04 234.76 141.61 C 236.51 150.18 236.32 159.03 234.22 167.51 C 232.13 176 228.17 183.92 222.64 190.69 C 217.1 197.46 210.14 202.91 202.24 206.66 C 194.34 210.41 185.7 212.35 176.96 212.35 L 0 212.35 L 11.8 188.76 L 176.96 188.76 C 182.28 188.76 187.53 187.56 192.32 185.25 C 197.11 182.95 201.31 179.59 204.63 175.43 C 207.95 171.27 210.28 166.42 211.46 161.24 C 212.65 156.06 212.65 150.67 211.46 145.49 C 210.28 140.31 207.95 135.46 204.63 131.3 C 201.31 127.14 197.11 123.78 192.32 121.48 C 187.53 119.17 182.28 117.97 176.96 117.97 L 73.57 117.97 L 61.77 141.57 L 176.96 141.57 C 178.73 141.57 180.48 141.97 182.08 142.74 C 183.68 143.5 185.08 144.62 186.18 146.01 C 187.29 147.4 188.07 149.01 188.46 150.74 C 188.86 152.47 188.86 154.26 188.46 155.99 C 188.07 157.72 187.29 159.33 186.18 160.72 C 185.08 162.11 183.68 163.22 182.08 163.99 C 180.48 164.76 178.73 165.16 176.96 165.16 L 23.59 165.16 L 82.58 47.19 L 224.15 47.19 C 225.92 47.19 227.67 47.59 229.27 48.36 C 230.86 49.13 232.27 50.25 233.37 51.63 C 234.48 53.02 235.26 54.63 235.65 56.36 C 236.04 58.09 236.04 59.88 235.65 61.61 C 235.26 63.34 234.48 64.96 233.37 66.34 C 232.27 67.73 230.86 68.85 229.27 69.62 C 227.67 70.38 225.92 70.78 224.15 70.78 L 97.16 70.78 L 85.37 94.38 L 224.15 94.38 C 229.47 94.38 234.71 93.18 239.5 90.87 C 244.3 88.57 248.5 85.21 251.82 81.05 C 255.13 76.9 257.47 72.05 258.65 66.86 C 259.84 61.68 259.84 56.29 258.65 51.11 C 257.47 45.93 255.13 41.08 251.82 36.92 C 248.5 32.76 244.3 29.41 239.5 27.1 C 234.71 24.79 229.47 23.59 224.15 23.59 L 94.38 23.59 L 106.18 0 Z"/></svg>
+          <span><strong>BB Electrical Wholesalers</strong><small>ELECTRICAL · LIGHTING · SECURITY &amp; FIRE</small></span>
+        </div>
+        <div class="footer-meta"><a href="tel:+441214721095">0121 472 1095</a><a href="mailto:sales@bbew.co.uk">sales@bbew.co.uk</a><a href="#contact">Contact &amp; find us</a><a href="#privacy" data-privacy>Privacy</a></div>
+        <p class="copyright">© <span data-year></span> BB Electrical Wholesalers Ltd. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <section class="contact-page" id="contact-page" hidden aria-labelledby="contact-title">
+      <div class="contact-hero">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Contact BBEW</p>
+          <h1 id="contact-title" tabindex="-1">A real person, just a call away.</h1>
+          <p>Need help finding a product, checking a detail or speaking to the trade counter? Get in touch with the BBEW team in Stirchley.</p>
+          <a class="button-link dark" href="tel:+441214721095">Call 0121 472 1095 <span class="button-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="contact-quick">
+          <div class="quick-card"><small>Call the team</small><strong>0121 472 1095</strong><a href="tel:+441214721095">Call now</a></div>
+          <div class="quick-card"><small>Email BBEW</small><strong>sales@bbew.co.uk</strong><a href="mailto:sales@bbew.co.uk">Send an email</a></div>
+        </div>
+      </div>
+      <div class="contact-content">
+        <div class="contact-form-wrap">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Send an enquiry</p>
+          <h2>What can we help with?</h2>
+          <p>Leave a few details and your email app will prepare a message to the BBEW team.</p>
+          <form class="contact-form" id="contact-form">
+            <div class="form-field"><label for="contact-name">Your name *</label><input id="contact-name" name="name" autocomplete="name" required></div>
+            <div class="form-field"><label for="contact-email">Email address *</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="form-field"><label for="contact-company">Company</label><input id="contact-company" name="company" autocomplete="organization"></div>
+            <div class="form-field"><label for="contact-topic">What’s it about?</label><select id="contact-topic" name="topic"><option>Product enquiry</option><option>Trade account</option><option>Order or collection</option><option>Website launch</option><option>Something else</option></select></div>
+            <div class="form-field full"><label for="contact-message">How can we help? *</label><textarea id="contact-message" name="message" required placeholder="Tell us what you’re looking for..."></textarea></div>
+            <p class="privacy-note">Your details will be used to respond to this enquiry. This front-end demo opens an email draft; connect the live form to BBEW’s enquiry system before launch.</p>
+            <button type="submit" class="button-link dark">Prepare enquiry <span class="button-arrow" aria-hidden="true">↗</span></button>
+            <p class="form-message full" id="contact-message-status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="map-wrap">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Find the trade counter</p>
+          <h2>Visit us in Stirchley.</h2>
+          <p>BB Electrical Wholesalers Ltd<br>2–14 Ribblesdale Road, Stirchley, Birmingham, B30 2YP</p>
+          <div id="map" role="application" aria-label="Interactive map showing BB Electrical Wholesalers in Stirchley, Birmingham"></div>
+          <div class="map-fallback" id="map-fallback"><div><strong>Map preview unavailable.</strong><br><a href="https://www.openstreetmap.org/search?query=2-14%20Ribblesdale%20Road%2C%20Stirchley%2C%20Birmingham%20B30%202YP" target="_blank" rel="noopener noreferrer">Open the location in OpenStreetMap</a></div></div>
+          <div class="map-meta"><address><strong>BB Electrical Wholesalers Ltd</strong><br>2–14 Ribblesdale Road<br>Stirchley, Birmingham B30 2YP</address><a href="https://www.google.com/maps/search/?api=1&query=BB+Electrical+Wholesalers%2C+2-14+Ribblesdale+Road%2C+Birmingham+B30+2YP" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div>
+        </div>
+      </div>
+      <footer class="contact-footer"><div class="footer"><div class="footer-brand"><svg class="brand-mark" viewBox="0 0 283.63 212.35" role="img" aria-label="BBEW B18 Sharp brand mark"><path fill="currentColor" d="M 106.18 0 L 224.15 0 C 233.01 0 241.76 2 249.74 5.84 C 257.73 9.69 264.74 15.28 270.27 22.21 C 275.79 29.14 279.68 37.22 281.66 45.86 C 283.63 54.5 283.63 63.47 281.66 72.11 C 279.68 80.75 275.79 88.84 270.27 95.76 C 264.74 102.69 257.73 108.29 249.74 112.13 C 241.76 115.98 233.01 117.97 224.15 117.97 C 229.39 124.97 233.02 133.04 234.76 141.61 C 236.51 150.18 236.32 159.03 234.22 167.51 C 232.13 176 228.17 183.92 222.64 190.69 C 217.1 197.46 210.14 202.91 202.24 206.66 C 194.34 210.41 185.7 212.35 176.96 212.35 L 0 212.35 L 11.8 188.76 L 176.96 188.76 C 182.28 188.76 187.53 187.56 192.32 185.25 C 197.11 182.95 201.31 179.59 204.63 175.43 C 207.95 171.27 210.28 166.42 211.46 161.24 C 212.65 156.06 212.65 150.67 211.46 145.49 C 210.28 140.31 207.95 135.46 204.63 131.3 C 201.31 127.14 197.11 123.78 192.32 121.48 C 187.53 119.17 182.28 117.97 176.96 117.97 L 73.57 117.97 L 61.77 141.57 L 176.96 141.57 C 178.73 141.57 180.48 141.97 182.08 142.74 C 183.68 143.5 185.08 144.62 186.18 146.01 C 187.29 147.4 188.07 149.01 188.46 150.74 C 188.86 152.47 188.86 154.26 188.46 155.99 C 188.07 157.72 187.29 159.33 186.18 160.72 C 185.08 162.11 183.68 163.22 182.08 163.99 C 180.48 164.76 178.73 165.16 176.96 165.16 L 23.59 165.16 L 82.58 47.19 L 224.15 47.19 C 225.92 47.19 227.67 47.59 229.27 48.36 C 230.86 49.13 232.27 50.25 233.37 51.63 C 234.48 53.02 235.26 54.63 235.65 56.36 C 236.04 58.09 236.04 59.88 235.65 61.61 C 235.26 63.34 234.48 64.96 233.37 66.34 C 232.27 67.73 230.86 68.85 229.27 69.62 C 227.67 70.38 225.92 70.78 224.15 70.78 L 97.16 70.78 L 85.37 94.38 L 224.15 94.38 C 229.47 94.38 234.71 93.18 239.5 90.87 C 244.3 88.57 248.5 85.21 251.82 81.05 C 255.13 76.9 257.47 72.05 258.65 66.86 C 259.84 61.68 259.84 56.29 258.65 51.11 C 257.47 45.93 255.13 41.08 251.82 36.92 C 248.5 32.76 244.3 29.41 239.5 27.1 C 234.71 24.79 229.47 23.59 224.15 23.59 L 94.38 23.59 L 106.18 0 Z"/></svg><span><strong>BB Electrical Wholesalers</strong><small>ELECTRICAL · LIGHTING · SECURITY &amp; FIRE</small></span></div><div class="footer-meta"><a href="tel:+441214721095">0121 472 1095</a><a href="mailto:sales@bbew.co.uk">sales@bbew.co.uk</a><a href="#home">Back to home</a><a href="#privacy" data-privacy>Privacy</a></div><p class="copyright">© <span data-year></span> BB Electrical Wholesalers Ltd. All rights reserved.</p></div></footer>
+    </section>
+  </main>
+
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="privacy-dialog-inner"><button class="dialog-close" type="button" aria-label="Close privacy note">×</button><p class="eyebrow"><span class="eyebrow-mark"></span> Privacy note</p><h2 id="privacy-title">A clear note on your details.</h2><p>Use this page to request BBEW launch updates or contact the team. The launch form currently prepares an email draft and does not store your details on this website. Before launch, BBEW should publish its approved privacy notice, connect the form to a secure mailing-list service, record consent and provide a working unsubscribe process.</p><p>For an enquiry, your email app will prepare a message to <a href="mailto:sales@bbew.co.uk">sales@bbew.co.uk</a>. Check the final privacy wording and retention policy with BBEW before publication.</p><button class="button-link dark" type="button" id="privacy-close">Close</button></div>
+  </dialog>
+  <style>
+    .visually-hidden { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }
+    dialog { width:min(540px, calc(100% - 32px)); border:1px solid rgba(25,26,24,.15); border-radius:22px; padding:0; color:var(--ink); background:var(--oat); box-shadow:0 30px 100px rgba(25,26,24,.25); }
+    dialog::backdrop { background:rgba(25,26,24,.55); backdrop-filter:blur(4px); }
+    .privacy-dialog-inner { position:relative; padding:32px; }
+    .privacy-dialog-inner h2 { font-size:34px; }
+    .privacy-dialog-inner p:not(.eyebrow) { font-size:13px; line-height:1.65; }
+    .dialog-close { position:absolute; top:17px; right:18px; width:36px; height:36px; border:1px solid rgba(25,26,24,.2); border-radius:50%; background:transparent; font-size:23px; cursor:pointer; }
+    .privacy-dialog-inner .button-link { margin-top:6px; min-height:46px; }
+  </style>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    (() => {
+      const homePage = document.getElementById('home-page');
+      const contactPage = document.getElementById('contact-page');
+      const mapFallback = document.getElementById('map-fallback');
+      const mapNode = document.getElementById('map');
+      const phone = '+441214721095';
+      const emailTo = 'sales@bbew.co.uk';
+      const companyName = 'BB Electrical Wholesalers Ltd';
+      const address = '2-14 Ribblesdale Road, Stirchley, Birmingham B30 2YP';
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let mapInstance = null;
+      let mapInitialized = false;
+
+      document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+      function route() {
+        const showContact = window.location.hash === '#contact';
+        homePage.hidden = showContact;
+        contactPage.hidden = !showContact;
+        if (showContact) {
+          document.title = 'Contact BBEW | BB Electrical Wholesalers';
+          initMap();
+          window.setTimeout(() => { if (mapInstance) mapInstance.invalidateSize(); }, 120);
+          document.getElementById('contact-title').focus({preventScroll:true});
+          window.scrollTo({top:0, behavior: reducedMotion ? 'auto' : 'smooth'});
+        } else {
+          document.title = 'BBEW | Coming soon';
+          if (window.location.hash !== '#privacy') window.scrollTo({top:0, behavior: reducedMotion ? 'auto' : 'smooth'});
+        }
+      }
+      window.addEventListener('hashchange', route);
+      route();
+
+      function initMap() {
+        if (mapInitialized) return;
+        if (!window.L || !mapNode) {
+          mapNode.style.display = 'none';
+          mapFallback.style.display = 'grid';
+          return;
+        }
+        mapInitialized = true;
+        // Coordinates are the published B30 2YP postcode centroid; verify the exact shop entrance pin before go-live.
+        const shop = [52.432442, -1.920929];
+        mapInstance = L.map('map', {scrollWheelZoom:false, zoomControl:true}).setView(shop, 16);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
+        }).addTo(mapInstance);
+        const icon = L.divIcon({className:'bbew-map-marker', html:'<span></span>', iconSize:[26,26], iconAnchor:[13,13]});
+        L.marker(shop, {icon}).addTo(mapInstance).bindPopup('<strong>BB Electrical Wholesalers Ltd</strong><br>2–14 Ribblesdale Road<br>Stirchley, Birmingham B30 2YP');
+        const markerStyle = document.createElement('style');
+        markerStyle.textContent = '.bbew-map-marker{background:transparent;border:0}.bbew-map-marker span{display:block;width:22px;height:22px;border:5px solid #191A18;border-radius:50%;background:#FFCE20;box-shadow:0 3px 12px rgba(25,26,24,.35)}';
+        document.head.appendChild(markerStyle);
+      }
+
+      function launchMailto(email) {
+        const subject = encodeURIComponent('Please send me BBEW website launch updates');
+        const body = encodeURIComponent('Hello BBEW,\n\nPlease add this email address to the BBEW website launch update list: ' + email + '.\n\nI have chosen to receive launch updates.\n\nThank you.');
+        window.location.href = 'mailto:' + emailTo + '?subject=' + subject + '&body=' + body;
+      }
+      const launchForm = document.getElementById('launch-form');
+      launchForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const message = document.getElementById('launch-message');
+        const email = document.getElementById('launch-email');
+        const consent = document.getElementById('launch-consent');
+        const website = launchForm.querySelector('[name="website"]');
+        message.className = 'form-message';
+        if (website.value) return;
+        if (!email.checkValidity()) { email.reportValidity(); message.textContent = 'Enter a valid work email address.'; message.classList.add('error'); return; }
+        if (!consent.checked) { consent.focus(); message.textContent = 'Please tick the box to agree to receive launch updates.'; message.classList.add('error'); return; }
+        message.textContent = 'Your email app will open with a launch-update request addressed to BBEW. Send it there to complete your request.';
+        message.classList.add('success');
+        launchMailto(email.value.trim());
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const subject = encodeURIComponent('BBEW website enquiry - ' + (data.get('topic') || 'General enquiry'));
+        const body = encodeURIComponent(
+          'Name: ' + data.get('name') + '\n' +
+          'Email: ' + data.get('email') + '\n' +
+          'Company: ' + (data.get('company') || 'Not provided') + '\n' +
+          'Enquiry type: ' + data.get('topic') + '\n\n' +
+          data.get('message')
+        );
+        document.getElementById('contact-message-status').textContent = 'Your email app will open with the enquiry addressed to BBEW. Send the draft to complete your message.';
+        window.location.href = 'mailto:' + emailTo + '?subject=' + subject + '&body=' + body;
+      });
+
+      const privacyDialog = document.getElementById('privacy-dialog');
+      document.querySelectorAll('[data-privacy]').forEach(link => link.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (typeof privacyDialog.showModal === 'function') privacyDialog.showModal();
+        else window.alert('The launch form prepares an email draft and does not store your details. BBEW must publish its approved privacy notice before launch.');
+      }));
+      document.querySelectorAll('.dialog-close, #privacy-close').forEach(btn => btn.addEventListener('click', () => privacyDialog.close()));
+      privacyDialog.addEventListener('click', (event) => { if (event.target === privacyDialog) privacyDialog.close(); });
+
+      // Keep the animated proof number legible; reduced-motion users receive the final state immediately.
+      const count = document.querySelector('[data-count]');
+      if (count && !reducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          const duration = 900, start = performance.now();
+          function frame(now) {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            count.textContent = Math.round(200 * eased) + (progress === 1 ? '+' : '');
+            if (progress < 1) requestAnimationFrame(frame);
+          }
+          count.textContent = '0';
+          requestAnimationFrame(frame);
+          observer.disconnect();
+        }, {threshold:.35});
+        observer.observe(count);
+      }
+    })();
+  </script>
+</body>
+</html>
