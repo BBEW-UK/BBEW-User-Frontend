@@ -465,37 +465,6 @@
 }
 
 /*
- * The contact page's Leaflet map (src/features/contact/ContactView.js): Leaflet's popup,
- * close button and credit in the brand's tokens. Unlayered and more specific than
- * leaflet.css's own selectors, so they win whichever loads first.
- */
-.bbew-map.leaflet-container {
-  @apply bg-panel font-sans;
-}
-.bbew-map.leaflet-container .leaflet-popup-content-wrapper {
-  @apply rounded-md bg-panel-warm text-fg shadow-pop;
-}
-.bbew-map.leaflet-container .leaflet-popup-tip {
-  @apply bg-panel-warm shadow-none;
-}
-.bbew-map.leaflet-container .leaflet-popup-content {
-  @apply my-3 mr-9 ml-3.5;
-}
-.bbew-map.leaflet-container a.leaflet-popup-close-button {
-  /* A 44px target around Leaflet's small ×. */
-  @apply grid size-11 place-items-center text-body text-muted hover:text-fg;
-}
-.bbew-map.leaflet-container a.leaflet-popup-close-button span {
-  @apply leading-none;
-}
-.bbew-map.leaflet-container .leaflet-control-attribution {
-  @apply rounded-tl-sm bg-panel-warm/80 text-micro text-muted;
-}
-.bbew-map.leaflet-container .leaflet-marker-icon:focus-visible {
-  @apply rounded-full outline-2 outline-offset-2 outline-ink;
-}
-
-/*
  * Theme switch reveal (View Transitions API), as in the admin: src/lib/theme/theme.js
  * runs the clip-path animation; these rules stop the default cross-fade only while
  * .theme-switching is on <html>.

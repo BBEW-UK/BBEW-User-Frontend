@@ -23,7 +23,7 @@ export function TrustStrip() {
       </p>
       <ul
         aria-label="Brands we supply"
-        className="glass-bright grid w-full grid-cols-3 place-items-center gap-4 rounded-xl border border-glass-bright-border px-4 py-5 shadow-glass sm:gap-8 md:px-6 lg:gap-12"
+        className="glass-bright flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4 rounded-xl border border-glass-bright-border px-4 py-5 shadow-glass md:px-6 lg:gap-x-4 xl:gap-x-6"
       >
         {BRANDS.map((brand) => (
           <li key={brand.id}>
@@ -32,7 +32,7 @@ export function TrustStrip() {
               alt={brand.name}
               width={brand.width}
               height={brand.height}
-              className="h-7 w-auto max-w-full object-contain sm:h-8 lg:h-10"
+              className="h-7 w-auto max-w-full object-contain brightness-0 sm:h-8 lg:h-7 xl:h-8"
             />
           </li>
         ))}

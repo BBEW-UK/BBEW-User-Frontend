@@ -16,12 +16,9 @@ export const ENQUIRY_ANCHOR = 'enquiry';
 export const MAP_COPY = {
   chipTitle: 'BB Electrical Wholesalers',
   chipPlace: 'STIRCHLEY · BIRMINGHAM',
-  open: 'Open in Maps',
-  recentre: 'Recentre map',
-  zoomIn: 'Zoom in',
-  zoomOut: 'Zoom out',
-  mapLabel: 'Map of BB Electrical Wholesalers, Stirchley, Birmingham. Drag to move it.',
+  mapLabel: 'Google map of BB Electrical Wholesalers, Stirchley, Birmingham',
   marker: 'BB Electrical Wholesalers: show the address',
+  opens: '(opens Google Maps in a new tab)',
 };
 
 export const INTRO = {
@@ -93,6 +90,4 @@ export const CALL_CARD = {
 
 export const FOOTER = {
   company: 'BB Electrical Wholesalers Ltd',
-  email: 'Email',
-  call: 'Call',
 };

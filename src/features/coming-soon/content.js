@@ -109,9 +109,11 @@ export const PRIVACY = {
   closeLabel: 'Close privacy note',
 };
 
-/** Supplier logos in the trust strip, in the design's order. Sizes are the files'. */
+/** Supplier logos in the trust strip, the design's three first. Sizes are the files'. */
 export const BRANDS = [
   { id: 'saxby', name: 'Saxby Lighting', src: '/images/brands/saxby-lighting.png', width: 116, height: 40 },
-  { id: 'milwaukee', name: 'Milwaukee', src: '/images/brands/milwaukee.png', width: 231, height: 51 },
+  { id: 'milwaukee', name: 'Milwaukee', src: '/images/brands/milwaukee-logo.png', width: 214, height: 95 },
   { id: 'aico', name: 'Aico', src: '/images/brands/aico.png', width: 83, height: 32 },
+  { id: 'shelly', name: 'Shelly', src: '/images/brands/shelly.svg', width: 88, height: 24 },
+  { id: 'wago', name: 'WAGO', src: '/images/brands/wago.svg', width: 147, height: 54 },
 ];
