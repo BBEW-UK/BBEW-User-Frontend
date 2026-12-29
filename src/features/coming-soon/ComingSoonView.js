@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 import { CallIcon, FacebookIcon, InstagramIcon, SendIcon } from '@/components/icons';
-import { BrandMark } from '@/components/layout/BrandMark';
 import { CurrentYear } from '@/components/layout/CurrentYear';
 import { cn } from '@/lib/cn';
 import { EMAIL, PHONE, SOCIAL_LINKS } from '@/lib/site';
@@ -133,7 +132,7 @@ function Header() {
     >
       <Link href="/" aria-label={HEADER.logoLabel} className="block shrink-0">
         <Image
-          src="/images/logo/BBEW_logo_black.png"
+          src="/images/brand/bbew-old-logo.png"
           alt=""
           width={2170}
           height={725}
@@ -194,11 +193,14 @@ function Footer({ onOpenPrivacy }) {
     <footer className={cn('border-t border-on-ink/15 bg-ink pt-9 pb-7 text-on-ink', SECTION_X)}>
       <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
         <div className="flex items-center gap-3">
-          <BrandMark className="size-9.5" />
-          <span>
-            <strong className="block text-h6">{FOOTER.name}</strong>
-            <small className="mt-1 block text-micro tracking-widest opacity-65">{FOOTER.tagline}</small>
-          </span>
+          {/* The file is black; shown in white on the dark footer. */}
+          <Image
+            src="/images/brand/bbew-old-logo.png"
+            alt=""
+            width={2170}
+            height={725}
+            className="h-12 w-auto shrink-0 brightness-0 invert"
+          />
         </div>
         <ul className="flex flex-wrap gap-x-5.5 gap-y-1 text-tag md:justify-end">
           <li>

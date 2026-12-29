@@ -144,7 +144,7 @@ function Header() {
         <motion.div {...rise(0.05, -12)}>
           <Link href="/" aria-label={HEADER.logoLabel} className="block shrink-0">
             <Image
-              src="/images/logo/BBEW_logo_black.png"
+              src="/images/brand/bbew-old-logo.png"
               alt=""
               width={2170}
               height={725}
