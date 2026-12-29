@@ -8,8 +8,11 @@
  * team can reply) and the message.
  */
 
-/** The design's three starting points, in its order. */
-export const REQUEST_TYPES = ['Quote request', 'Product or order help', 'General enquiry'];
+/** Sign-ups from the coming soon page's "Get launch updates" form (launchService). */
+export const LAUNCH_REQUEST_TYPE = 'Launch updates';
+
+/** The contact form's three starting points, in the design's order, then launch sign-ups. */
+export const REQUEST_TYPES = ['Quote request', 'Product or order help', 'General enquiry', LAUNCH_REQUEST_TYPE];
 
 /** Used when the visitor sends without choosing a starting point. */
 export const DEFAULT_REQUEST_TYPE = 'General enquiry';

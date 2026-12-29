@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 import { CheckCircleIcon, ErrorIcon, NotificationsIcon, SendIcon } from '@/components/icons';
-import { ApiNotAvailableError, errorMessage } from '@/lib/api/errors';
+import { errorMessage } from '@/lib/api/errors';
 import { cn } from '@/lib/cn';
 import { transition } from '@/lib/motion';
 import { revealField } from '@/lib/revealField';
@@ -86,11 +86,7 @@ export function LaunchUpdatesForm({ onOpenPrivacy }) {
       setConsent(false);
       setStatus({ kind: 'success', message: 'Thanks. We’ll let you know when the new BBEW website is ready.' });
     } catch (error) {
-      const message =
-        error instanceof ApiNotAvailableError
-          ? 'Launch updates are not open yet. Please try again soon.'
-          : errorMessage(error);
-      setStatus({ kind: 'error', message });
+      setStatus({ kind: 'error', message: errorMessage(error) });
     }
   }
 

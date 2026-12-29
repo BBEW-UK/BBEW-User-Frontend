@@ -49,7 +49,7 @@ raise them with the backend; never change BBEW-Backend from this repo.
 
 | # | Need | For |
 | - | ---- | --- |
-| 1 | An endpoint to capture an email address for launch updates, with consent recorded | Coming soon page "Get Launch Updates" form (`launchService.subscribe`, mock only today) |
+| 1 | An endpoint to capture an email address for launch updates, with consent recorded | Coming soon page "Get Launch Updates" form (`launchService.subscribe`). **Until then** sign-ups go to the interim enquiry store (see below) |
 | 2 | Basket API (server-side basket per account and guest) | Basket, Quick Order, Bulk Order, checkout |
 | 3 | CMS content API (pages, help articles, FAQ, blog, homepage banners) | Screens 001–013, storefront home |
 | 4 | An endpoint to receive contact enquiries (request type, optional name, email and phone as separate fields with at least one given, message) and notify the team | Contact page form (`contactService.sendEnquiry`). **Until then** enquiries go to an interim store on this site (see below) |
@@ -64,6 +64,8 @@ builds them. So, in both modes:
   enquiry with the same rules as the form (`src/lib/enquiry.js`), allows 5 enquiries per
   visitor address in 10 minutes, accepts JSON from this site's own pages only, and
   answers in the backend's envelope.
+- `launchService.subscribe` posts there too, with the request type `Launch updates` and a
+  message recording the consent. Move these to backend request #1 when it ships.
 - `src/lib/server/enquiryStore.js` keeps enquiries in an Upstash Redis hash
   (`bbew:enquiries`) when `STORAGE_KV_REST_API_URL` and `STORAGE_KV_REST_API_TOKEN` are
   set, as serverless hosts need. Otherwise it uses one JSON file on the server
