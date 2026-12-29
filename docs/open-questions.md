@@ -79,9 +79,9 @@ architectural) and mark it **Answered**.
   sign-in. Keep the proposal, or add a mock customer session for demos?
 - **#15 Interim enquiry store.** Contact enquiries are saved on this site's server
   until the backend can take them (`docs/api-integration.md`). Three things to settle:
-  1. **Hosting.** The store is a file, so the site needs a host with a lasting disk (a
-     VPS, or a container with a volume). On serverless hosts such as Vercel each
-     enquiry would be lost. Where will the site run?
+  1. **Hosting.** The live site runs on a serverless host, which can't save files, so
+     enquiries go to an Upstash Redis database there. Which region should hold it
+     (customers' personal details; UK or EU proposed)?
   2. **Privacy.** The form collects names, phone numbers and emails. The site needs a
      privacy notice that says so, and a rule for how long enquiries are kept (nothing is
      deleted today). The live site must use HTTPS, or the list's password travels in

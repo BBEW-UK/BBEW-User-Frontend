@@ -64,8 +64,10 @@ builds them. So, in both modes:
   enquiry with the same rules as the form (`src/lib/enquiry.js`), allows 5 enquiries per
   visitor address in 10 minutes, accepts JSON from this site's own pages only, and
   answers in the backend's envelope.
-- Enquiries are kept in one JSON file on the server (`src/lib/server/enquiryStore.js`;
-  `ENQUIRY_STORE_FILE`, default `.data/enquiries.json`, ignored by git).
+- `src/lib/server/enquiryStore.js` keeps enquiries in an Upstash Redis hash
+  (`bbew:enquiries`) when `STORAGE_KV_REST_API_URL` and `STORAGE_KV_REST_API_TOKEN` are
+  set, as serverless hosts need. Otherwise it uses one JSON file on the server
+  (`ENQUIRY_STORE_FILE`, default `.data/enquiries.json`, ignored by git).
 - `/customer-enquiry` lists them, newest first, and `/customer-enquiry/download` gives
   them as an Excel file (`src/lib/server/xlsx.js`). Both ask for a username and password
   (HTTP Basic: `ENQUIRY_ADMIN_USER`, `ENQUIRY_ADMIN_PASSWORD`), in `src/proxy.js` and
