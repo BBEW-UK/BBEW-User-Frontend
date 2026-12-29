@@ -55,7 +55,8 @@ enquiries; `docs/api-integration.md`):
 | ------------------------ | ----------------------- | -------------------------------------------------------- |
 | `ENQUIRY_ADMIN_USER`     | none                    | Username for `/customer-enquiry`                         |
 | `ENQUIRY_ADMIN_PASSWORD` | none                    | Its password. Without both, the page answers 404         |
-| `ENQUIRY_STORE_FILE`     | `.data/enquiries.json`  | Where enquiries are saved. Needs a lasting disk          |
+| `STORAGE_KV_REST_API_URL`, `STORAGE_KV_REST_API_TOKEN` | none | Upstash Redis database for enquiries. Required on serverless hosts such as Vercel |
+| `ENQUIRY_STORE_FILE`     | `.data/enquiries.json`  | The file used when no database is set. Needs a lasting disk |
 
 Enquiries sent through `/contact` are listed at `/customer-enquiry`, with a
 "Download Excel" button.
