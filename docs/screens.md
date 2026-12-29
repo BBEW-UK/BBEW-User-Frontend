@@ -17,7 +17,7 @@ the screen runs on mock data.
 
 | Design | Route | Backend |
 | ------ | ----- | ------- |
-| [bbew-coming-soon.html](bbew-coming-soon.html) (responsive), with the B marks and swooshes of [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf) | `/` until launch (**built**: `src/features/coming-soon`) | Mock (sign-up capture has no API, open question #4) |
+| [bbew-coming-soon.html](bbew-coming-soon.html) (responsive), with the B marks and swooshes of [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf) | `/` until launch (**built**: `src/features/coming-soon`) | Interim enquiry store until backend request #1 (open question #4) |
 | [bbew-contact.html](bbew-contact.html) (responsive), with the same background shapes | `/contact` (**built**: `src/features/contact`) | Interim store on this site until backend request #4 |
 | No design (internal, temporary) | `/customer-enquiry`, password protected (**built**: `src/features/customer-enquiries`) | Reads the interim store; Excel download |
 

@@ -12,8 +12,8 @@ Mobile first: every screen is designed for a 390px phone, then scales up to tabl
 > **Status (19 Dec 2026): coming soon page.** The project, design tokens, fonts, icons,
 > theme, API client and documentation are in place, and `/` is the **coming soon** page
 > built from [docs/Coming_Soon_Draft_1.pdf](docs/Coming_Soon_Draft_1.pdf)
-> (`src/features/coming-soon`). Its sign-up form runs on mock data until the backend
-> adds an endpoint (open question #4).
+> (`src/features/coming-soon`). Its sign-ups go to the interim enquiry store until
+> the backend adds an endpoint (open question #4).
 
 ## Quick start
 
@@ -58,7 +58,7 @@ enquiries; `docs/api-integration.md`):
 | `STORAGE_KV_REST_API_URL`, `STORAGE_KV_REST_API_TOKEN` | none | Upstash Redis database for enquiries. Required on serverless hosts such as Vercel |
 | `ENQUIRY_STORE_FILE`     | `.data/enquiries.json`  | The file used when no database is set. Needs a lasting disk |
 
-Enquiries sent through `/contact` are listed at `/customer-enquiry`, with a
+Enquiries sent through `/contact`, and launch update sign-ups, are listed at `/customer-enquiry`, with a
 "Download Excel" button.
 
 ## Design

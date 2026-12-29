@@ -30,8 +30,8 @@ architectural) and mark it **Answered**.
   `noindex` until this is decided.
 - **#4 Launch sign-up.** The coming soon page collects emails, so the backend needs an
   endpoint that stores the address with consent (UK GDPR / PECR). None exists
-  (`docs/api-integration.md` backend request #1). The form works in mock mode; in live
-  mode it says sign-ups are not open yet. The new design has a consent box and a short
+  (`docs/api-integration.md` backend request #1). Until then sign-ups are
+  kept in the interim enquiry store with the request type `Launch updates`. The new design has a consent box and a short
   privacy note (reworded for a real sign-up, `src/features/coming-soon/content.js`):
   the approved wording and the full privacy notice are still needed.
 - **#5 Brand assets.** The style guide shows the BBEW logo, but no logo file is in the
