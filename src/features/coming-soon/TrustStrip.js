@@ -23,16 +23,17 @@ export function TrustStrip() {
       </p>
       <ul
         aria-label="Brands we supply"
-        className="glass-bright flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4 rounded-xl border border-glass-bright-border px-4 py-5 shadow-glass md:px-6 lg:gap-x-4 xl:gap-x-6"
+        className="glass-bright flex w-full items-center gap-4 rounded-xl border border-glass-bright-border px-3 py-5 shadow-glass sm:gap-10 sm:px-6 md:gap-6 lg:gap-9 xl:gap-12"
       >
         {BRANDS.map((brand) => (
-          <li key={brand.id}>
+          // Width shared by shape, so every logo is equally tall and they stay on one line.
+          <li key={brand.id} className="min-w-0" style={{ flex: `${brand.width / brand.height} 1 0%` }}>
             <Image
               src={brand.src}
               alt={brand.name}
               width={brand.width}
               height={brand.height}
-              className="h-7 w-auto max-w-full object-contain brightness-0 sm:h-8 lg:h-7 xl:h-8"
+              className="h-auto w-full brightness-0"
             />
           </li>
         ))}
