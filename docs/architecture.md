@@ -8,7 +8,7 @@
 | Language        | JavaScript (ES modules, JSX). No TypeScript (ADR 0001)                  |
 | Styling         | Tailwind CSS v4 via `@tailwindcss/turbopack`; tokens in `globals.css`   |
 | Animation       | `motion` (`motion/react`)                                               |
-| Icons           | Material Symbols Outlined 300 as SVG components (ADR 0004)              |
+| Icons           | Lucide line icons, 1.75 stroke, generated as components (ADR 0008)      |
 | Fonts           | Archivo and Fraunces through `next/font/google` (self-hosted at build)  |
 | Package manager | pnpm 9, Node 24 (same as the backend and the admin)                     |
 
@@ -104,10 +104,39 @@ Client view ──useResource──▶ service (lib/services/*) ──▶ apiReq
   multiply or round it in the frontend. Basket and checkout totals come from
   `POST /pricing/calculate` and, later, the order APIs.
 - The server-side public fetch helper is added with the first public data page.
-- **Interim exception:** until the backend takes contact enquiries, this app stores them
-  itself (`src/lib/server/`, `src/app/api/enquiries/`, `/customer-enquiry`). That code is
-  server only, is not part of the storefront's design, and is deleted when backend
-  request #4 ships (`docs/api-integration.md`, "Interim enquiry store").
+- **Interim exception:** the old contact form's enquiries are still kept by this app
+  (`src/lib/server/enquiryStore.js`, `src/app/api/enquiries/`, `/customer-enquiry`). The
+  form was removed on 20/12/2026; that code is server only and goes when the saved
+  enquiries have been moved to the backend (`docs/api-integration.md`, "Interim enquiry
+  store").
+
+## Shop pages and state
+
+- Routes live in the `src/app/(shop)/` group. Its layout reads the catalogue once
+  (`getShopCatalogue` in `src/lib/server/catalogue.js`, `'use cache'`) and renders
+  `ShopChrome`: header, footer, the dialogs (basket, quick order, compare, trade account,
+  sign in, menu) and the toast, around `{children}`. Pages place the category rail
+  themselves, first in `main`.
+- `ShopProvider` (`src/lib/shop/`) holds the basket, job name and compare list in
+  `localStorage` (`bb.basket`, `bb.job`, `bb.compare`) through `useSyncExternalStore`,
+  so the server and the first render see an empty basket and nothing visible depends on
+  hydration. Only shopping state is stored; never tokens or session data.
+- **Incl. / Excl. VAT** lives on `<html data-tax>`, set before first paint by an inline
+  script (`src/lib/shop/tax.js`), like the theme. Prices render both figures and CSS
+  shows one, so Server Components can render prices.
+- Totals (line, basket, quick order, the product page's running total) come from
+  `pricingService.quote`, a mock of `POST /pricing/calculate`.
+- The listing reads its filters from the URL inside `<Suspense>` and changes them with
+  `history.replaceState`, so the page prerenders and filtering makes no server request.
+- Dialogs (`src/components/ui/Dialog.js`) are motion panels portalled to `<body>`, as in
+  the admin: bottom sheets on phones, centred panels or right drawers from `sm`. They
+  trap focus, close on Esc and backdrop click, give focus back, lock page scroll and
+  close themselves when Activity hides their route.
+- Toasts are a stack in `ShopProvider` (`flash(text, { undo, tone })`), drawn by
+  `src/components/layout/Toast.js` above dialogs. Undo reverses only that change (an add
+  takes back what it added; a removed line goes back in its place).
+- Interaction patterns shared with the admin UI kit are listed in
+  [design-system.md](design-system.md#interaction-patterns); `/ui-kit` shows them all.
 
 ## Errors
 
@@ -120,5 +149,5 @@ Client view ──useResource──▶ service (lib/services/*) ──▶ apiReq
 
 - `metadataBase` comes from `NEXT_PUBLIC_SITE_URL`. Each public page sets its title,
   description, canonical URL and Open Graph data.
-- `sitemap.js` and `robots.js` are added with the catalogue pages. The coming soon page
-  decides whether the site is indexable before launch (open question #3).
+- `sitemap.js` and `robots.js` are added with the live catalogue. In mock mode the shop
+  pages are `noindex` (demo products); indexing before launch is open question #3.

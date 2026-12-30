@@ -25,9 +25,17 @@
  * For brand-coloured text and icons use text-primary-ink.
  */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
-/* Short windows (most laptops once the browser's own bars are counted): the contact
-   page tightens its spacing so the whole card fits without scrolling. */
-@custom-variant short (@media (max-height: 47.5rem));
+/* Prices shown Incl. VAT: set on <html> before first paint (src/lib/shop/tax.js). */
+@custom-variant tax-inc (&:where([data-tax='inc'], [data-tax='inc'] *));
+/* The category rail is docked under the header (CategoryRail sets data-dock). */
+@custom-variant rail-docked (&:where(:root:has([data-dock='top']) *));
+/* The home page's yellow panels share one pinned place (HeroStage): large windows, with
+   motion allowed. Elsewhere they are stacked. */
+@custom-variant stage {
+  @media (min-width: 64rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
 
 :root,
 [data-theme='light'] {
@@ -57,16 +65,14 @@
   --primary-soft: #fbf3e4;
   --primary-ink: #7a5c00;
 
-  /* Coming soon page (docs/Coming_Soon_Draft_1.pdf). The yellow panel stays yellow in
-     both themes, so the two shades drawn on it keep their values in dark. */
-  --primary-deep: #eebb00; /* swooshes and B marks on the yellow panel */
-  --panel-warm-mark: #fffaeb; /* B mark on the warm panel */
-
   /* Ink: the designs' brand-black surfaces (announcement bar, All Categories trigger,
      dark promotional cards, best-seller tag) */
   --ink: #191a18;
   --ink-hover: #2a2b28;
   --on-ink: #ffffff;
+  /* Selected state (segmented switches, filter tabs, view switch) */
+  --selected: #191a18;
+  --on-selected: #ffffff;
 
   /* Trade-exclusive tag (Stitch; the guide has no value for it) */
   --trade: #fff3b0;
@@ -86,14 +92,14 @@
   --warning-soft: #fef3c7;
 
   /* Frosted glass (Stitch .glass-white / .glass-dark): sticky header, mega menu,
-     filter toolbar, basket drawer, comparison tray. Never behind specs or photos. */
+     filter toolbar, basket drawer, comparison tray. */
   --glass: rgb(255 255 255 / 0.88);
   --glass-border: rgb(255 255 255 / 0.65);
   --glass-ink: rgb(25 26 24 / 0.9);
-  /* Clear frosted glass on brand colour (coming soon page: logo strip, Call us, email).
-     Thin enough that the yellow and the shapes behind show through, blurred. */
-  --glass-bright: rgb(255 255 255 / 0.42);
-  --glass-bright-border: rgb(255 255 255 / 0.75);
+  /* Soft glass: more see-through, for product detail cards and the round buttons that
+     sit on yellow panels and product photos (owner's request, 20/12/2026). Muted text on
+     it over the yellow is 5.3:1. */
+  --glass-soft: rgb(255 255 255 / 0.55);
 
   /* Backdrop behind drawers and dialogs */
   --overlay: rgb(25 26 24 / 0.45);
@@ -134,12 +140,13 @@
   --primary-soft: #2d2610;
   --primary-ink: #ffce20;
 
-  --primary-deep: #eebb00;
-  --panel-warm-mark: #352d14;
-
   --ink: #262724;
   --ink-hover: #30312e;
   --on-ink: #f3f3ef;
+  /* Selected state (segmented switches, filter tabs): ink is too close to the panels in
+     dark, so the marker turns light there. */
+  --selected: #f3f3ef;
+  --on-selected: #121311;
 
   --trade: #3a3112;
   --on-trade: #ffe27a;
@@ -158,9 +165,7 @@
   --glass: rgb(28 29 27 / 0.82);
   --glass-border: rgb(255 255 255 / 0.06);
   --glass-ink: rgb(12 13 11 / 0.9);
-  /* Only used on brand-coloured surfaces, which stay light in dark mode */
-  --glass-bright: rgb(255 255 255 / 0.42);
-  --glass-bright-border: rgb(255 255 255 / 0.75);
+  --glass-soft: rgb(28 29 27 / 0.6);
 
   --overlay: rgb(0 0 0 / 0.6);
 
@@ -182,6 +187,25 @@
 
   /* Motion (Stitch): restrained, transform/opacity/colour only */
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Sticky shop chrome. On phones the header is two rows (logo and buttons, then
+     search); from sm it is one 80px row (build spec 3.2). The category rail sticks
+     under it. */
+  --header-h: 7.5rem;
+  --rail-h: 4.875rem;
+  /* Bottom bar below lg (mobile first, as in the admin). 0 from lg, so the page and
+     toast offsets that use it need no breakpoints of their own. */
+  --bottom-nav-h: 4rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --header-h: 5rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --bottom-nav-h: 0rem;
+  }
 }
 
 @theme inline {
@@ -202,11 +226,11 @@
   --color-on-primary: var(--on-primary);
   --color-primary-soft: var(--primary-soft);
   --color-primary-ink: var(--primary-ink);
-  --color-primary-deep: var(--primary-deep);
-  --color-panel-warm-mark: var(--panel-warm-mark);
   --color-ink: var(--ink);
   --color-ink-hover: var(--ink-hover);
   --color-on-ink: var(--on-ink);
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
   --color-trade: var(--trade);
   --color-on-trade: var(--on-trade);
   --color-focus: var(--focus);
@@ -221,8 +245,6 @@
   --color-glass: var(--glass);
   --color-glass-border: var(--glass-border);
   --color-glass-ink: var(--glass-ink);
-  --color-glass-bright: var(--glass-bright);
-  --color-glass-bright-border: var(--glass-bright-border);
   --color-overlay: var(--overlay);
 
   /* Elevation */
@@ -235,14 +257,6 @@
   --font-sans: var(--font-stack-body);
   --font-title: var(--font-stack-title);
   --font-mono: var(--font-stack-code);
-  /*
-   * Coming soon page only (docs/design-system.md#departures-from-the-designs). Its draft
-   * is set in Calibri and Agency FB. Carlito is metric-compatible with Calibri; Teko is
-   * the closest open match to Agency FB. Both are loaded by src/features/coming-soon,
-   * which sets --font-carlito and --font-teko on its own root element.
-   */
-  --font-cs-text: var(--font-carlito), Calibri, ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
-  --font-cs-display: var(--font-teko), "Agency FB", "Arial Narrow", sans-serif;
 
   /*
    * Weights. Archivo is variable, so the guide's exact weights render as designed.
@@ -303,57 +317,11 @@
   --text-add-to-list: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem); /* 16/20 → 18/22 */
   --text-add-to-list--line-height: clamp(1.25rem, 1.2036rem + 0.1905vw, 1.375rem);
   --text-add-to-list--font-weight: 600;
-  /* Dense UI sizes from the Stitch scale, for places the guide does not cover
-     (badges, table cells, helper text). Weight comes from font-* utilities. */
-  --text-small: 0.875rem; /* 14/22 */
-  --text-small--line-height: 1.375rem;
-  --text-xsmall: 0.8125rem; /* 13/18 */
-  --text-xsmall--line-height: 1.125rem;
-  --text-tag: 0.75rem; /* 12/16 */
-  --text-tag--line-height: 1rem;
-  --text-micro: 0.6875rem; /* 11/14 */
-  --text-micro--line-height: 0.875rem;
-
-  /*
-   * Coming soon page (docs/Coming_Soon_Draft_1.pdf, a 1440 × 810 frame). The -split
-   * sizes apply from xl, where the page is two columns; they scale with the viewport
-   * and stop at the draft's 1440px value. The base sizes are for the stacked layout.
-   */
-  --text-cs-title: clamp(2.25rem, 9.2vw, 3.5rem); /* 36 → 56, stacked */
-  --text-cs-title--line-height: 1.2;
-  --text-cs-title-split: clamp(4.5rem, 5.625vw, 5.0625rem); /* → 81/97 at 1440 */
-  --text-cs-title-split--line-height: 1.2;
-  --text-cs-lead: 1.125rem; /* 18/22, stacked */
-  --text-cs-lead--line-height: 1.2;
-  --text-cs-lead-split: clamp(1.5rem, 1.875vw, 1.6875rem); /* → 27/32 at 1440 */
-  --text-cs-lead-split--line-height: 1.2;
-  --text-cs-display: 6rem; /* 96, stacked: COMING / SOON */
-  --text-cs-display--line-height: 0.71;
-  --text-cs-display-split: clamp(8.125rem, 10.21vw, 9.1875rem); /* → 147 (91px caps) at 1440 */
-  --text-cs-display-split--line-height: 0.71;
-  --text-cs-ui: 1.125rem; /* 18/22: Call us, Contact us */
-  --text-cs-ui--line-height: 1.375rem;
-  --text-cs-label: 1.03125rem; /* 16.5/20: Get Launch Updates */
-  --text-cs-label--line-height: 1.25rem;
-
-  /*
-   * Contact page (docs/Coming_Soon_Draft_1.pdf, page 3). Its card is set in Archivo;
-   * sizes are the draft's at 1440px, scaling down for phones.
-   */
-  --text-ct-title: clamp(1.375rem, 1.1rem + 1.1vw, 1.9375rem); /* 22 → 31: PLACE AN ORDER… */
-  --text-ct-title--line-height: 1.2;
-  --text-ct-lead: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* 16 → 18 */
-  --text-ct-lead--line-height: 1.4;
-  --text-ct-callout: 1.25rem; /* 20/24: Prefer to speak to us?, the phone number */
-  --text-ct-callout--line-height: 1.5rem;
-
-  /* Letter spacing that brings Teko Light to Agency FB's width for COMING in the draft
-     (277px at 1440). SOON uses Teko Medium drawn at 91% width (scale-x-91) instead:
-     Agency FB Bold is narrower than any Teko weight. */
-  --tracking-cs-coming: -0.02em;
-
-  /* Border widths: 1.5px outlines on the coming soon page (the draft's 1pt strokes) */
-  --border-width-line: 1.5px;
+  /* The guide's smallest size (H6, 14/20) without its weight, for things the guide does
+     not cover: pills, badges, table headers, meta lines, eyebrows. Nothing is smaller.
+     Set the weight with font-* utilities. */
+  --text-meta: 0.875rem; /* 14/20 */
+  --text-meta--line-height: 1.25rem;
 
   /* Radii (Stitch): controls 10–12, product cards 16–20, hero cards and modals 24–28 */
   --radius: 10px;
@@ -363,9 +331,13 @@
   --radius-xl: 20px;
   --radius-2xl: 24px;
   --radius-3xl: 28px;
-  --radius-4xl: 40px; /* contact page card (draft page 3) */
 
-  /* Breakpoints: Tailwind defaults plus 3xl for 1920px screens (6 product columns) */
+  /* Breakpoints: Tailwind defaults plus xs (385px: below it the header's Basket button
+     shows only its icon, build spec 10) and 3xl for 1920px screens (6 product columns) */
+  --breakpoint-xs: 24.0625rem;
+  /* hd (1320px): the header's account tools show their labels beside the icons; below it
+     they would squeeze the search box. */
+  --breakpoint-hd: 82.5rem;
   --breakpoint-3xl: 120rem;
 
   /* Content widths (Stitch): standard page, wide catalogue grids, reading column */
@@ -377,16 +349,24 @@
   --spacing-page-x: 1rem; /* 16px phone side margin */
   --spacing-page-x-lg: 3rem; /* 48px desktop side margin */
   --spacing-section: 4rem; /* 64px between sections */
+  --spacing-header: var(--header-h); /* sticky header height (top-header, h-header) */
+  --spacing-rail: var(--rail-h); /* category rail band height */
+  --spacing-stage: calc(var(--header-h) + var(--rail-h) + 0.75rem); /* where the home panels pin (top-stage) */
+  --spacing-stage-hold: 60svh; /* how much scrolling the home panels' fade takes */
+  --spacing-bottom-nav: var(--bottom-nav-h); /* bottom bar below lg (pb-bottom-nav) */
+  --spacing-hero: 34rem; /* 544px: the home hero and featured panels from lg (build spec 4.1) */
 
   /* Motion */
   --ease-brand: var(--motion-ease);
 
-  /* Endless logo strip: the track holds two identical copies and moves by one. */
-  --animate-marquee: marquee 32s linear infinite;
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
+  /* Sections and cards fade and lift in once (build spec 2, "appear"). */
+  --animate-appear: appear 0.6s var(--motion-ease) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
   }
 }
 
@@ -394,6 +374,8 @@
   html {
     -webkit-tap-highlight-color: transparent;
     text-size-adjust: 100%;
+    /* In-page links (#family, #counter) stop below the sticky header and rail. */
+    scroll-padding-top: calc(var(--header-h) + var(--rail-h) + 0.5rem);
   }
 
   body {
@@ -436,11 +418,12 @@
     -webkit-backdrop-filter: blur(22px) saturate(130%);
     backdrop-filter: blur(22px) saturate(130%);
   }
-  /* Clear glass over brand colour (coming soon page). Pair with shadow-glass. */
-  .glass-bright {
-    background: var(--glass-bright);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
+  /* Product detail cards and buttons over yellow panels and photos. Pair with
+     border-glass-border and shadow-glass. */
+  .glass-soft {
+    background: var(--glass-soft);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
   }
 
   /* Page side margins: 16px on phones, 48px from lg (Stitch) */
@@ -461,19 +444,149 @@
   }
 }
 
-/* Pauses a running CSS animation (the coming soon logo strip, on hover). */
-@utility animation-paused {
-  animation-play-state: paused;
+/* Featured range from lg: title and options, product picture, specifications card. */
+@utility grid-cols-showcase {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.95fr);
 }
 
-/* Coming soon page columns: the draft splits its 960pt frame at 610.9pt. */
-@utility grid-cols-coming-soon {
-  grid-template-columns: minmax(0, 610.9fr) minmax(0, 349.1fr);
+/* Category mega menu from md: categories, the category's products, popular products. */
+@utility grid-cols-mega {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.35fr);
 }
 
-/* Contact page columns from xl: fields, divider, the 250px "Prefer to speak to us?" card. */
-@utility grid-cols-contact {
-  grid-template-columns: minmax(0, 1fr) auto 15.625rem;
+/* The home panels' crossfade follows the scroll: HeroStage sets --stage-progress, 0 to 1. */
+@utility stage-fade-out {
+  opacity: calc(1 - var(--stage-progress, 0));
+}
+@utility stage-fade-in {
+  opacity: var(--stage-progress, 0);
+}
+
+/* The home hero from lg fills the first screen under the header and category rail.
+   Never shorter than 28rem or taller than 40rem. */
+@utility min-h-hero-fit {
+  min-height: clamp(28rem, calc(100svh - var(--header-h) - var(--rail-h) - 2.25rem), 40rem);
+}
+
+/* The same frosted surface as .glass, as a real utility so it takes variants: the
+   category rail's band uses it only while docked under the header
+   (data-[dock=top]:glass-band). No shadow: the band runs straight into the page. */
+@utility glass-band {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  backdrop-filter: blur(22px) saturate(130%);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--surface);
+  }
+}
+
+/* The mega menu scrolls inside the window under the sticky header and rail. */
+@utility mega-scroll {
+  max-height: calc(100dvh - var(--header-h) - var(--rail-h) - var(--bottom-nav-h) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/*
+ * Incl. / Excl. VAT. Every price is rendered twice; <html data-tax="inc"> picks which
+ * one shows (src/lib/shop/tax.js). The elements keep their own display otherwise.
+ */
+:root:not([data-tax='inc']) .tax-inc,
+[data-tax='inc'] .tax-ex {
+  display: none !important;
+}
+
+/*
+ * Press feedback (the admin's button press, docs/design-system.md#interaction-patterns):
+ * anything clickable scales to 0.96 while pressed and springs back on release. CSS only,
+ * so it works before JavaScript loads. Keyboard presses set data-pressed
+ * (src/components/ui/PressFeedback.js), because Enter does not trigger :active.
+ */
+@utility pressable {
+  transition-property: color, background-color, border-color, opacity, scale, translate;
+  transition-duration: 120ms;
+  transition-timing-function: var(--motion-ease);
+  &:active:not(:disabled, [aria-disabled='true']),
+  &[data-pressed='true']:not(:disabled) {
+    scale: 0.96;
+  }
+}
+
+/* Dialogs (src/components/ui/Dialog.js): phone bottom sheets stop short of the top so
+   the page behind still shows; centred dialogs keep a margin. */
+@utility max-h-sheet {
+  max-height: calc(100dvh - 2.5rem);
+}
+/* A dropdown's option sheet on phones and tablets (as in the admin). */
+@utility max-h-select-sheet {
+  max-height: 60dvh;
+}
+@utility h-sheet {
+  height: calc(100dvh - 2.5rem);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* Room for the bottom bar and the phone's home bar below lg. */
+@utility pb-bottom-nav-safe {
+  padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+}
+@utility max-h-dialog {
+  max-height: calc(100dvh - 3rem);
+}
+
+/*
+ * Theme toggle icon (src/components/ui/ThemeToggle.js): one SVG. The sun's core grows
+ * into the moon, a masked bite slides in to make the crescent and the rays turn away.
+ * Keyed on [data-theme] on <html>, so it is right before React hydrates.
+ */
+.theme-icon-core,
+.theme-icon-bite,
+.theme-icon-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 500ms var(--motion-ease),
+    opacity 250ms ease;
+}
+.theme-icon-core {
+  transform: scale(0.55);
+}
+.theme-icon-bite {
+  transform: translate(9px, -9px);
+}
+[data-theme='dark']:root .theme-icon-core {
+  transform: scale(1);
+}
+[data-theme='dark']:root .theme-icon-bite {
+  transform: translate(0, 0);
+}
+[data-theme='dark']:root .theme-icon-rays {
+  transform: rotate(-90deg) scale(0.5);
+  opacity: 0;
+}
+
+/* Print only the job list (build spec 7.1, "Print"). */
+.print-only {
+  display: none;
+}
+@media print {
+  html {
+    overflow: visible !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-only,
+  .print-only * {
+    visibility: visible;
+  }
+  .print-only {
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
 }
 
 /* Without backdrop-filter, glass falls back to a solid surface so text stays readable. */
@@ -484,7 +597,7 @@
   .glass-ink {
     background: var(--ink);
   }
-  .glass-bright {
+  .glass-soft {
     background: var(--surface);
   }
 }

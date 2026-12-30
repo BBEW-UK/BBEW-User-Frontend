@@ -12,25 +12,9 @@ const nextConfig = {
         loaders: ['@tailwindcss/turbopack'],
         as: '*.css',
       },
-      // Material Symbols (and any other imported .svg) become React components
-      // (ADR 0004). `icon: true` sizes them at 1em, so text size sets icon size, and
-      // currentColor makes them follow the text colour. The viewBox must be kept or
-      // the icons stop scaling.
-      '*.svg': {
-        loaders: [
-          {
-            loader: '@svgr/webpack',
-            options: {
-              icon: true,
-              svgProps: { fill: 'currentColor', 'aria-hidden': 'true', focusable: 'false' },
-              svgoConfig: {
-                plugins: [{ name: 'preset-default', params: { overrides: { removeViewBox: false } } }],
-              },
-            },
-          },
-        ],
-        as: '*.js',
-      },
+      // No .svg loader: icons are generated components (scripts/generate-icons.mjs,
+      // ADR 0004). An SVG-to-module loader let the dev server serve one icon's module
+      // for another after icons were added or removed (a sun in place of a close X).
     },
   },
 };

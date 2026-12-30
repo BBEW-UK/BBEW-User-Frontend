@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Read `README.md`, `docs/design-system.md` and `docs/architecture.md` before changing code.
 
 - **JavaScript only** (no TypeScript). Next.js App Router with Cache Components,
-  Tailwind v4 and `motion/react`. Icons only from `src/components/icons` (Material
+  Tailwind v4 and `motion/react`. Icons only from `src/components/icons` (Lucide line
   Symbols, ADR 0004).
 - **Follow the designs strictly** (ADR 0002). Colours, fonts, the type scale and weights
   come from `docs/BBEW_Website_Style_Guide.pdf`; layout, components, radii, spacing,

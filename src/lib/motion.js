@@ -33,15 +33,33 @@ export const transition = {
 export const IMAGE_HOVER_SCALE = 1.03;
 
 /**
- * Page entrance choreography (coming soon page). Longer than the UI presets above
- * because it plays once, on arrival, and moves large elements. Still transform and
- * opacity only, on the brand curve; reduced motion keeps the fades and drops the moves.
+ * Springs shared with the admin UI kit (BBEW-Admin-Frontend src/lib/motion.js), so both
+ * apps feel like one system. See docs/design-system.md#interaction-patterns.
  */
-export const entrance = {
-  /** One element arriving (text blocks, controls). */
-  item: { duration: 0.7, ease: ease.brand },
-  /** Large decorative shapes. */
-  shape: { duration: 1.4, ease: ease.brand },
-  /** Delay between siblings in a staggered group, in seconds. */
-  stagger: 0.08,
+export const spring = {
+  /** Snappy UI feedback: tab indicators, toggles, icon swaps, toasts. */
+  snappy: { type: 'spring', stiffness: 500, damping: 38, mass: 0.8 },
+  /** Layout changes: expanding cards, sorting, list reflow. */
+  layout: { type: 'spring', stiffness: 380, damping: 34 },
+  /** Soft follow: magnetic buttons. */
+  soft: { type: 'spring', stiffness: 220, damping: 18, mass: 0.6 },
+  /** Sheets, drawers and dialogs. */
+  sheet: { type: 'spring', stiffness: 420, damping: 40 },
+};
+
+/**
+ * Direction-aware slide for content that changes left or right (tabs, steppers). Use
+ * with <AnimatePresence custom={direction}> and variants={slideVariants}.
+ */
+export const slideVariants = {
+  enter: (direction) => ({ x: direction >= 0 ? 48 : -48, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (direction) => ({ x: direction >= 0 ? -48 : 48, opacity: 0 }),
+};
+
+/** Rows entering and leaving a list (basket lines, undo delete). */
+export const listItemVariants = {
+  initial: { opacity: 0, height: 0 },
+  animate: { opacity: 1, height: 'auto' },
+  exit: { opacity: 0, height: 0, x: -40 },
 };

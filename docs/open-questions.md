@@ -4,36 +4,20 @@ Decisions still needed from the project owner. Numbers are referenced from other
 don't renumber. When one is answered, record the answer (and an ADR if it is
 architectural) and mark it **Answered**.
 
-## Before the coming soon page
+## Launch
 
-- **#1 Coming soon page design.** **Answered in part:** the design is
-  [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf) (page 2), built at `/`. It collects
-  emails (#4), shows a phone number, a Contact us button and Instagram, Facebook and
-  WhatsApp icons, and has no launch date. Still needed:
-  - **Answered (19/12/2026):** phone 0121 472 1095, Instagram, Facebook and the Google
-    map, all in `src/lib/site.js`; Contact us goes to `/contact` (page 3). Still missing:
-    a **WhatsApp** number or link, so that icon renders without a link;
-  - a phone layout. The draft is one 1440 × 810 frame; below 1280px the page stacks the
-    two panels (yellow, then warm) without other changes;
-  - whether the draft's Calibri headline should become the style guide's Fraunces Bold
-    (see the departures table in `docs/design-system.md`);
-  - page 3 ("Place an order or make an enquiry") is built at `/contact`. Its request
-    types besides "Order request" (Product enquiry, Trade account, Other) were agreed
-    with the owner. Page 1 (the logo on yellow) is not built: is it a splash screen?
-- **#3 Indexing before launch.** Should search engines index the coming soon page, and
-  what is the production domain (`NEXT_PUBLIC_SITE_URL`)? The placeholder `/` is
-  `noindex` until this is decided.
-- **#4 Launch sign-up.** The coming soon page collects emails, so the backend needs an
-  endpoint that stores the address with consent (UK GDPR / PECR). None exists
-  (`docs/api-integration.md` backend request #1). The form works in mock mode; in live
-  mode it says sign-ups are not open yet. The draft shows no consent text or privacy
-  link: what wording should sit under the field?
+- **#1 Coming soon page design.** **Closed (20/12/2026):** the owner asked for the coming
+  soon and contact pages to be removed and the shop built instead. The phone number in
+  `src/lib/site.js` is still used (footer, trade account and sign-in dialogs).
+- **#3 Indexing before launch.** What is the production domain (`NEXT_PUBLIC_SITE_URL`),
+  and when should search engines index the shop? In mock mode the shop pages are
+  `noindex` because they show demo products.
+- **#4 Launch sign-up.** **Closed (20/12/2026):** went with the coming soon page.
 - **#5 Brand assets.** The style guide shows the BBEW logo, but no logo file is in the
   repo. An SVG logo (light and dark), a favicon / app icon, and a default social sharing
-  image are needed. The coming soon page uses the logo and the supplier logos (Aico,
-  Saxby Lighting, Milwaukee) as low-resolution PNGs cut from the draft PDF
-  (`public/images/`); they look soft on high-density screens. SVG or 2× files, and
-  confirmation that the suppliers' logos may be shown, are needed.
+  image are needed. The shop uses `public/images/brand/bbew-logo.png` (192 × 76, black), shown white in the
+  footer and in dark mode; the spec's footer logo is white and yellow. An SVG logo is
+  needed. `src/app/icon.png` is the B mark at 52 × 45 until a proper icon exists.
 
 ## Design
 
@@ -51,8 +35,7 @@ architectural) and mark it **Answered**.
   and figures. Confirm.
 - **#11 Theme toggle placement.** To be settled by the header design.
 - **#13 Cookie consent (screen 011).** Which cookies or analytics will the site use, and
-  should consent be stored only in the browser or also on the backend? The contact page
-  already embeds a Google map, which sets Google's cookies when it loads.
+  should consent be stored only in the browser or also on the backend?
 - **#14 Form control outlines.** The designs' input outlines are below the 3:1 contrast WCAG
   asks for (see `docs/known-issues.md`). Keep the design, or darken them?
 
@@ -64,8 +47,9 @@ architectural) and mark it **Answered**.
 - **#8 Mock mode and sign-in.** Proposed: mock mode never fakes the customer session
   (sign-in always uses the real backend). The admin, by contrast, has a fake mock
   sign-in. Keep the proposal, or add a mock customer session for demos?
-- **#15 Interim enquiry store.** Contact enquiries are saved on this site's server
-  until the backend can take them (`docs/api-integration.md`). Three things to settle:
+- **#15 Interim enquiry store.** The contact form was removed on 20/12/2026, so no new
+  enquiries arrive; the ones already saved stay readable at `/customer-enquiry`. Should
+  they be moved to the backend (or downloaded) so the store can be deleted? Until then:
   1. **Hosting.** The store is a file, so the site needs a host with a lasting disk (a
      VPS, or a container with a volume). On serverless hosts such as Vercel each
      enquiry would be lost. Where will the site run?
@@ -86,3 +70,37 @@ architectural) and mark it **Answered**.
   values, multi-value specifications, GTINs, packaging levels and more. Which of them ship
   at launch is decided with the backend (admin open question #30). Still needed for the
   storefront: which specifications are filters per category, and what comparison shows.
+
+## Shop (build spec, 20/12/2026)
+
+- **#16 Product and page photos.** None of the images the build spec names are in the
+  project; the pages show placeholders. List and sizes in
+  [MISSING_ASSETS.md](MISSING_ASSETS.md).
+- **#17 Spec or Stitch for the shop.** The owner chose the build spec (the reference
+  site) for home, listing and product pages, over the Stitch storefront pairs. Do the
+  other Stitch shop screens (basket page, checkout, bulk order) still apply, or will the
+  spec's drawer-and-dialog approach replace them too?
+- **#18 Demo catalogue.** The shop runs on the spec's nine demo products and fictional
+  brands (Field & Wire, Asterby, Clearstead, Merewell) in mock mode. Map the live
+  catalogue next (`docs/api-integration.md`, "Catalogue mapping")?
+- **#19 Sign in.** The spec's preview sign-in (a name kept in the browser) isn't built:
+  the dialog says online accounts aren't open. Build the real cookie sign-in next, with
+  the Stitch sign-in screens?
+- **#20 Footer content.** The spec's footer has only the logo, five links and the base
+  line. Address, opening hours, social links and policy links will be wanted before
+  launch: is there a footer design?
+
+## Customer account (21/12/2026)
+
+- **#21 Sign out and session actions.** "Sign Out" (071), "Sign Out" on a session and
+  "Sign Out All Other Sessions" (076), change email (073), change password (074), MFA
+  (075) and closure (077) only change the page in mock mode. They need the storefront
+  session endpoints (logout, sessions, reauthentication), called through
+  `src/lib/api/http.js`.
+- **#22 Postcode lookup.** The address form's "Find Address" (062/063) needs a lookup
+  API (supplier and endpoint) before it can work; until then it says it isn't available.
+- **#23 Active purchasing context.** Screen 100 implies a stored active context
+  (personal or business) that the basket and prices follow. Today the personal and trade
+  portals are separate routes. Should the backend keep the active context on the session?
+- **#24 Account screens with no route.** Recommendations and the saved basket collection
+  designs have no route yet. Build them, or drop them?

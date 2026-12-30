@@ -3,6 +3,7 @@ import './globals.css';
 import { Archivo, Fraunces } from 'next/font/google';
 
 import { SITE_URL } from '@/lib/config';
+import { taxScript } from '@/lib/shop/tax';
 import { themeScript } from '@/lib/theme/constants';
 
 import { Providers } from './providers';
@@ -15,7 +16,7 @@ const fraunces = Fraunces({ subsets: ['latin'], axes: ['opsz'], variable: '--fon
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'BBEW', template: '%s | BBEW' },
+  title: { default: 'BB Electrical Wholesalers', template: '%s | BB Electrical Wholesalers' },
   description: 'Electrical wholesale supplies for UK electricians, contractors and homeowners.',
 };
 
@@ -29,11 +30,12 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    // suppressHydrationWarning: the inline script sets data-theme on <html> before React
-    // hydrates, so the DOM intentionally differs from the server HTML here.
+    // suppressHydrationWarning: the inline scripts set data-theme and data-tax on <html>
+    // before React hydrates, so the DOM intentionally differs from the server HTML here.
     <html lang="en-GB" className={`${archivo.variable} ${fraunces.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: taxScript }} />
       </head>
       <body className="min-h-full">
         <Providers>{children}</Providers>

@@ -44,6 +44,14 @@ anything marked "planned" as a future shape, not something to build against yet.
   on how they were measured (STD-030). If a note or test condition is supplied, show it
   next to the value; don't present such values as like-for-like comparisons without it.
 
+## Blank specifications are never shown (admin ADR 0012)
+
+Specifications are fields the admin adds, renames and deletes, per category. A product
+with no value for one has **no row for it at all** on the storefront: no "N/A", no "—",
+no empty filter option. Only staff see N/A. Build product specification tables and
+filters from the values the API returns, never from the category's full list of fields,
+and expect the list of fields to change without a storefront release.
+
 ## Planned (needs backend work first)
 
 Each item is a recommendation in the workbook; the backend decision decides its shape.

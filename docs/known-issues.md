@@ -24,7 +24,8 @@ identify the fields, but the outline itself is faint. Decide when the first form
 built: keep the design's look, or add a darker control-outline token (for example
 `#8A8D85`, 3.37:1 on white) and log it as a departure.
 
-## Icon weight at small sizes
+## Icon line weight scales with size
 
-Material Symbols SVGs have no optical-size axis, so 18–20px icons can look slightly
-lighter than the designs' icon font (`opsz` 20). See ADR 0004.
+Lucide icons are strokes on a 24px grid, so the line grows with the icon. At 16–24px a
+1.75 stroke matches the reference; large placeholder art passes `strokeWidth={1.25}`.
+See ADR 0008.

@@ -19,12 +19,12 @@ export function CustomerEnquiriesView() {
   return (
     <main className="mx-auto max-w-screen-2xl px-page-x py-8 lg:px-page-x-lg lg:py-12">
       <h1 className="font-sans text-h3">Customer enquiries</h1>
-      <p className="mt-1 max-w-180 text-small font-text text-muted">
+      <p className="mt-1 max-w-180 text-body font-text text-muted">
         Enquiries sent through the contact form, newest first. This page is temporary: it
         will be replaced by the admin system when online enquiries are built.
       </p>
 
-      <Suspense fallback={<p className="mt-8 text-small font-text text-muted">Loading enquiries…</p>}>
+      <Suspense fallback={<p className="mt-8 text-body font-text text-muted">Loading enquiries…</p>}>
         <EnquiryList />
       </Suspense>
     </main>
@@ -47,7 +47,7 @@ async function EnquiryList() {
           <a
             href="/customer-enquiry/download"
             download
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-button text-on-primary transition-colors duration-150 ease-brand hover:bg-primary-hover"
+            className="pressable inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-button text-on-primary hover:bg-primary-hover"
           >
             <DownloadIcon className="size-5" />
             Download Excel
@@ -57,7 +57,7 @@ async function EnquiryList() {
 
       {count > 0 && (
         <div className="relative mt-4 overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
-          <table className="w-full min-w-240 border-collapse text-left text-small font-text">
+          <table className="w-full min-w-240 border-collapse text-left text-body font-text">
             <thead className="bg-panel">
               <tr>
                 {ENQUIRY_COLUMNS.map((column) => (

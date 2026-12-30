@@ -37,7 +37,17 @@ Basket, checkout, payments, orders and tracking, guest order lookup, quotations,
 baskets and quick-order lists, invoices and credit notes, returns and refunds, support
 tickets, notifications, content (about, help, FAQ, policies, blog), contact form,
 recommendations, customer MFA, active-sessions list, email change, profile editing,
-account closure requests, and a coming soon / newsletter sign-up.
+account closure requests, and a newsletter sign-up.
+
+**Catalogue mapping (this app).** The catalogue API is live, but the shop pages run on
+`catalogueService`, which has only a mock today: the build spec's nine demo products
+(`src/lib/mock/catalogue.js`). Its product shape (variants with SKU, label, price pair
+and unit label; brand, spec rows, related ids) is documented in
+`src/lib/services/catalogue.js`. Writing `live` means mapping `/catalogue/products`,
+`/categories` and `/brands` to that shape, with prices from `/pricing`. Until then live
+mode shows "Our online range is on its way" instead of products.
+`pricingService.quote` (basket and line totals) is likewise a mock of
+`POST /pricing/calculate`.
 
 Screens for these run on mock data in mock mode and show "not available yet" in live
 mode (`defineService` without a `live` implementation).
@@ -49,17 +59,19 @@ raise them with the backend; never change BBEW-Backend from this repo.
 
 | # | Need | For |
 | - | ---- | --- |
-| 1 | An endpoint to capture an email address for launch updates, with consent recorded | Coming soon page "Get Launch Updates" form (`launchService.subscribe`, mock only today) |
+| 1 | ~~An endpoint to capture an email address for launch updates~~ | **No longer needed:** the coming soon page was removed (20/12/2026) |
 | 2 | Basket API (server-side basket per account and guest) | Basket, Quick Order, Bulk Order, checkout |
 | 3 | CMS content API (pages, help articles, FAQ, blog, homepage banners) | Screens 001–013, storefront home |
-| 4 | An endpoint to receive contact enquiries (first and last name, optional business name, phone, email, request type, message) and notify the team | Contact page form (`contactService.sendEnquiry`). **Until then** enquiries go to an interim store on this site (see below) |
+| 4 | An endpoint to receive contact enquiries (first and last name, optional business name, phone, email, request type, message) and notify the team | The contact form was removed (20/12/2026). Still wanted if a contact page returns (Stitch screens 002 and 003), and to take over the enquiries already saved (see below) |
 
 ## Interim enquiry store (until backend request #4)
 
 The owner asked for real enquiries to be kept, and downloadable, before the backend
-builds them. So, in both modes:
+builds them. The contact form that sent them was removed on 20/12/2026; the store and
+`/customer-enquiry` stay so the enquiries already received can still be read and
+downloaded. How it works:
 
-- `contactService.sendEnquiry` posts to this site's own `POST /api/enquiries`
+- The form posted to this site's own `POST /api/enquiries`
   (`src/app/api/enquiries/route.js`, through `src/lib/api/local.js`). It checks the
   enquiry with the same rules as the form (`src/lib/enquiry.js`), allows 5 enquiries per
   visitor address in 10 minutes, accepts JSON from this site's own pages only, and
@@ -72,11 +84,12 @@ builds them. So, in both modes:
   again in the page and the route. Without both variables they answer 404.
   `/customer-enquery` redirects there.
 
-When request #4 ships: give `contactService` a `live` implementation with
-`apiRequest`, import any saved enquiries into the backend (the Excel file or the JSON
-has every field), then delete `src/app/api/enquiries/`, `src/app/customer-enquiry/`,
-`src/features/customer-enquiries/`, `src/lib/server/`, `src/lib/api/local.js`,
-`src/proxy.js`, the redirect in `next.config.mjs` and the `ENQUIRY_*` variables.
+When the saved enquiries have been moved to the backend (the Excel file or the JSON has
+every field), delete `src/app/api/enquiries/`, `src/app/customer-enquiry/`,
+`src/features/customer-enquiries/`, `src/lib/server/enquiryStore.js`,
+`src/lib/server/adminAuth.js`, `src/lib/server/xlsx.js`, `src/lib/enquiry.js`,
+`src/lib/api/local.js`, `src/proxy.js`, the redirect in `next.config.mjs` and the
+`ENQUIRY_*` variables. (`src/lib/server/catalogue.js` stays: it is the shop's.)
 
 ## Mock vs live
 

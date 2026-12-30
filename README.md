@@ -9,11 +9,13 @@ separate app, [BBEW-Admin-Frontend](../BBEW-Admin-Frontend).
 Mobile first: every screen is designed for a 390px phone, then scales up to tablet and a
 1440px desktop.
 
-> **Status (19 Dec 2026): coming soon page.** The project, design tokens, fonts, icons,
-> theme, API client and documentation are in place, and `/` is the **coming soon** page
-> built from [docs/Coming_Soon_Draft_1.pdf](docs/Coming_Soon_Draft_1.pdf)
-> (`src/features/coming-soon`). Its sign-up form runs on mock data until the backend
-> adds an endpoint (open question #4).
+> **Status (20 Dec 2026): shop pages.** The coming soon and contact pages are gone. `/`
+> is the shop home, with `/products` and `/products/[id]`, built from the owner's
+> [build spec](docs/BBEW_build_spec_for_Claude_Code.md): header with search and the
+> Incl./Excl. VAT switch, category rail and mega menu, basket drawer, quick order,
+> compare, trade account and footer. They run on the spec's nine demo products in mock
+> mode; the live catalogue isn't mapped yet and the basket stays on the device until the
+> basket API exists. Product photos are placeholders ([docs/MISSING_ASSETS.md](docs/MISSING_ASSETS.md)).
 
 ## Quick start
 
@@ -56,8 +58,8 @@ enquiries; `docs/api-integration.md`):
 | `ENQUIRY_ADMIN_PASSWORD` | none                    | Its password. Without both, the page answers 404         |
 | `ENQUIRY_STORE_FILE`     | `.data/enquiries.json`  | Where enquiries are saved. Needs a lasting disk          |
 
-Enquiries sent through `/contact` are listed at `/customer-enquiry`, with a
-"Download Excel" button.
+Enquiries received through the old contact form are listed at `/customer-enquiry`,
+with a "Download Excel" button. The form itself was removed on 20/12/2026.
 
 ## Design
 
@@ -92,14 +94,17 @@ src/
   app/                    routes only (thin page.js files), globals.css (tokens)
   features/<screen>/      the view for each screen (added with the first screen)
   components/
-    icons/                Material Symbols registry (import icons only from here)
-    ui/                   design-system components (added with the first screen)
-    layout/               header, footer, account shell (added with the first screen)
+    icons/                Lucide icon registry (import icons only from here)
+    ui/                   design-system components (buttons, Dialog, QtyStepper…)
+    layout/               header, category rail, footer, shop dialogs, toast
+    shop/                 BBEW components shared by shop screens (product card, prices)
   lib/
     api/                  HTTP client and errors
     services/             one module per backend module (mock or live)
     mock/                 deterministic sample data
     hooks/                useResource, media queries
+    shop/                 basket, VAT display, compare and dialog state; quick order parsing
+    server/               cached catalogue reads for public pages; interim enquiry store
     theme/                light / dark / system theme
     config.js format.js motion.js cn.js
 docs/                     project documentation, the style guide and the designs

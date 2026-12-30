@@ -13,21 +13,31 @@ the screen runs on mock data.
   designs with few responsive classes. Their phone layouts are not designed yet (see
   [open-questions.md](open-questions.md) #2).
 
-## Coming soon (first)
+## Built from the owner's build spec (first)
 
-| Design | Route | Backend |
-| ------ | ----- | ------- |
-| [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf), page 2 (1440 × 810 only) | `/` until launch (**built**: `src/features/coming-soon`) | Mock (sign-up capture has no API, open question #4) |
-| [Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf), page 3 (1440 × 810 only) | `/contact` (**built**: `src/features/contact`) | Interim store on this site until backend request #4 |
+[BBEW_build_spec_for_Claude_Code.md](BBEW_build_spec_for_Claude_Code.md) describes the
+owner's reference site; it replaces the Stitch storefront, explore and product pairs for
+these screens (design-system.md, Sources). The coming soon and contact pages
+(Coming_Soon_Draft_1.pdf) were removed on 20/12/2026.
+
+| Spec section | Route | Backend |
+| ------------ | ----- | ------- |
+| 3 Header, rail, mega menu, footer, toast | every shop page (**built**: `src/components/layout`) | Mock catalogue |
+| 10A Small screens (second build spec, used as the idea) | every shop page below `lg`: two-row header, bottom bar, Menu tiles (**built**: `BottomNav`, `SiteHeader`, `MenuDialog`) | — |
+| UI kit (no design; mirrors the admin's) | `/ui-kit`, not indexed (**built**: `src/features/ui-kit`) | None |
+| 4 Home | `/` (**built**: `src/features/home`) | Mock catalogue |
+| 5 Product listing | `/products?cat=&offer=&brand=&q=&sort=&view=` (**built**: `src/features/products`) | Mock catalogue |
+| 6 Product page | `/products/[id]` (**built**: `src/features/product`) | Mock catalogue; totals from the mock pricing service |
+| 7 Basket, quick order, compare, trade account, sign in, menu | dialogs on every shop page (**built**: `src/components/layout/dialogs`) | Basket on the device (request #2); sign in not built |
 | No design (internal, temporary) | `/customer-enquiry`, password protected (**built**: `src/features/customer-enquiries`) | Reads the interim store; Excel download |
 
 ## Shop (paired designs)
 
 | Design | Route | Backend |
 | ------ | ----- | ------- |
-| `bbew_storefront_{mobile_390px,desktop_1440px}` | `/` | Partial (catalogue live; CMS banners and offers not built) |
-| `bbew_explore_products_*` | `/products`, `/categories/[slug]`, `/search` | Live (catalogue browse, filters, suggestions) |
-| `bbew_product_details_*` | `/products/[slug]` | Live (catalogue, pricing, availability) |
+| `bbew_storefront_{mobile_390px,desktop_1440px}` | Replaced by the build spec's home (`/`) | Partial (catalogue live; CMS banners and offers not built) |
+| `bbew_explore_products_*` | Replaced by the build spec's `/products` | Live (catalogue browse, filters, suggestions) |
+| `bbew_product_details_*` | Replaced by the build spec's `/products/[id]` | Live (catalogue, pricing, availability) |
 | `bbew_product_comparison_*` | `/compare` | Live data; the comparison list is kept in the browser |
 | `bbew_quick_order_*` | Quick Order modal and `/quick-order` | Partial (SKU lookup via catalogue; basket not built) |
 | `bbew_bulk_order_*` | `/bulk-order` | Mock (basket not built) |
@@ -81,12 +91,12 @@ the screen runs on mock data.
 | 034–042 Quotations (list, request, draft, status, details, PDF, revision, response, expired) | `/account/quotations…` | Mock |
 | 043–049 Saved baskets (list, details, rename, duplicate, delete, restore, merge or replace) | `/account/saved-baskets…` | Mock |
 | 050 Saved quick orders | `/account/quick-orders` | Mock |
-| 051–052 Invoices, 053–054 Credit notes | `/account/invoices`, `/account/credit-notes` | Mock |
+| 051–052 Invoices, 053–054 Credit notes | `/account/invoices` (Credit Notes tab), `/account/invoices/view?id=` | Mock |
 | 055–060 Returns and refunds | `/account/returns…` | Mock |
 | 061–064 Address book (list, add, edit, delete) | `/account/addresses` | Live |
 | 065–068 Support tickets, conversation, attachments | `/account/support…` | Mock |
-| 069 Notifications, 070 Notification preferences | `/account/notifications` | Mock |
-| 071–072 Profile, 073 Change email, 074 Change password, 075 MFA, 076 Active sessions, 077 Privacy and closure | `/account/profile…`, `/account/security` | Partial (password change and sign-out-everywhere live) |
+| 069 Notifications, 070 Notification preferences | `/account/notifications`, `/account/notifications/preferences` | Mock |
+| 071–072 Profile, 073 Change email, 074 Change password, 075 MFA, 076 Active sessions, 077 Privacy and closure | `/account/profile`, `/account/profile/edit`, `/account/profile/email`, `/account/security/password`, `/account/security/mfa`, `/account/security/sessions`, `/account/security/privacy` | Partial (password change and sign-out-everywhere live) |
 
 ## Trade account (078–100)
 
@@ -103,7 +113,7 @@ the screen runs on mock data.
 | 096–097 Business address book and editor | `/trade/addresses` | Live |
 | 098 PO and project references | Checkout and orders | Mock |
 | 099 Restricted account | Account guard state | Live (account status) |
-| 100 Switch personal or business context | Header account switcher | Live (several accounts per user, `?accountId=`) |
+| 100 Switch personal or business context | `/account/context` (`?current=business` from the trade portal) | Live (several accounts per user, `?accountId=`) |
 
 Route shapes follow ADR 0005: public catalogue and content pages use slugs
 (`/products/[slug]`) for SEO; signed-in record pages use a query parameter

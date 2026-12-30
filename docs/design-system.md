@@ -14,6 +14,14 @@ exist. Every value lives in `src/app/globals.css`.
 Where the two disagree, **the style guide wins** (see [the conflict table](#conflicts-between-the-two-sources)).
 The designs are light only; the dark theme is derived ([Themes](#themes)).
 
+**Shop pages (home, `/products`, `/products/[id]`) and the site chrome** follow the owner's
+build spec, [BBEW_build_spec_for_Claude_Code.md](BBEW_build_spec_for_Claude_Code.md), which
+describes their reference site (owner's instruction, 20/12/2026). It takes the place of
+the `bbew_storefront_*`, `bbew_explore_products_*` and `bbew_product_details_*` Stitch
+pairs for those screens. The spec's colours and fonts are the style guide's, so they map
+onto the existing tokens; everything else in it is translated with the rules below. The
+differences are in [Departures](#departures-from-the-designs).
+
 ### What "strict" means here
 
 The admin treats its designs as loose references. The storefront does not:
@@ -58,7 +66,7 @@ new/in-stock green `#166534`, warning `#92400E` on `#FEF3C7`).
 **Different from the admin:** the storefront uses the guide's heavier weights and its
 large marketing headings (the admin keeps 400/500 and compact titles), does not use
 Poppins, uses a white canvas (the guide's Background) instead of the admin's grey one,
-and uses Material Symbols instead of lucide icons.
+and draws its Lucide icons with a 1.75 stroke (ADR 0008).
 
 ## Rules
 
@@ -70,14 +78,18 @@ and uses Material Symbols instead of lucide icons.
 3. **Yellow is a fill, never text on white.** `bg-primary text-on-primary`, `hover:bg-primary-hover`.
    Brand-coloured text and icons use `text-primary-ink`. Yellow is reserved for the
    primary purchasing actions (Quick Order, Add to Basket, Add to job list, search
-   submit), as in the designs. Keep the rest of the UI neutral.
+   submit), as in the designs. Keep the rest of the UI neutral. One exception, from the
+   build spec and its reference: the active category tab, rail item and mega menu row
+   are yellow (see Departures).
 4. **Weights come from the type role.** `text-h3`, `text-button` and the rest set the
    guide's weight themselves. Explicit weights are only for the dense sizes:
    `font-text` (450), `font-medium` (500), `font-strong` (600). Never `font-normal` (400)
    for Archivo text, and `font-bold` only on Fraunces titles.
 5. **Glass only where the designs put it:** sticky header, category mega menu, sticky
-   filter / VAT toolbar, Quick Order modal frame, basket drawer, comparison tray. Never
-   behind specifications, prices or product photos.
+   filter / VAT toolbar, Quick Order modal frame, basket drawer, comparison tray. One
+   exception, at the owner's request: product detail cards and the controls that sit on
+   yellow panels and product photos use the softer `.glass-soft` (see Departures).
+   Check text contrast on it (muted text over the yellow is 5.3:1).
 6. **Mobile first.** Base classes for a 390px phone (and nothing breaks at 360px), then
    `sm:`, `md:` (768, tablet), `lg:`, `xl:`, `2xl:` and `3xl:` (1920). Check at 360, 390,
    768, 1024, 1440 and 1920.
@@ -116,9 +128,6 @@ Each token has a light and a dark value. Utilities: `bg-*`, `text-*`, `border-*`
 | `warning` (+`-soft`) | `#92400E` on `#FEF3C7` | Low stock, warnings |
 | `glass`, `glass-border`, `glass-ink` | `rgb(255 255 255 / .88)`, `rgb(255 255 255 / .65)`, `rgb(25 26 24 / .9)` | Frosted surfaces (used through `.glass` and `.glass-ink`) |
 | `overlay` | `rgb(25 26 24 / .45)` | Backdrop behind drawers and dialogs |
-| `primary-deep` | `#EEBB00` (both themes) | Coming soon page: swooshes and B marks on the yellow panel |
-| `glass-bright`, `glass-bright-border` | `rgb(255 255 255 / .42)`, `rgb(255 255 255 / .75)` (both themes) | Coming soon page: clear frosted glass (used through `.glass-bright`) |
-| `panel-warm-mark` | `#FFFAEB` (dark `#352D14`) | Coming soon page: B mark on the warm panel |
 
 ### Type
 
@@ -146,55 +155,43 @@ range. Each role utility sets size, line height and weight.
 | `text-button` | Archivo | 16/20 | 16/20 | 600 | Standard buttons |
 | `text-add-to-list` | Archivo | 16/20 | 18/22 | 600 | The "Add to job list" button |
 
-Dense sizes from the Stitch scale, for things the guide doesn't cover (badges, table
-cells, helper text, meta lines). Set their weight with `font-text`, `font-medium` or
-`font-strong`.
+Nothing is smaller than the guide's smallest size, H6 at 14px. For things the guide
+doesn't cover (pills, badges, table headers, meta lines, eyebrows) use `text-meta`: H6's
+14/20 without its weight, set with `font-text`, `font-medium` or `font-strong`.
 
-| Utility | Size | Stitch role |
-| ------- | ---- | ----------- |
-| `text-small` | 14/22 | body-md, label-lg |
-| `text-xsmall` | 13/18 | body-sm, label-md |
-| `text-tag` | 12/16 | label-sm |
-| `text-micro` | 11/14 | label-xs |
+| Utility | Size | Use |
+| ------- | ---- | --- |
+| `text-meta` | 14/20 | Pills, badges, counts, table headers, dates and other meta lines |
+
+Body copy is `text-body` and muted helper text is `text-caption` (with `text-muted`),
+both 16px, as the guide says. The Stitch screens' 11–14px sizes map onto these roles
+(see [Translating Stitch classes](#translating-stitch-classes)).
 
 H4–H6 are marked in the guide as "suggested styles for future pages"; use them where a
 design shows that level of heading.
 
-### Coming soon page tokens
-
-The coming soon page follows its own draft ([Coming_Soon_Draft_1.pdf](Coming_Soon_Draft_1.pdf)),
-which uses other typefaces than the guide (see [Departures](#departures-from-the-designs)).
-Its tokens are used only there.
+### Shop tokens
 
 | Token | Value | Use |
 | ----- | ----- | --- |
-| `font-cs-text` | Carlito (metric-compatible with the draft's Calibri), 400 and 700 | All text on the page |
-| `font-cs-display` | Teko (closest open match to the draft's Agency FB) | COMING SOON |
-| `text-cs-title`, `-split` | 36→56px stacked; →81/97 at 1440 | Page title |
-| `text-cs-lead`, `-split` | 18px stacked; →27/32 at 1440 | Lead, trusted-by label, notice |
-| `text-cs-display`, `-split` | 96px stacked; →147px (91px caps) at 1440 | COMING SOON |
-| `text-cs-ui` | 18/22 | Call us, Contact us |
-| `text-cs-label` | 16.5/20 | Get Launch Updates |
-| `tracking-cs-coming` | −0.02em | COMING, to match Agency FB's width |
-| `border-line` | 1.5px | Outlines (the draft's 1pt strokes) |
-| `grid-cols-coming-soon` | 610.9fr / 349.1fr | The draft's two panels, from `xl` |
-| `animate-marquee`, `animation-paused` | 32s linear loop; pause | Trusted-by logo strip |
-
-Fonts load in `src/lib/draftFonts.js`, only on the pages built from the draft.
-
-### Contact page tokens
-
-The contact page (draft page 3) sets its card in Archivo and its HOME link in Carlito.
-
-| Token | Value | Use |
-| ----- | ----- | --- |
-| `text-ct-title` | 22 → 31px, ExtraBold, uppercase | PLACE AN ORDER OR MAKE AN ENQUIRY |
-| `text-ct-lead` | 16 → 18px | The line under the title |
-| `text-ct-callout` | 20/24 | Prefer to speak to us?, the phone number |
-| `rounded-4xl` | 40px | The card |
-| `grid-cols-contact` | 1fr / auto / 250px | Fields, divider, call card, from `xl` |
-
-Labels use `text-h6`, buttons `text-button` (Send Enquiry) and `text-h4` (Call Our Team).
+| `h-header`, `top-header` | 120px on phones (two rows), 80px from `sm` | Sticky header height; the category rail sticks below it |
+| `rail` (spacing) | 78px | Category rail band (used in `scroll-padding-top` and the mega menu's height) |
+| `min-h-hero` | 544px | Home hero and featured range from `lg`; family and counter panels from `md` |
+| `xs:` | 385px | The VAT switch's halves widen a little from here |
+| `hd:` | 1320px | The header's account tools show labels beside their icons (icons only from `lg`) |
+| `--bottom-nav-h`, `h-bottom-nav`, `pb-bottom-nav-safe` | 64px below `lg`, 0 from `lg` | The mobile bottom bar, and the room the page and toasts leave for it |
+| `tax-inc:` | `<html data-tax="inc">` | Styles for "prices shown Incl. VAT" (the VAT switch's selected half) |
+| `.tax-ex`, `.tax-inc` | CSS | Every price is rendered in both; `data-tax` shows one (`src/lib/shop/tax.js`) |
+| `grid-cols-showcase` | 1fr / 1.15fr / 0.95fr | Featured range from `lg` |
+| `grid-cols-mega` | 0.8fr / 1fr / 1.35fr | Mega menu from `md` |
+| `mega-scroll` | max height to the window | The mega menu scrolls inside the window |
+| `animate-appear` | 0.6s fade and 12px lift | Sections and cards arriving (spec 2, "appear"); still with reduced motion |
+| `bg-selected`, `text-on-selected` | ink / white; light / near-black in dark | Selected markers: VAT switch, filter tabs, tab underline, grid/list switch, option chips, a switched-on Compare. Ink alone was nearly invisible on dark panels |
+| `pressable` | utility | Press feedback: scales to 0.96 while pressed (pointer, Space or Enter). On every button helper and clickable control |
+| `max-h-sheet`, `h-sheet`, `max-h-dialog`, `pb-safe` | utilities | Dialog sizes: phone sheets stop 40px short of the top; centred dialogs keep a margin; the home-bar inset |
+| `.glass-soft`, `--glass-soft` | white 55% (light), `#1C1D1B` 60% (dark), 18px blur | Product detail cards and controls over yellow panels and photos; falls back to `surface` without backdrop-filter |
+| `.theme-icon-*` | CSS | The theme switch's sun ⇄ moon morph, keyed on `[data-theme]` |
+| `.print-only` | CSS | The printed job list |
 
 ### Shape, elevation, layout and motion
 
@@ -243,12 +240,12 @@ Map by **role**, not by pixel size: a Stitch `title-md` used as a group heading 
 | `text-headline-sm`, `text-title-lg` | `text-h3` (cards) or `text-h4` (subheadings) |
 | `text-title-md`, `text-title-sm` | `text-h5` |
 | `text-body-lg` | `text-body` |
-| `text-body-md`, `text-[14px]` | `text-small font-text` |
-| `text-body-sm`, `text-[13px]` | `text-xsmall font-text` |
-| `text-label-lg` | `text-small font-strong` |
-| `text-label-md` | `text-xsmall font-medium` |
-| `text-label-sm`, `text-[12px]` | `text-tag font-medium` |
-| `text-label-xs`, `text-[11px]` | `text-micro font-strong` |
+| `text-body-md`, `text-[14px]` | `text-body` |
+| `text-body-sm`, `text-[13px]` | `text-caption` |
+| `text-label-lg` | `text-body font-strong` |
+| `text-label-md` | `text-caption font-medium` |
+| `text-label-sm`, `text-[12px]` | `text-meta font-medium` |
+| `text-label-xs`, `text-[11px]` | `text-meta font-strong` |
 | Button text | `text-button` (`text-add-to-list` on "Add to job list" / "Add to Basket" buttons that the guide's role covers) |
 | `rounded-[6px]` … `rounded-[28px]` | `rounded-sm` 6, `rounded` 10, `rounded-md` 12, `rounded-lg` 16, `rounded-xl` 20, `rounded-2xl` 24, `rounded-3xl` 28 |
 | `max-w-[1440px]` | `max-w-page` |
@@ -276,15 +273,47 @@ to WCAG AA (figures in the `globals.css` comment).
   `useTheme()` for anything visible before hydration.
 - `setTheme(preference, { origin })` reveals the new theme as a growing circle (View
   Transitions API), instantly when that isn't supported or reduced motion is on.
-- Where the toggle sits is a design question for the header design (not decided).
+- The light/dark switch (`src/components/ui/ThemeToggle.js`, the admin's morphing sun and
+  moon) sits in the header: beside the VAT switch and the Basket icon below `lg`, and between
+  Sign in and the Basket button from `lg`. Its first press saves an explicit choice; until
+  then the site follows the device.
+
+## Interaction patterns
+
+The storefront uses the same interaction patterns as the admin's UI kit
+(BBEW-Admin-Frontend `/ui-kit`), at the owner's request (20/12/2026), so the two apps
+feel like one system. `/ui-kit` here shows them all in one place (not linked, not
+indexed). Springs and variants live in `src/lib/motion.js` (`spring`, `slideVariants`,
+`listItemVariants`); everything honours reduced motion.
+
+| Pattern | Component | Where it is used |
+| ------- | --------- | ---------------- |
+| Mobile bottom bar | `BottomNav` | Below `lg`: Home, Products, Quick order, More, with a sliding marker (Basket is in the header) (the admin's bottom nav) |
+| Button press (0.96) | `pressable` + `PressFeedback` | Every button and clickable control |
+| Expanding button | `ExpandingButton` | Basket line Remove |
+| Magnetic button | `Magnetic` | Hero "Shop the range" (mouse and trackpad only) |
+| Tab indicator slider | `Tabs` | Product page tabs, category filters |
+| Directional slide | `SlidePanels`, `slideVariants` | Product page tab content, the featured range carousel (which also swipes) |
+| Number counter | `NumberCounter` | Basket totals (money is only animated, never calculated) |
+| Icon morphing | `IconSwap`, `MenuMorphIcon`, `ThemeIcon`, `SortArrowIcon` | Add → tick, Compare on/off, the menu button, the theme switch |
+| Expanding card / accordion | `ExpandableCard`, `Disclosure` | "See you at the counter" questions |
+| Animated sorting and filtering | `ProductGrid` | Listing and trade essentials |
+| Animated undo | `listItemVariants` + toast Undo | Basket lines; the Undo reverses only its own change |
+| Sheets, drawers and toasts | `Dialog`, `Toast` | All dialogs: bottom sheets on phones (drag the header down to close), centred or right drawers from `sm`; toasts stack, show a draining bar and pause on hover |
+| Dropdown lists | `Select` (`variant` `field` or `toolbar`) | Listing brand and sort, Compare's product picker. Ported from the admin: a floating list from `lg` that flips above when there's more room, a bottom sheet with a heading below `lg`, a tick on the chosen option, the chevron turns; keyboard as a select-only combobox. No native `<select>` in the shop |
+| Figure cards | `KpiGrid` | UI kit only (no shop screen has figures yet) |
 
 ## Icons
 
-Material Symbols **Outlined, weight 300**, as the designs use (ADR 0004). Import them
-only from `src/components/icons/index.js`, which re-exports SVG files from
-`@material-symbols/svg-300`. Brand marks (Instagram, Facebook, WhatsApp) are not in
-Material Symbols: they are single-colour 24px SVGs in `src/components/icons/brand/`,
-drawn to match the designs and exported from the same index. Icons are 1em square and use `currentColor`, so size them
+Thin **Lucide** line icons with a **1.75 stroke**, round caps and joins, as the build
+spec and its reference build use (ADR 0008). Import them only from
+`src/components/icons/index.js`. They are generated from `lucide-static` into
+`src/components/icons/generated.js` by `scripts/generate-icons.mjs`: to add one, add it
+to the script's list and run `pnpm icons`; never edit the generated file. Large
+placeholder art passes `strokeWidth={1.25}` so the line doesn't grow heavy. Brand marks
+(Instagram, Facebook, WhatsApp) are not in Lucide: they are single-colour 24px components in
+`src/components/icons/brand.js`, drawn to match the designs and exported from the same
+index. Icons are 1em square and use `currentColor`, so size them
 with `size-*` or the surrounding text size (the designs mostly use 18–24px) and colour
 them with `text-*`.
 
@@ -305,26 +334,49 @@ Record every place a built screen differs from its design, and why.
 | ------ | --------- | ------ |
 | (all) | Colours, fonts, type scale and weights follow the style guide | ADR 0002 |
 | (all) | Dark theme added | ADR 0003 |
-| Coming soon | Text in **Carlito** and COMING SOON in **Teko**, not the guide's Fraunces / Archivo | The draft is set in Calibri and Agency FB, and the owner asked for the draft to be matched strictly. Calibri and Agency FB can't be served on the web; Carlito is metric-compatible with Calibri (same line breaks and widths), Teko is the nearest open face to Agency FB. The guide's H1 (Fraunces 94px) would not fit the draft's two-line title. Open question #1 |
-| Coming soon | SOON in Teko Medium at 91% width | Agency FB Bold is narrower than any Teko weight; this matches its width, weight and spacing |
-| Coming soon | Trusted-by strip, Call us pill and email field are clear frosted glass (`.glass-bright` + `shadow-glass`) | Owner's request. The draft fills the strip with a faint yellow-to-cream gradient (not allowed, ADR 0007) and the others with flat white; ADR 0007 doesn't list these surfaces for glass |
-| Coming soon | Light palette in both themes (`data-theme="light"` on the page) | Owner's request: the brand yellow and warm panels stay light in dark mode |
-| Coming soon | Call us, Contact us, email field and submit button are 44px tall (draft: 41px) | Touch targets (rule 7) |
-| Coming soon | Email field text is 16px (draft placeholder: 15px) | iOS zoom (rule 8) |
-| Coming soon | "Be the first to know…" note is 11px (`text-micro`), not 9px | Legibility |
-| Coming soon | Text in the warm panel is centred on the panel | The draft's lines sit up to 13px either side of centre, a layout slip rather than intent |
-| Coming soon | Below 1280px the two panels stack (yellow, then warm) | The draft has one 1440 × 810 frame only (open question #1) |
-| Coming soon | Logo strip scrolls endlessly; its first frame is the draft's five logos | The draft repeats Aico and Saxby, which reads as a carousel. Static with reduced motion |
-| Coming soon | Sign-up result shown as one line under the field | The draft has no success or error state |
-| Coming soon | Entrance animation (0.7–1.4s), longer than the 150–260ms UI presets | Plays once on arrival; transform and opacity only, `entrance` in `src/lib/motion.js` |
-| Contact | The map is the owner's Google Maps embed with the place block removed, so Google draws no pin or place card; the draft's yellow BB pin and label sit on top at the map centre (the shop) | Owner asked for the BB pin. The map is a still view (`inert`): pan and zoom happen through "Open in Maps" |
-| Contact | Below `sm` the pin label sits to the left of the pin, and the map is 192px tall | On a phone a right-hand label runs into the "Open in Maps" chip, and from about 200px Google adds its own Open in Maps link, satellite toggle and pan control |
-| Contact | Card text in Archivo, HOME in Carlito | The draft's card is a picture set in a grotesque like Archivo (the guide's text face); HOME is Calibri, as on page 2 |
-| Contact | Inputs, select and buttons are 44px tall (draft: about 34px) on phones, tablets and touch screens; with a mouse from 1280px (`xl:pointer-fine:`) they are the draft's 34px | Touch targets (rule 7) only where there is touch; 16px input text (rule 8) |
-| Contact | In windows 760px tall or less (`short:`, from 1280px) the map is 96px (draft 140px) and the gaps between title, fields and card are tighter | Owner asked for the form to fit the screen: with the browser's bars, most laptops show 620 to 760px, and the draft's card is about 680px |
-| Contact | From 1280px to 1535px the card keeps 220px each side (draft at 1440: 219px) instead of growing to 1002px | At narrower widths the full-width card ran under the logo |
-| Contact | Request types: Order request (draft), Product enquiry, Trade account, Other | The draft shows only the first; the rest were agreed with the owner |
-| Contact | Errors under each field (icon and text), result beside Send Enquiry | The draft has no error or success state |
-| Contact | Below 1280px the fields, Send Enquiry and the call card stack | The draft has one 1440 × 810 frame only |
-| Contact | Light palette in both themes | As the coming soon page |
+| Shop | Home, listing and product pages follow the owner's build spec, not the Stitch storefront, explore and product pairs | Owner's instruction (20/12/2026); see [Sources](#sources-and-authority) |
+| Shop | The category filter tabs, the open category rail item and the active mega menu row are yellow, as in the spec ("active = yellow") and its reference build; option chips and the VAT switch stay ink | Owner's instruction to match the reference recording (20/12/2026). An exception to rule 3 |
+| Shop | The category rail sits under the header from the start on every shop page, the home page included, and stays stuck there on a frosted band (`glass-band`, no shadow); the header drops its bottom border (`rail-docked:` variant), so the two read as one block. Its items spread across the bar; only All categories and Offers keep icons | Owner's instruction (27/12/2026), replacing the rail that waited at the bottom of the window as in the reference recording |
+| Shop | On the home page from `lg` (`stage:` variant) the hero and the featured range share one place pinned under the rail: over 60% of a window's height (`stage-hold`) scrolling itself fades the first into the second, and once the second is fully in the page scrolls on. Below `lg`, in windows under 608px tall and with reduced motion they are stacked | Owner's instruction (27/12/2026). The panels are taller than a phone screen, so pinning them there would hide part of each |
+| Shop | Shop by brand opens three columns like the category menu: brands, the chosen brand's products, its popular products | As in the reference recording |
+| Shop | Every shop dialog has the yellow header band (Basket already had it): Quick order, Compare, Trade account, Sign in, Menu | As in the reference recording |
+| Shop | From `hd` the header's account tools show the label under the icon | As in the reference recording |
+| Shop | "Visit the trade counter" (home) stays yellow | The spec's one non-purchase yellow button, on an ink panel; kept as specified |
+| Shop | The featured range panel has no radial highlight | No gradients (rule 2) |
+| Shop | The featured range's specifications card, its option chips, arrows and dots are frosted (`.glass-soft`); the hero's hotspot is `.glass-ink`; round buttons over product photos (Compare, zoom, remove from compare) use the `glass` icon-button variant | Owner's instruction (20/12/2026), replacing the earlier solid cards; contrast checked (5.3:1 muted, 14:1 body text on the yellow; 8.8:1 on the hotspot) |
+| Shop | The mega menu is solid `surface`, not glass | The rail band behind it is glass; a nested backdrop-filter only sees inside its parent, so the page showed through unblurred |
+| Shop | Yellow panels (hero, featured range, "Can't see the part?") keep the light palette in both themes (`data-theme="light"`) | Dark text and white cards on the brand yellow stay legible; as the old coming soon page did |
+| Shop | Icons are Lucide line icons at a 1.75 stroke, as the spec asks (earlier: Material Symbols) | Owner's instruction (20/12/2026), ADR 0008 |
+| Shop | Product photos, the hero scene, the family and warehouse photos are placeholders (panel colour and an icon) | The files aren't in the project ([MISSING_ASSETS.md](MISSING_ASSETS.md)) |
+| Shop | Price labels say "Incl. VAT" / "Excl. VAT" (spec: "inc VAT" / "ex VAT") | Voice rules; also the draft's wording |
+| Shop | Large prices (featured card, product page) are Fraunces Bold at `text-h2` | The guide has no price role; Archivo can't take 700 by rule 4 |
+| Shop | Basket, quick order and the product page's total come from the pricing service, not from `price × qty` in the page | Money is never calculated in the frontend; the mock stands in for `POST /pricing/calculate` |
+| Shop | Sign in has no preview form; it says online accounts aren't open and offers the phone and the counter | Auth rules: no names or tokens kept in the browser; the cookie session isn't built yet |
+| Shop | Mobile first, as in the admin: below `lg` a bottom bar (Home, Products, Quick order, More) with a sliding yellow marker replaces the header's menu button; More opens the Menu. Basket is not in the bar: below `lg` it is an icon with its count beside the header's theme switch, and below `sm` the VAT switch is smaller (32px, 14px labels, the guide's smallest size; each half keeps a 44px tap area) | Owner's instructions (20/12/2026). The second build spec's phone header (spec 10A) was used as the idea: logo and VAT switch on row one, search on row two |
+| Shop | The account tools have icons (Trade account: briefcase, Quick order: clipboard list, Compare: columns, Sign in: user); icon-only with tooltips from `lg`, with labels from `hd` | Owner's instruction; the spec's labels alone don't fit beside search below 1320px |
+| Shop | The Menu is a two-column grid of icon tiles (account tools, then All products, Our family, Trade counter and Call us), opened as a sheet; the VAT and theme switches stay in the header | Spec 10A's two-column menu, kept in the current sheet pattern |
+| Shop | Icons on the rail (categories, Shop by brand, Clearance), the footer (Call, Back to top), dialog and empty-state buttons | Owner's instruction: relevant icons where they help |
+| Shop | Product grids: 2 columns, 4 from `lg` (home); 2 / 3 / 4 on the listing (Stitch: 2 / 3 / 5) | Spec 4.4 and 10 |
+| Shop | Footer logo is the black logo shown white (spec: white and yellow) | Only the black PNG exists (open question #5) |
+| Shop | Interaction patterns from the admin UI kit (press feedback, sliding tab markers, directional slides, sheets, toast countdown, icon morphs, animated sorting and undo) | Owner's instruction (20/12/2026); see [Interaction patterns](#interaction-patterns) |
+| Shop | Dialogs are motion panels (bottom sheets on phones) instead of native `<dialog>` elements | To match the admin's sheets and drag-to-close; focus trap, Escape and focus return are kept |
+| Shop | A light/dark switch in the header | The site only followed the device before, so visitors couldn't change it; no design shows one |
+| Shop | Selected markers use `selected` (light in dark theme) instead of ink | Ink on dark panels was almost invisible |
+| Not found | Rail, a message, Browse products and Home, from existing tokens | No design; needed for removed addresses such as `/contact` |
 | Customer enquiries | `/customer-enquiry` has no design: a heading, a count, a Download Excel button and a plain table, built only from existing tokens | Internal, temporary page the owner asked for until the admin takes enquiries (backend request #4); not for customers |
+| Account | The sidebar shows only on hub pages (overview, the section lists, notification preferences, profile); detail and flow screens are full width with a back button (`BackBar`) | As in the designs: 021–029, 034, 043, 050, 051, 053, 055, 061, 065, 069–071 have the sidebar, the rest a back link in their header |
+| Account | The Stitch account header (Menu button, logo, context pill, page actions) is not used: the site header stays, the context pill sits at the top of the sidebar (or above the strip on phones), and the page actions move into the page heading or `BackBar` | One header across the shop; the Stitch header duplicates it |
+| Account | Below `lg` a scrolling strip of section pills with a sliding marker replaces the sidebar's Menu toggle | Mobile first and the admin's sliding marker pattern; the Stitch Menu button opens an off-canvas list the site has no pattern for |
+| Account | Page titles (`text-headline-md`) are H1 at `text-h2`; figure tiles use Fraunces `text-h2` | Style guide type scale (rule 4); same as large prices |
+| Account | Status pills: panel background with coloured text (`StatusBadge` soft), or an outline pill where the design draws one; never a yellow fill. In-progress states use `primary-soft` | Yellow is for actions (rule 3); the designs mix several pill styles for the same state |
+| Account | Account dialogs (rename, duplicate, delete basket; delete address) use the shop dialog with its yellow header band | The shop's dialog rule above; Stitch draws a plain centred card |
+| Account | Orders by status (023–029) is one page with filter chips; the quotation steps (038–041), saved basket steps (044, 048, 049) and returns timeline (060) live inside their detail page | One address per record; the chip or step changes the view without a new page |
+| Account | No product recommendations on the overview | They are separate designs (recommendations screens) with no route yet |
+| Account | Invoice and credit note lines show unit net, VAT and line net, without a per-line gross | Money is never calculated in the frontend; the backend sends no line gross |
+| Account | Address postcode lookup says it isn't available yet; the manual fields are used | No lookup API (open questions) |
+| Account | Saved quick orders open the Quick order dialog with the list's codes filled in (`openDialog('quick', { text })`) | The dialog is how the shop does quick order; the design links to a page |
+| Account | Change email (073) and change password (074) are pages with a centred card, not dialogs; the password rule says `PASSWORD_MIN` (10) characters, not 12 | The designs are full pages; the minimum is the backend's rule (`src/lib/config.js`) |
+| Account | "Sign Out" on Profile & Security goes to Sign in | The cookie session and its logout call aren't built (open questions) |
+| Account | The context switch (100) marks the context you came from as active (`?current=business` from the trade portal) | There is no stored "active context" yet; the trade and personal portals are separate routes |
+| Account | New account primitives in `src/features/account/ui.js` (Panel, AccountHeader, BackBar, FilterChips, Notice, DocumentSheet…), and `danger` / `dangerOutline` button variants | `cn` doesn't merge Tailwind classes, so variants replace class overrides |
+| (all) | Text is never smaller than 14px (the guide's H6). Stitch's 11–13px pills, meta lines and helper text use `text-meta` (14/20) or `text-caption` (16), and its 14px body copy uses `text-body` (16/23) | Owner's instruction to follow the style guide's type scale (21/12/2026) |
